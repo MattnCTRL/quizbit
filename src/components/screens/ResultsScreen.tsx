@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import confetti from "canvas-confetti";
 import type { RunResult } from "@/lib/types";
+import type { CareerStats } from "@/lib/auth";
 import { nextRank, rankForScore, rankProgress } from "@/lib/ranks";
 import { getLanguage } from "@/lib/languages";
 import { sfx } from "@/lib/sound";
@@ -38,6 +39,11 @@ export default function ResultsScreen({
   result,
   isBest,
   isRankUp,
+  signedIn,
+  runSaved,
+  career,
+  onSignUpToSave,
+  onLeaderboard,
   onPlayAgain,
   onNewGame,
   onHome,
@@ -45,6 +51,11 @@ export default function ResultsScreen({
   result: RunResult;
   isBest: boolean;
   isRankUp: boolean;
+  signedIn: boolean;
+  runSaved: boolean;
+  career: CareerStats | null;
+  onSignUpToSave: () => void;
+  onLeaderboard: () => void;
   onPlayAgain: () => void;
   onNewGame: () => void;
   onHome: () => void;
@@ -65,11 +76,11 @@ export default function ResultsScreen({
   }, []);
 
   async function share() {
-    const text = `I scored ${result.score.toLocaleString()} on Quizbit and ranked ${rank.glyph} ${rank.title}! Can you beat me?`;
+    const text = `I scored ${result.score.toLocaleString()} on QuizBit and ranked ${rank.glyph} ${rank.title}! Can you beat me?`;
     const url = "https://quizbit.nublear.com";
     try {
       if (navigator.share) {
-        await navigator.share({ title: "Quizbit", text, url });
+        await navigator.share({ title: "QuizBit", text, url });
         return;
       }
     } catch {
@@ -193,6 +204,53 @@ export default function ResultsScreen({
         />
         <StatCard label="Best streak" value={`${result.bestStreak}🔥`} />
       </div>
+
+      {/* Save progress / account */}
+      {!signedIn ? (
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.55 }}
+          className="mt-6 rounded-2xl border border-violet/40 bg-gradient-to-br from-violet/15 to-cyan/10 p-4 text-left"
+        >
+          <div className="flex items-center gap-2 font-display font-bold text-ink">
+            💾 Save your progress
+          </div>
+          <p className="mt-1 text-sm text-muted">
+            Create a free account to keep a lifetime score, sync across devices,
+            and climb the global leaderboard.
+          </p>
+          <div className="mt-3">
+            <Button onClick={onSignUpToSave} full>
+              Sign up to save this score
+            </Button>
+          </div>
+        </motion.div>
+      ) : (
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.55 }}
+          className="mt-6 flex items-center justify-between gap-3 rounded-2xl border border-emerald/30 bg-emerald/10 px-4 py-3 text-left"
+        >
+          <div>
+            <div className="text-sm font-bold text-emerald">
+              {runSaved ? "✓ Saved to your account" : "Saving…"}
+            </div>
+            {career && (
+              <div className="text-xs text-muted">
+                Lifetime score: {career.lifetimeScore.toLocaleString()}
+              </div>
+            )}
+          </div>
+          <button
+            onClick={onLeaderboard}
+            className="shrink-0 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-sm font-semibold text-ink transition-colors hover:bg-white/10"
+          >
+            🏆 Leaderboard
+          </button>
+        </motion.div>
+      )}
 
       {/* Actions */}
       <div className="mt-8 flex flex-col items-center gap-3">

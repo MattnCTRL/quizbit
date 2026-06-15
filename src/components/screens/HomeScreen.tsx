@@ -3,11 +3,13 @@
 import { motion } from "motion/react";
 import Logo from "@/components/ui/Logo";
 import Button from "@/components/ui/Button";
+import DevPulse from "@/components/home/DevPulse";
 import type { Stats } from "@/lib/storage";
+import type { CareerStats } from "@/lib/auth";
 import { rankForScore } from "@/lib/ranks";
 
 const FEATURES = [
-  { icon: "🧩", title: "5 challenge types", desc: "Output, bugs, blanks & more" },
+  { icon: "📖", title: "Learn as you play", desc: "Every answer explained" },
   { icon: "🌐", title: "16 languages", desc: "Or hit Surprise Me" },
   { icon: "🔥", title: "Combo scoring", desc: "Chain answers, multiply points" },
   { icon: "👑", title: "Climb the ranks", desc: "Bit Beginner → Architect" },
@@ -15,15 +17,25 @@ const FEATURES = [
 
 export default function HomeScreen({
   stats,
+  career,
+  signedIn,
   totalQuestions,
   onStart,
+  onLeaderboard,
+  onSignIn,
 }: {
   stats: Stats;
+  career: CareerStats | null;
+  signedIn: boolean;
   totalQuestions: number;
   onStart: () => void;
+  onLeaderboard: () => void;
+  onSignIn: () => void;
 }) {
-  const hasHistory = stats.gamesPlayed > 0;
-  const rank = rankForScore(stats.bestScore);
+  const localHistory = stats.gamesPlayed > 0;
+  const showCareer = signedIn && career && career.gamesPlayed > 0;
+  const bestForRank = showCareer ? career!.bestScore : stats.bestScore;
+  const rank = rankForScore(bestForRank);
 
   return (
     <motion.div
@@ -31,7 +43,7 @@ export default function HomeScreen({
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -16 }}
       transition={{ duration: 0.4, ease: "easeOut" }}
-      className="mx-auto flex w-full max-w-2xl flex-col items-center px-5 pb-16 pt-10 text-center sm:pt-16"
+      className="mx-auto flex w-full max-w-2xl flex-col items-center px-5 pb-16 pt-8 text-center sm:pt-12"
     >
       <motion.div
         initial={{ scale: 0.8, opacity: 0 }}
@@ -56,38 +68,79 @@ export default function HomeScreen({
         transition={{ delay: 0.25 }}
         className="mt-4 max-w-md text-pretty text-base text-muted sm:text-lg"
       >
-        A fast, fun quiz arcade for developers. Answer, combo, and climb — from
-        your first <span className="font-mono text-ink">println</span> to kernel
-        wizardry.
+        A fast, fun way to learn — every question teaches you something, with the
+        answer explained the moment you respond. Combo, climb, and actually
+        remember it.
       </motion.p>
 
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.35 }}
-        className="mt-8"
+        className="mt-8 flex flex-col items-center gap-3"
       >
-        <Button onClick={onStart} className="text-lg">
-          ▶ Play now
-        </Button>
-        <p className="mt-3 font-mono text-xs text-muted">
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <Button onClick={onStart} className="text-lg">
+            ▶ Play now
+          </Button>
+          <Button onClick={onLeaderboard} variant="outline">
+            🏆 Leaderboard
+          </Button>
+        </div>
+        <p className="font-mono text-xs text-muted">
           {totalQuestions.toLocaleString()}+ questions · free · no sign-up
+          required
         </p>
       </motion.div>
 
-      {hasHistory && (
+      {showCareer ? (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.45 }}
           className="glass mt-8 flex w-full items-center justify-around gap-2 rounded-2xl px-4 py-3"
         >
-          <Stat label="Best score" value={stats.bestScore.toLocaleString()} />
+          <Stat label="Lifetime" value={career!.lifetimeScore.toLocaleString()} />
           <Divider />
-          <Stat label="Top rank" value={`${rank.glyph} ${rank.title}`} small />
+          <Stat label="Rank" value={`${rank.glyph} ${rank.title}`} small />
           <Divider />
-          <Stat label="Games" value={String(stats.gamesPlayed)} />
+          <Stat label="Games" value={String(career!.gamesPlayed)} />
         </motion.div>
+      ) : localHistory ? (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.45 }}
+          className="mt-8 w-full"
+        >
+          <div className="glass flex w-full items-center justify-around gap-2 rounded-2xl px-4 py-3">
+            <Stat label="Best score" value={stats.bestScore.toLocaleString()} />
+            <Divider />
+            <Stat label="Top rank" value={`${rank.glyph} ${rank.title}`} small />
+            <Divider />
+            <Stat label="Games" value={String(stats.gamesPlayed)} />
+          </div>
+          {!signedIn && (
+            <button
+              onClick={onSignIn}
+              className="mt-3 text-sm text-muted transition-colors hover:text-ink"
+            >
+              Sign in to save your progress &amp; compete →
+            </button>
+          )}
+        </motion.div>
+      ) : (
+        !signedIn && (
+          <motion.button
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.45 }}
+            onClick={onSignIn}
+            className="mt-6 text-sm text-muted transition-colors hover:text-ink"
+          >
+            Have an account? Sign in to sync your progress →
+          </motion.button>
+        )
       )}
 
       <motion.div
@@ -107,6 +160,8 @@ export default function HomeScreen({
           </div>
         ))}
       </motion.div>
+
+      <DevPulse />
     </motion.div>
   );
 }

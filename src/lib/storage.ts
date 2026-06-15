@@ -1,5 +1,6 @@
 import type { GameMode, RunResult } from "./types";
 import { rankForScore } from "./ranks";
+import { DEFAULT_PACE, type Pace } from "./pace";
 
 const KEY = "quizbit:stats:v1";
 const SETTINGS_KEY = "quizbit:settings:v1";
@@ -77,9 +78,10 @@ export function recordRun(result: RunResult): {
 
 export interface Settings {
   muted: boolean;
+  pace: Pace;
 }
 
-export const DEFAULT_SETTINGS: Settings = { muted: false };
+export const DEFAULT_SETTINGS: Settings = { muted: false, pace: DEFAULT_PACE };
 
 export function loadSettings(): Settings {
   if (typeof window === "undefined") return DEFAULT_SETTINGS;

@@ -7,6 +7,7 @@ import { useQuizRun } from "@/lib/useQuizRun";
 import { comboMultiplier } from "@/lib/scoring";
 import { getLanguage } from "@/lib/languages";
 import { sfx } from "@/lib/sound";
+import type { Pace } from "@/lib/pace";
 import type { GameMode, LanguageId, RunResult } from "@/lib/types";
 import Hud from "@/components/game/Hud";
 import QuestionCard from "@/components/game/QuestionCard";
@@ -26,17 +27,23 @@ function burst(intensity: number) {
 export default function GameScreen({
   scope,
   mode,
+  pace,
   muted,
   onFinish,
   onQuit,
 }: {
   scope: LanguageId | "surprise";
   mode: GameMode;
+  pace: Pace;
   muted: boolean;
   onFinish: (result: RunResult) => void;
   onQuit: () => void;
 }) {
-  const { state, current, answer } = useQuizRun(scope, mode);
+  const { state, current, answer, next, revealDelay } = useQuizRun(
+    scope,
+    mode,
+    pace,
+  );
   const [shaking, setShaking] = useState(false);
   const prevMult = useRef(1);
   const finished = useRef(false);
@@ -68,6 +75,19 @@ export default function GameScreen({
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.answered]);
+
+  // Advance from the reveal with Enter / Space / →
+  useEffect(() => {
+    if (state.phase !== "reveal") return;
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Enter" || e.key === " " || e.key === "ArrowRight") {
+        e.preventDefault();
+        next();
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [state.phase, next]);
 
   // Finish once
   useEffect(() => {
@@ -103,6 +123,8 @@ export default function GameScreen({
   const totalQMs = state.cfg.perQuestionSeconds * 1000;
   const qFrac = perQuestion ? Math.max(0, 1 - state.qElapsed / totalQMs) : 0;
   const showGlobal = state.cfg.totalSeconds > 0;
+  const revealed = state.phase === "reveal";
+  const wasRight = state.lastCorrect === true;
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col px-4 pb-12 pt-5 sm:px-5">
@@ -129,22 +151,19 @@ export default function GameScreen({
             globalSeconds={Math.max(0, Math.ceil(state.globalRemaining / 1000))}
             showGlobal={showGlobal}
           />
-          {/* floating points */}
           <AnimatePresence>
-            {state.phase === "reveal" &&
-              state.lastCorrect &&
-              state.lastGain > 0 && (
-                <motion.span
-                  key={state.answered}
-                  initial={{ opacity: 0, y: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, y: -34, scale: 1.1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.7 }}
-                  className="pointer-events-none absolute left-0 top-6 font-display text-lg font-bold text-emerald"
-                >
-                  +{state.lastGain}
-                </motion.span>
-              )}
+            {revealed && wasRight && state.lastGain > 0 && (
+              <motion.span
+                key={state.answered}
+                initial={{ opacity: 0, y: 0, scale: 0.8 }}
+                animate={{ opacity: 1, y: -34, scale: 1.1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.7 }}
+                className="pointer-events-none absolute left-0 top-6 font-display text-lg font-bold text-emerald"
+              >
+                +{state.lastGain}
+              </motion.span>
+            )}
           </AnimatePresence>
         </div>
       </div>
@@ -163,7 +182,7 @@ export default function GameScreen({
             <QuestionCard
               question={current}
               lang={lang}
-              phase={state.phase === "reveal" ? "reveal" : "question"}
+              phase={revealed ? "reveal" : "question"}
               selected={state.selected}
               onAnswer={answer}
             />
@@ -171,25 +190,72 @@ export default function GameScreen({
         </AnimatePresence>
       </div>
 
+      {/* Continue / auto-advance */}
+      <div className="mt-4 h-12">
+        <AnimatePresence>
+          {revealed && (
+            <motion.button
+              key="continue"
+              data-testid="continue"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              onClick={next}
+              className={`relative flex w-full items-center justify-center gap-2 overflow-hidden rounded-2xl border px-5 py-3 font-semibold transition-colors ${
+                wasRight
+                  ? "border-emerald/40 bg-emerald/10 text-emerald hover:bg-emerald/20"
+                  : "border-violet/40 bg-violet/10 text-violet hover:bg-violet/20"
+              }`}
+            >
+              <motion.span
+                key={state.index}
+                className="absolute inset-y-0 left-0 bg-white/10"
+                initial={{ width: "100%" }}
+                animate={{ width: "0%" }}
+                transition={{ duration: revealDelay / 1000, ease: "linear" }}
+              />
+              <span className="relative z-10">
+                {wasRight ? "Continue" : "Got it — continue"} →
+              </span>
+            </motion.button>
+          )}
+        </AnimatePresence>
+      </div>
+
       {/* hint */}
-      <p className="mt-4 text-center text-xs text-muted/70">
-        Tip: press{" "}
-        <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[0.7rem]">
-          1
-        </kbd>
-        –
-        <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[0.7rem]">
-          4
-        </kbd>{" "}
-        or{" "}
-        <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[0.7rem]">
-          A
-        </kbd>
-        –
-        <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[0.7rem]">
-          D
-        </kbd>{" "}
-        to answer
+      <p className="mt-2 text-center text-xs text-muted/70">
+        {revealed ? (
+          <>
+            {wasRight
+              ? "Nice. "
+              : "Take a sec to learn the correct answer above. "}
+            Press{" "}
+            <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[0.7rem]">
+              Enter
+            </kbd>{" "}
+            to continue
+          </>
+        ) : (
+          <>
+            Press{" "}
+            <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[0.7rem]">
+              1
+            </kbd>
+            –
+            <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[0.7rem]">
+              4
+            </kbd>{" "}
+            or{" "}
+            <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[0.7rem]">
+              A
+            </kbd>
+            –
+            <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[0.7rem]">
+              D
+            </kbd>{" "}
+            to answer
+          </>
+        )}
       </p>
     </div>
   );

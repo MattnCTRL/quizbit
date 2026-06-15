@@ -46,7 +46,7 @@ export default function Logo({
         <span
           className={`font-display font-bold tracking-tight ${text} text-gradient`}
         >
-          Quizbit
+          QuizBit
         </span>
         {showTag && (
           <span className="mt-1 text-[0.62rem] font-semibold uppercase tracking-[0.32em] text-muted">

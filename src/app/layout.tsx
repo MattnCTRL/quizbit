@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
+import { AuthProvider } from "@/lib/auth";
 
 const sans = Geist({
   variable: "--font-sans",
@@ -23,12 +24,12 @@ const SITE = "https://quizbit.nublear.com";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: "Quizbit — Level up your code knowledge",
-    template: "%s · Quizbit",
+    default: "QuizBit — Level up your code knowledge",
+    template: "%s · QuizBit",
   },
   description:
     "A fast, fun coding quiz arcade. Test yourself across 16 languages with multiple choice, predict-the-output, fill-the-blank and find-the-bug challenges. Rack up combos, climb the ranks. A Nublear game.",
-  applicationName: "Quizbit",
+  applicationName: "QuizBit",
   keywords: [
     "coding quiz",
     "programming game",
@@ -40,16 +41,16 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Nublear" }],
   openGraph: {
-    title: "Quizbit — Level up your code knowledge",
+    title: "QuizBit — Level up your code knowledge",
     description:
       "A fast, fun coding quiz arcade across 16 languages. Rack up combos, climb the ranks.",
     url: SITE,
-    siteName: "Quizbit",
+    siteName: "QuizBit",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Quizbit — Level up your code knowledge",
+    title: "QuizBit — Level up your code knowledge",
     description:
       "A fast, fun coding quiz arcade across 16 languages. Rack up combos, climb the ranks.",
   },
@@ -78,7 +79,9 @@ export default function RootLayout({
       lang="en"
       className={`${sans.variable} ${mono.variable} ${display.variable} h-full antialiased`}
     >
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">
+        <AuthProvider>{children}</AuthProvider>
+      </body>
     </html>
   );
 }

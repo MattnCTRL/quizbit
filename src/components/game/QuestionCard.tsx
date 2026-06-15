@@ -151,6 +151,14 @@ function QuestionCard({
                   <span className="text-rose">✕ Not quite</span>
                 )}
               </div>
+              {selected !== question.answer && (
+                <p className="mb-1.5 text-sm">
+                  <span className="text-muted">Correct answer: </span>
+                  <span className="font-semibold text-emerald">
+                    {question.options[question.answer]}
+                  </span>
+                </p>
+              )}
               <p className="text-sm leading-relaxed text-ink/85">
                 {question.explanation}
               </p>

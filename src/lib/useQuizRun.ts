@@ -4,6 +4,7 @@ import { useCallback, useEffect, useReducer } from "react";
 import type { AnswerRecord, GameMode, LanguageId, Question } from "./types";
 import { MODE_CONFIG, type ModeConfig, questionScore } from "./scoring";
 import { buildInitialQueue, moreQuestions } from "./questions";
+import { getPace, type Pace } from "./pace";
 
 const TIME_PENALTY_MS = 5000; // time-attack wrong-answer penalty
 const NOMINAL_TA_MS = 12000; // nominal answer window for time-attack speed bonus
@@ -185,7 +186,11 @@ function reducer(s: RunState, a: Action): RunState {
   }
 }
 
-export function useQuizRun(scope: LanguageId | "surprise", mode: GameMode) {
+export function useQuizRun(
+  scope: LanguageId | "surprise",
+  mode: GameMode,
+  pace: Pace,
+) {
   const [state, dispatch] = useReducer(reducer, { scope, mode }, init);
 
   useEffect(() => {
@@ -193,20 +198,18 @@ export function useQuizRun(scope: LanguageId | "surprise", mode: GameMode) {
     return () => clearInterval(id);
   }, []);
 
-  // Auto-advance from the reveal screen; wrong answers linger so you can read why.
+  // Auto-advance from the reveal screen. Wrong answers linger much longer so you
+  // can read the correct answer and learn from the mistake. You can also advance
+  // manually (the "Continue" button / Enter) at any time.
+  const revealDelay = state.lastCorrect
+    ? getPace(pace).revealCorrectMs
+    : getPace(pace).revealWrongMs;
+
   useEffect(() => {
     if (state.phase !== "reveal") return;
-    const fast = state.mode === "timeattack";
-    const delay = state.lastCorrect
-      ? fast
-        ? 750
-        : 1400
-      : fast
-        ? 1500
-        : 2700;
-    const id = setTimeout(() => dispatch({ type: "NEXT" }), delay);
+    const id = setTimeout(() => dispatch({ type: "NEXT" }), revealDelay);
     return () => clearTimeout(id);
-  }, [state.phase, state.index, state.lastCorrect, state.mode]);
+  }, [state.phase, state.index, revealDelay]);
 
   const answer = useCallback((choice: number) => {
     dispatch({ type: "ANSWER", choice });
@@ -216,5 +219,5 @@ export function useQuizRun(scope: LanguageId | "surprise", mode: GameMode) {
   }, []);
 
   const current = state.queue[state.index];
-  return { state, current, answer, next };
+  return { state, current, answer, next, revealDelay };
 }

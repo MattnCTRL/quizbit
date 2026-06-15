@@ -1,63 +1,87 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import Background from "@/components/ui/Background";
 import Logo from "@/components/ui/Logo";
+import AccountButton from "@/components/ui/AccountButton";
+import SettingsModal from "@/components/ui/SettingsModal";
+import AuthModal from "@/components/auth/AuthModal";
 import HomeScreen from "@/components/screens/HomeScreen";
 import LanguageSelectScreen from "@/components/screens/LanguageSelectScreen";
 import ModeSelectScreen from "@/components/screens/ModeSelectScreen";
 import GameScreen from "@/components/screens/GameScreen";
 import ResultsScreen from "@/components/screens/ResultsScreen";
+import LeaderboardScreen from "@/components/screens/LeaderboardScreen";
 import { countsByLanguage, TOTAL_QUESTIONS } from "@/lib/questions";
 import {
+  DEFAULT_SETTINGS,
   EMPTY_STATS,
   loadSettings,
   loadStats,
   recordRun,
   saveSettings,
+  type Settings,
   type Stats,
 } from "@/lib/storage";
 import { sfx } from "@/lib/sound";
+import { useAuth } from "@/lib/auth";
 import type { GameMode, LanguageId, RunResult, Screen } from "@/lib/types";
 
+type View = Screen | "leaderboard";
+
+interface AuthModalState {
+  initial: "login" | "signup";
+  reason?: string;
+  fromResults: boolean;
+}
+
 export default function Page() {
-  const [view, setView] = useState<Screen>("home");
+  const auth = useAuth();
+
+  const [view, setView] = useState<View>("home");
   const [scope, setScope] = useState<LanguageId | "surprise">("surprise");
   const [mode, setMode] = useState<GameMode>("classic");
   const [runId, setRunId] = useState(0);
   const [result, setResult] = useState<RunResult | null>(null);
-  const [resultMeta, setResultMeta] = useState({
-    isBest: false,
-    isRankUp: false,
-  });
+  const [resultMeta, setResultMeta] = useState({ isBest: false, isRankUp: false });
+  const [lastRun, setLastRun] = useState<RunResult | null>(null);
+  const [runSaved, setRunSaved] = useState(false);
+  const [saveAfterAuth, setSaveAfterAuth] = useState(false);
   const [stats, setStats] = useState<Stats>(EMPTY_STATS);
-  const [muted, setMuted] = useState(false);
+  const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [authModal, setAuthModal] = useState<AuthModalState | null>(null);
 
   const counts = useMemo(() => countsByLanguage(), []);
 
   useEffect(() => {
     setStats(loadStats());
     const s = loadSettings();
-    setMuted(s.muted);
+    setSettings(s);
     sfx.setMuted(s.muted);
   }, []);
 
-  function toggleMute() {
-    setMuted((m) => {
-      const next = !m;
-      sfx.setMuted(next);
-      saveSettings({ muted: next });
-      if (!next) {
-        sfx.unlock();
-        sfx.play("click");
-      }
-      return next;
-    });
+  // Save the just-finished run once the user account becomes available.
+  useEffect(() => {
+    if (auth.user && saveAfterAuth && lastRun && !runSaved) {
+      void auth.saveRun(lastRun).then((ok) => {
+        setRunSaved(ok);
+        setSaveAfterAuth(false);
+      });
+    }
+  }, [auth, saveAfterAuth, lastRun, runSaved]);
+
+  function updateSettings(next: Settings) {
+    setSettings(next);
+    saveSettings(next);
+    sfx.setMuted(next.muted);
   }
 
   function startGame() {
     setRunId((id) => id + 1);
+    setRunSaved(false);
+    setLastRun(null);
     setView("playing");
   }
 
@@ -66,8 +90,23 @@ export default function Page() {
     setStats(ns);
     setResult(r);
     setResultMeta({ isBest, isRankUp });
+    setLastRun(r);
+    setRunSaved(false);
+    if (auth.user) {
+      void auth.saveRun(r).then((ok) => setRunSaved(ok));
+    }
     setView("results");
   }
+
+  const openAuth = useCallback((s: AuthModalState) => setAuthModal(s), []);
+
+  function onAuthSuccess() {
+    const fromResults = authModal?.fromResults;
+    setAuthModal(null);
+    if (fromResults) setSaveAfterAuth(true);
+  }
+
+  const username = auth.profile?.username ?? null;
 
   return (
     <>
@@ -82,13 +121,25 @@ export default function Page() {
               <Logo size="sm" showTag={false} />
             </button>
           )}
-          <button
-            onClick={toggleMute}
-            aria-label={muted ? "Unmute" : "Mute"}
-            className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/5 text-lg transition-colors hover:bg-white/10"
-          >
-            {muted ? "🔇" : "🔊"}
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setSettingsOpen(true)}
+              aria-label="Settings"
+              className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/5 text-lg transition-colors hover:bg-white/10"
+            >
+              ⚙️
+            </button>
+            {auth.enabled && (
+              <AccountButton
+                username={username}
+                onSignIn={() =>
+                  openAuth({ initial: "login", fromResults: false })
+                }
+                onSignOut={() => auth.signOut()}
+                onLeaderboard={() => setView("leaderboard")}
+              />
+            )}
+          </div>
         </header>
       )}
 
@@ -98,8 +149,14 @@ export default function Page() {
             <HomeScreen
               key="home"
               stats={stats}
+              career={auth.career}
+              signedIn={!!auth.user}
               totalQuestions={TOTAL_QUESTIONS}
               onStart={() => setView("language")}
+              onLeaderboard={() => setView("leaderboard")}
+              onSignIn={() =>
+                openAuth({ initial: "signup", fromResults: false })
+              }
             />
           )}
 
@@ -134,7 +191,8 @@ export default function Page() {
               key={`game-${runId}`}
               scope={scope}
               mode={mode}
-              muted={muted}
+              pace={settings.pace}
+              muted={settings.muted}
               onFinish={handleFinish}
               onQuit={() => setView("home")}
             />
@@ -146,13 +204,53 @@ export default function Page() {
               result={result}
               isBest={resultMeta.isBest}
               isRankUp={resultMeta.isRankUp}
+              signedIn={!!auth.user}
+              runSaved={runSaved}
+              career={auth.career}
+              onSignUpToSave={() =>
+                openAuth({
+                  initial: "signup",
+                  reason: "Save this score and start a lifetime streak.",
+                  fromResults: true,
+                })
+              }
+              onLeaderboard={() => setView("leaderboard")}
               onPlayAgain={startGame}
               onNewGame={() => setView("language")}
               onHome={() => setView("home")}
             />
           )}
+
+          {view === "leaderboard" && (
+            <LeaderboardScreen
+              key="leaderboard"
+              currentUsername={username}
+              onBack={() => setView("home")}
+              onJoin={() =>
+                openAuth({ initial: "signup", fromResults: false })
+              }
+            />
+          )}
         </AnimatePresence>
       </main>
+
+      <AnimatePresence>
+        {settingsOpen && (
+          <SettingsModal
+            settings={settings}
+            onChange={updateSettings}
+            onClose={() => setSettingsOpen(false)}
+          />
+        )}
+        {authModal && (
+          <AuthModal
+            initial={authModal.initial}
+            reason={authModal.reason}
+            onClose={() => setAuthModal(null)}
+            onSuccess={onAuthSuccess}
+          />
+        )}
+      </AnimatePresence>
 
       {view === "home" && (
         <footer className="mx-auto mt-2 w-full max-w-4xl px-5 pb-8 text-center text-xs text-muted/70">
