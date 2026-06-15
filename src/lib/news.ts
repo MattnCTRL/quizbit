@@ -1,4 +1,4 @@
-// "Dev Pulse" — a live, auto-updating feed of noteworthy developer news
+// "Dev Pulse": a live, auto-updating feed of noteworthy developer news
 // (AI launches, dev-world updates, new repos) pulled client-side from the
 // public Hacker News Algolia API. No key, CORS-enabled. Cached in localStorage
 // so it shows instantly and refreshes in the background.

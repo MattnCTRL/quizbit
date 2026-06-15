@@ -68,7 +68,7 @@ export default function HomeScreen({
         transition={{ delay: 0.25 }}
         className="mt-4 max-w-md text-pretty text-base text-muted sm:text-lg"
       >
-        A fast, fun way to learn — every question teaches you something, with the
+        A fast, fun way to learn. Every question teaches you something, with the
         answer explained the moment you respond. Combo, climb, and actually
         remember it.
       </motion.p>

@@ -215,7 +215,7 @@ export default function GameScreen({
                 transition={{ duration: revealDelay / 1000, ease: "linear" }}
               />
               <span className="relative z-10">
-                {wasRight ? "Continue" : "Got it — continue"} →
+                {wasRight ? "Continue" : "Got it, continue"} →
               </span>
             </motion.button>
           )}
@@ -241,7 +241,7 @@ export default function GameScreen({
             <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[0.7rem]">
               1
             </kbd>
-            –
+            -
             <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[0.7rem]">
               4
             </kbd>{" "}
@@ -249,7 +249,7 @@ export default function GameScreen({
             <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[0.7rem]">
               A
             </kbd>
-            –
+            -
             <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[0.7rem]">
               D
             </kbd>{" "}

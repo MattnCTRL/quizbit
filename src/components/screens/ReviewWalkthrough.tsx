@@ -68,7 +68,7 @@ export default function ReviewWalkthrough({
                 📖 Learn from your misses
               </h2>
               <p className="text-xs text-muted">
-                Mistake {i + 1} of {total} — here&apos;s how to nail it next time.
+                Mistake {i + 1} of {total}. Here&apos;s how to nail it next time.
               </p>
             </div>
             <button

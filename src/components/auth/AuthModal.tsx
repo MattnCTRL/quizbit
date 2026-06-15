@@ -123,7 +123,7 @@ export default function AuthModal({
               onChange={setUsername}
               placeholder="codeninja"
               autoComplete="username"
-              hint="3–20 letters, numbers or _"
+              hint="3-20 letters, numbers or _"
             />
           )}
           <Field

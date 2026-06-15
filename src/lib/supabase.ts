@@ -5,7 +5,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-// The whole game works without Supabase configured — accounts are optional.
+// The whole game works without Supabase configured; accounts are optional.
 // When env vars are missing, `supabase` is null and the UI hides account features.
 export const supabase: SupabaseClient | null =
   url && key

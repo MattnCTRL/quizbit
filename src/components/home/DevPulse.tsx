@@ -42,7 +42,7 @@ export default function DevPulse() {
           <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald" />
         </span>
         <h3 className="font-display text-lg font-bold text-ink">Dev Pulse</h3>
-        <span className="text-xs text-muted">— what developers are reading now</span>
+        <span className="text-xs text-muted">what developers are reading right now</span>
       </div>
 
       <div className="grid gap-2 sm:grid-cols-2">

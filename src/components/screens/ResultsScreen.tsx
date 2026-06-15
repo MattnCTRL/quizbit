@@ -286,7 +286,7 @@ export default function ResultsScreen({
           >
             <span>
               📖 Review your {missed.length}{" "}
-              {missed.length === 1 ? "miss" : "misses"} — learn the right answers
+              {missed.length === 1 ? "miss" : "misses"}: learn the right answers
             </span>
             <span className="text-violet">→</span>
           </button>

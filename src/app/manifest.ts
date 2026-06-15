@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "QuizBit — Coding Quiz Arcade",
+    name: "QuizBit: Coding Quiz Arcade",
     short_name: "QuizBit",
     description:
       "A fast, fun coding quiz arcade. Test yourself across 16 languages and climb the ranks.",

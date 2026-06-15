@@ -79,7 +79,7 @@ export default function LeaderboardScreen({
         <Empty>Loading…</Empty>
       ) : rows.length === 0 ? (
         <div className="mt-8 text-center">
-          <Empty>No scores yet — be the first on the board!</Empty>
+          <Empty>No scores yet. Be the first on the board!</Empty>
           {!currentUsername && (
             <div className="mt-4 flex justify-center">
               <Button onClick={onJoin}>Create an account</Button>

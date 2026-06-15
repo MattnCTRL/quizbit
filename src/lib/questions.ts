@@ -150,6 +150,6 @@ export function moreQuestions(
   if (deck.length === 0) return [];
   const fresh = shuffle(deck.filter((q) => !recentIds.has(q.id)));
   if (fresh.length >= count) return fresh.slice(0, count);
-  // Not enough unseen — allow repeats from a fresh shuffle.
+  // Not enough unseen, so allow repeats from a fresh shuffle.
   return [...fresh, ...shuffle(deck)].slice(0, count);
 }

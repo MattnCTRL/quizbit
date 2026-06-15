@@ -38,7 +38,7 @@
     "code": "Initial heap (array, 0-indexed):\nindex: 0  1  2  3  4  5\nvalue: 50 30 40 10 20 35",
     "options": ["40", "35", "30", "50"],
     "answer": 0,
-    "explanation": "Delete-max moves the last element (35) to the root, then sifts down: 35 vs children 30 and 40 — swap with the larger child 40, which becomes the new root."
+    "explanation": "Delete-max moves the last element (35) to the root, then sifts down: 35 vs children 30 and 40, swap with the larger child 40, which becomes the new root."
   },
   {
     "id": "general-d4-05",
@@ -143,7 +143,7 @@
     "prompt": "A function makes a recursive call to itself as its very last action, with nothing left to compute afterward. What optimization can a compiler/runtime apply, and what does it prevent?",
     "options": ["Tail-call optimization, which reuses the current stack frame and prevents stack overflow from deep recursion", "Memoization, which caches return values and prevents recomputation", "Loop unrolling, which prevents branch mispredictions", "Inlining, which prevents heap allocation"],
     "answer": 0,
-    "explanation": "When the recursive call is in tail position, its result is the caller's result, so the runtime can replace the current frame instead of pushing a new one — tail-call optimization, avoiding stack growth."
+    "explanation": "When the recursive call is in tail position, its result is the caller's result, so the runtime can replace the current frame instead of pushing a new one, tail-call optimization, avoiding stack growth."
   },
   {
     "id": "general-d4-15",

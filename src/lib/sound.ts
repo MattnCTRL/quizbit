@@ -1,4 +1,4 @@
-// Tiny Web Audio synth for game SFX — no asset files, generated on the fly.
+// Tiny Web Audio synth for game SFX. No asset files, generated on the fly.
 
 type Voice = {
   freqs: number[];

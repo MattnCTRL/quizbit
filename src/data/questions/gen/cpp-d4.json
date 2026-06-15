@@ -202,10 +202,10 @@
     "difficulty": 4,
     "prompt": "Given `int arr[5];`, what is the type of the expression `&arr`?",
     "options": [
-      "int (*)[5] — pointer to array of 5 ints",
-      "int* — pointer to int",
-      "int** — pointer to pointer to int",
-      "int[5]* — array of 5 int pointers"
+      "int (*)[5], pointer to array of 5 ints",
+      "int*, pointer to int",
+      "int**, pointer to pointer to int",
+      "int[5]*, array of 5 int pointers"
     ],
     "answer": 0,
     "explanation": "arr decays to int* in most contexts, but &arr takes the address of the whole array object, yielding int (*)[5], a pointer to an array of 5 ints. Adding 1 to it advances by 5 ints."

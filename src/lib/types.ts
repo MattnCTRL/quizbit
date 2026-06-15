@@ -40,7 +40,7 @@ export interface Question {
   options: string[];
   /** Index into `options` of the correct answer. */
   answer: number;
-  /** Shown after the player answers — teaches the concept. */
+  /** Shown after the player answers; teaches the concept. */
   explanation: string;
   tags?: string[];
 }

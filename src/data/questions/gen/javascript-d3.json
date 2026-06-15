@@ -19,7 +19,7 @@
     "code": "console.log(typeof null);",
     "options": ["\"object\"", "\"null\"", "\"undefined\"", "\"number\""],
     "answer": 0,
-    "explanation": "typeof null returns \"object\" — a long-standing quirk of JavaScript that has been kept for backward compatibility."
+    "explanation": "typeof null returns \"object\", a long-standing quirk of JavaScript that has been kept for backward compatibility."
   },
   {
     "id": "javascript-d3-03",

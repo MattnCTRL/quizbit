@@ -24,7 +24,7 @@ const SITE = "https://quizbit.nublear.com";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: "QuizBit — Level up your code knowledge",
+    default: "QuizBit: Level up your code knowledge",
     template: "%s · QuizBit",
   },
   description:
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Nublear" }],
   openGraph: {
-    title: "QuizBit — Level up your code knowledge",
+    title: "QuizBit: Level up your code knowledge",
     description:
       "A fast, fun coding quiz arcade across 16 languages. Rack up combos, climb the ranks.",
     url: SITE,
@@ -50,15 +50,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "QuizBit — Level up your code knowledge",
+    title: "QuizBit: Level up your code knowledge",
     description:
       "A fast, fun coding quiz arcade across 16 languages. Rack up combos, climb the ranks.",
-  },
-  icons: {
-    icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/favicon.ico" },
-    ],
   },
 };
 

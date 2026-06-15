@@ -28,7 +28,7 @@ export const PACES: PaceConfig[] = [
     id: "standard",
     label: "Standard",
     glyph: "⚡",
-    blurb: "A balanced rhythm — a moment to learn, then keep moving.",
+    blurb: "A balanced rhythm. A moment to learn, then keep moving.",
     revealCorrectMs: 1900,
     revealWrongMs: 4600,
   },

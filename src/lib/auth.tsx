@@ -50,7 +50,7 @@ function friendlyError(message: string): string {
   const m = message.toLowerCase();
   if (m.includes("invalid login")) return "Wrong email or password.";
   if (m.includes("already registered") || m.includes("already been registered"))
-    return "That email already has an account — try logging in.";
+    return "That email already has an account. Try logging in.";
   if (m.includes("rate limit")) return "Too many attempts. Give it a minute.";
   if (m.includes("password")) return "Password must be at least 6 characters.";
   return message;
@@ -112,7 +112,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             prof = inserted as Profile;
             break;
           }
-          // A conflict might be our own row (already created elsewhere) — re-read it.
+          // A conflict might be our own row (already created elsewhere); re-read it.
           const { data: byId } = await supabase
             .from(T.profiles)
             .select("id, username")
@@ -183,12 +183,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     async (email: string, username: string, password: string): Promise<SignResult> => {
       if (!supabase) return { error: "Accounts are not available right now." };
       if (!USERNAME_RE.test(username))
-        return { error: "Username: 3–20 letters, numbers or underscores." };
+        return { error: "Username: 3-20 letters, numbers or underscores." };
       if (password.length < 6)
         return { error: "Password must be at least 6 characters." };
 
       const available = await checkUsername(username);
-      if (!available) return { error: "That username is taken — pick another." };
+      if (!available) return { error: "That username is taken. Pick another." };
 
       const { data, error } = await supabase.auth.signUp({
         email,
