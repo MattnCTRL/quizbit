@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
 import confetti from "canvas-confetti";
 import type { RunResult } from "@/lib/types";
 import type { CareerStats } from "@/lib/auth";
+import ReviewWalkthrough from "@/components/screens/ReviewWalkthrough";
 import { nextRank, rankForScore, rankProgress } from "@/lib/ranks";
 import { getLanguage } from "@/lib/languages";
 import { sfx } from "@/lib/sound";
@@ -65,7 +66,7 @@ export default function ResultsScreen({
   const progress = rankProgress(result.score);
   const accuracy = Math.round(result.accuracy * 100);
   const [copied, setCopied] = useState(false);
-  const [showReview, setShowReview] = useState(false);
+  const [reviewOpen, setReviewOpen] = useState(false);
   const fired = useRef(false);
 
   useEffect(() => {
@@ -273,49 +274,33 @@ export default function ResultsScreen({
         </button>
       </div>
 
-      {/* Review */}
+      {/* Review walkthrough */}
       {missed.length > 0 && (
         <div className="mt-8 text-left">
           <button
-            onClick={() => setShowReview((s) => !s)}
-            className="flex w-full items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-ink transition-colors hover:bg-white/10"
+            onClick={() => {
+              sfx.play("select");
+              setReviewOpen(true);
+            }}
+            className="flex w-full items-center justify-between gap-2 rounded-2xl border border-violet/40 bg-violet/10 px-4 py-3.5 text-sm font-semibold text-ink transition-colors hover:bg-violet/20"
           >
-            <span>📖 Review {missed.length} you missed</span>
-            <span>{showReview ? "▲" : "▼"}</span>
+            <span>
+              📖 Review your {missed.length}{" "}
+              {missed.length === 1 ? "miss" : "misses"} — learn the right answers
+            </span>
+            <span className="text-violet">→</span>
           </button>
-          {showReview && (
-            <div className="mt-3 space-y-3">
-              {missed.map((r, i) => {
-                const lang = getLanguage(r.question.language);
-                return (
-                  <div
-                    key={i}
-                    className="rounded-2xl border border-white/10 bg-white/[0.03] p-4"
-                  >
-                    <div className="mb-1 text-xs font-semibold" style={{ color: lang.color }}>
-                      {lang.name}
-                    </div>
-                    <p className="text-sm font-medium text-ink">
-                      {r.question.prompt}
-                    </p>
-                    {r.question.code && (
-                      <pre className="no-scrollbar mt-2 overflow-x-auto rounded-lg bg-black/40 p-2 font-mono text-xs text-ink/80">
-                        {r.question.code}
-                      </pre>
-                    )}
-                    <p className="mt-2 text-sm text-emerald">
-                      ✓ {r.question.options[r.question.answer]}
-                    </p>
-                    <p className="mt-1 text-xs text-muted">
-                      {r.question.explanation}
-                    </p>
-                  </div>
-                );
-              })}
-            </div>
-          )}
         </div>
       )}
+
+      <AnimatePresence>
+        {reviewOpen && (
+          <ReviewWalkthrough
+            records={missed}
+            onClose={() => setReviewOpen(false)}
+          />
+        )}
+      </AnimatePresence>
     </motion.div>
   );
 }
