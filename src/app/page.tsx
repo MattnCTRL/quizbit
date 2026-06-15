@@ -7,6 +7,7 @@ import Logo from "@/components/ui/Logo";
 import AccountButton from "@/components/ui/AccountButton";
 import SettingsModal from "@/components/ui/SettingsModal";
 import AuthModal from "@/components/auth/AuthModal";
+import UsernameModal from "@/components/auth/UsernameModal";
 import HomeScreen from "@/components/screens/HomeScreen";
 import LanguageSelectScreen from "@/components/screens/LanguageSelectScreen";
 import ModeSelectScreen from "@/components/screens/ModeSelectScreen";
@@ -52,6 +53,7 @@ export default function Page() {
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [authModal, setAuthModal] = useState<AuthModalState | null>(null);
+  const [usernameDismissed, setUsernameDismissed] = useState(false);
 
   const counts = useMemo(() => countsByLanguage(), []);
 
@@ -71,6 +73,11 @@ export default function Page() {
       });
     }
   }, [auth, saveAfterAuth, lastRun, runSaved]);
+
+  // Re-show the "pick a username" prompt for each fresh sign-in.
+  useEffect(() => {
+    setUsernameDismissed(false);
+  }, [auth.user?.id]);
 
   function updateSettings(next: Settings) {
     setSettings(next);
@@ -131,12 +138,14 @@ export default function Page() {
             </button>
             {auth.enabled && (
               <AccountButton
+                loggedIn={!!auth.user}
                 username={username}
                 onSignIn={() =>
                   openAuth({ initial: "login", fromResults: false })
                 }
                 onSignOut={() => auth.signOut()}
                 onLeaderboard={() => setView("leaderboard")}
+                onSetUsername={() => setUsernameDismissed(false)}
               />
             )}
           </div>
@@ -248,6 +257,12 @@ export default function Page() {
             reason={authModal.reason}
             onClose={() => setAuthModal(null)}
             onSuccess={onAuthSuccess}
+          />
+        )}
+        {auth.needsUsername && !usernameDismissed && (
+          <UsernameModal
+            onClose={() => setUsernameDismissed(true)}
+            onClaimed={() => setUsernameDismissed(true)}
           />
         )}
       </AnimatePresence>

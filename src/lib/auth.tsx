@@ -35,6 +35,10 @@ interface AuthContextValue {
   user: User | null;
   profile: Profile | null;
   career: CareerStats | null;
+  /** Signed in, but hasn't picked a username yet (magic-link / passwordless). */
+  needsUsername: boolean;
+  sendMagicLink: (email: string) => Promise<{ error?: string; sent?: boolean }>;
+  claimUsername: (username: string) => Promise<{ error?: string }>;
   signUp: (email: string, username: string, password: string) => Promise<SignResult>;
   signIn: (email: string, password: string) => Promise<SignResult>;
   signOut: () => Promise<void>;
@@ -45,6 +49,7 @@ interface AuthContextValue {
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 export const USERNAME_RE = /^[a-zA-Z0-9_]{3,20}$/;
+const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 
 function friendlyError(message: string): string {
   const m = message.toLowerCase();
@@ -60,6 +65,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [career, setCareer] = useState<CareerStats | null>(null);
+  const [needsUsername, setNeedsUsername] = useState(false);
   const [loading, setLoading] = useState(accountsEnabled);
   const profileLoadedFor = useRef<string | null>(null);
 
@@ -70,22 +76,45 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .select("lifetime_score, best_score, games_played")
       .eq("username", username)
       .maybeSingle();
-    if (data) {
-      setCareer({
-        lifetimeScore: Number(data.lifetime_score) || 0,
-        bestScore: Number(data.best_score) || 0,
-        gamesPlayed: Number(data.games_played) || 0,
-      });
-    } else {
-      setCareer({ lifetimeScore: 0, bestScore: 0, gamesPlayed: 0 });
-    }
+    setCareer({
+      lifetimeScore: Number(data?.lifetime_score) || 0,
+      bestScore: Number(data?.best_score) || 0,
+      gamesPlayed: Number(data?.games_played) || 0,
+    });
   }, []);
+
+  // Insert a profile row, auto-suffixing if the chosen name was just taken.
+  const createProfileRow = useCallback(
+    async (id: string, username: string): Promise<Profile | null> => {
+      if (!supabase) return null;
+      let uname = username;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const { data, error } = await supabase
+          .from(T.profiles)
+          .insert({ id, username: uname })
+          .select("id, username")
+          .maybeSingle();
+        if (!error && data) return data as Profile;
+        const { data: byId } = await supabase
+          .from(T.profiles)
+          .select("id, username")
+          .eq("id", id)
+          .maybeSingle();
+        if (byId) return byId as Profile;
+        if (error && /duplicate|unique/i.test(error.message)) {
+          uname = `${username}_${Math.floor(Math.random() * 900 + 100)}`;
+        } else {
+          return null;
+        }
+      }
+      return null;
+    },
+    [],
+  );
 
   const ensureProfile = useCallback(
     async (u: User) => {
       if (!supabase) return;
-      // Lock immediately so concurrent calls (getSession + onAuthStateChange)
-      // don't both try to insert the same profile and 409 against each other.
       if (profileLoadedFor.current === u.id) return;
       profileLoadedFor.current = u.id;
 
@@ -95,46 +124,33 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .eq("id", u.id)
         .maybeSingle();
 
-      let prof = (existing as Profile | null) ?? null;
-      if (!prof) {
-        const desired =
-          (u.user_metadata?.quizbit_username as string | undefined) ||
-          `player_${u.id.slice(0, 6)}`;
-        let username = desired;
-        // Up to 3 attempts in case the chosen name was just taken.
-        for (let attempt = 0; attempt < 3 && !prof; attempt++) {
-          const { data: inserted, error } = await supabase
-            .from(T.profiles)
-            .insert({ id: u.id, username })
-            .select("id, username")
-            .maybeSingle();
-          if (!error && inserted) {
-            prof = inserted as Profile;
-            break;
-          }
-          // A conflict might be our own row (already created elsewhere); re-read it.
-          const { data: byId } = await supabase
-            .from(T.profiles)
-            .select("id, username")
-            .eq("id", u.id)
-            .maybeSingle();
-          if (byId) {
-            prof = byId as Profile;
-            break;
-          }
-          if (error && /duplicate|unique/i.test(error.message)) {
-            username = `${desired}_${Math.floor(Math.random() * 900 + 100)}`;
-          } else {
-            break;
-          }
+      if (existing) {
+        setProfile(existing as Profile);
+        setNeedsUsername(false);
+        await refreshCareer((existing as Profile).username);
+        return;
+      }
+
+      // Password sign-up supplies a username in metadata — create it now.
+      const desired = (
+        u.user_metadata?.quizbit_username as string | undefined
+      )?.trim();
+      if (desired && USERNAME_RE.test(desired)) {
+        const created = await createProfileRow(u.id, desired);
+        if (created) {
+          setProfile(created);
+          setNeedsUsername(false);
+          await refreshCareer(created.username);
+          return;
         }
       }
 
-      if (!prof) profileLoadedFor.current = null; // let a later attempt retry
-      setProfile(prof);
-      if (prof) await refreshCareer(prof.username);
+      // Magic-link / passwordless: no username yet — prompt the player to pick one.
+      profileLoadedFor.current = null;
+      setProfile(null);
+      setNeedsUsername(true);
     },
-    [refreshCareer],
+    [createProfileRow, refreshCareer],
   );
 
   useEffect(() => {
@@ -160,6 +176,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       } else {
         setProfile(null);
         setCareer(null);
+        setNeedsUsername(false);
         profileLoadedFor.current = null;
       }
     });
@@ -175,9 +192,65 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { data, error } = await supabase.rpc("quizbit_is_username_available", {
       name,
     });
-    if (error) return true; // don't block signup if the check fails
+    if (error) return true; // don't block on a failed check
     return Boolean(data);
   }, []);
+
+  const sendMagicLink = useCallback(
+    async (email: string): Promise<{ error?: string; sent?: boolean }> => {
+      if (!supabase) return { error: "Accounts are not available right now." };
+      const e = email.trim();
+      if (!EMAIL_RE.test(e)) return { error: "Enter a valid email address." };
+      const redirect =
+        typeof window !== "undefined" ? window.location.origin : undefined;
+      const { error } = await supabase.auth.signInWithOtp({
+        email: e,
+        options: { emailRedirectTo: redirect, shouldCreateUser: true },
+      });
+      if (error) return { error: friendlyError(error.message) };
+      return { sent: true };
+    },
+    [],
+  );
+
+  const claimUsername = useCallback(
+    async (username: string): Promise<{ error?: string }> => {
+      if (!supabase || !user) return { error: "You're not signed in." };
+      const name = username.trim();
+      if (!USERNAME_RE.test(name))
+        return { error: "Username: 3-20 letters, numbers or underscores." };
+      const available = await checkUsername(name);
+      if (!available) return { error: "That username is taken. Pick another." };
+
+      const { data, error } = await supabase
+        .from(T.profiles)
+        .insert({ id: user.id, username: name })
+        .select("id, username")
+        .maybeSingle();
+
+      let prof = (data as Profile | null) ?? null;
+      if (!prof) {
+        const { data: byId } = await supabase
+          .from(T.profiles)
+          .select("id, username")
+          .eq("id", user.id)
+          .maybeSingle();
+        prof = (byId as Profile | null) ?? null;
+      }
+      if (!prof) {
+        if (error && /duplicate|unique/i.test(error.message))
+          return { error: "That username is taken. Pick another." };
+        return { error: "Could not save your username. Try again." };
+      }
+
+      profileLoadedFor.current = user.id;
+      setProfile(prof);
+      setNeedsUsername(false);
+      await refreshCareer(prof.username);
+      return {};
+    },
+    [user, checkUsername, refreshCareer],
+  );
 
   const signUp = useCallback(
     async (email: string, username: string, password: string): Promise<SignResult> => {
@@ -226,6 +299,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(null);
     setProfile(null);
     setCareer(null);
+    setNeedsUsername(false);
     profileLoadedFor.current = null;
   }, []);
 
@@ -259,6 +333,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         user,
         profile,
         career,
+        needsUsername,
+        sendMagicLink,
+        claimUsername,
         signUp,
         signIn,
         signOut,

@@ -4,25 +4,41 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 
 export default function AccountButton({
+  loggedIn,
   username,
   onSignIn,
   onSignOut,
   onLeaderboard,
+  onSetUsername,
 }: {
+  loggedIn: boolean;
   username: string | null;
   onSignIn: () => void;
   onSignOut: () => void;
   onLeaderboard: () => void;
+  onSetUsername: () => void;
 }) {
   const [open, setOpen] = useState(false);
 
-  if (!username) {
+  if (!loggedIn) {
     return (
       <button
         onClick={onSignIn}
         className="rounded-xl border border-white/15 bg-white/5 px-3.5 py-2 text-sm font-semibold text-ink transition-colors hover:bg-white/10"
       >
         Log in
+      </button>
+    );
+  }
+
+  // Signed in via magic link but hasn't claimed a username yet.
+  if (!username) {
+    return (
+      <button
+        onClick={onSetUsername}
+        className="rounded-xl border border-amber/50 bg-amber/15 px-3.5 py-2 text-sm font-semibold text-amber transition-colors hover:bg-amber/25"
+      >
+        Pick a username
       </button>
     );
   }
@@ -46,10 +62,7 @@ export default function AccountButton({
       <AnimatePresence>
         {open && (
           <>
-            <div
-              className="fixed inset-0 z-40"
-              onClick={() => setOpen(false)}
-            />
+            <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
             <motion.div
               initial={{ opacity: 0, y: -6, scale: 0.96 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
