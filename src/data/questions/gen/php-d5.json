@@ -1,0 +1,174 @@
+[
+  {
+    "id": "php-d5-01",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "<?php\n$a = [1, 2, 3];\nforeach ($a as &$v) {}\nforeach ($a as $v) {}\nprint_r($a);",
+    "options": ["Array ( [0] => 1 [1] => 2 [2] => 2 )", "Array ( [0] => 1 [1] => 2 [2] => 3 )", "Array ( [0] => 1 [1] => 2 [2] => 1 )", "Array ( [0] => 3 [1] => 3 [2] => 3 )"],
+    "answer": 0,
+    "explanation": "After the first loop, $v is a reference to $a[2]. The second loop reuses $v, so each iteration overwrites $a[2] with the current value; the last non-reference iteration assigns $a[2] (=2 by then) to itself, leaving [1,2,2]."
+  },
+  {
+    "id": "php-d5-02",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "<?php\nvar_dump('0' == false);\nvar_dump('0' == '');\nvar_dump(0 == 'abc');",
+    "options": ["bool(true) bool(false) bool(false)", "bool(false) bool(true) bool(true)", "bool(true) bool(true) bool(true)", "bool(true) bool(false) bool(true)"],
+    "answer": 0,
+    "explanation": "'0'==false is true. '0'=='' is false (two non-numeric strings compared as strings). In PHP 8+, 0=='abc' is false because the int is cast to string '0' and compared to 'abc'."
+  },
+  {
+    "id": "php-d5-03",
+    "language": "php",
+    "type": "true-false",
+    "difficulty": 5,
+    "prompt": "In PHP, the expression `NAN === NAN` evaluates to true.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "NAN is never equal or identical to anything, including itself, per IEEE 754. Use is_nan() to test for NAN."
+  },
+  {
+    "id": "php-d5-04",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "<?php\n$x = 10;\n$f = fn() => $x;\n$x = 20;\necho $f();",
+    "options": ["10", "20", "Null", "Notice: undefined variable"],
+    "answer": 0,
+    "explanation": "Arrow functions capture variables by value at the point of definition (implicit by-value binding). The capture of $x happens when the closure is created, so it holds 10, not the later 20."
+  },
+  {
+    "id": "php-d5-05",
+    "language": "php",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "What is the result type and behavior of the spaceship operator `<=>` when comparing arrays of different lengths, e.g. [1,2] <=> [1,2,3]?",
+    "options": ["Returns -1 because the left array has fewer elements", "Returns 0 because the common elements are equal", "Throws a TypeError", "Returns 1 because longer arrays sort first"],
+    "answer": 0,
+    "explanation": "Array comparison first compares element counts: the array with fewer elements is considered smaller, so [1,2] <=> [1,2,3] yields -1."
+  },
+  {
+    "id": "php-d5-06",
+    "language": "php",
+    "type": "find-bug",
+    "difficulty": 5,
+    "prompt": "This is meant to sum numeric strings but gives a surprising result. What is the bug?",
+    "code": "<?php\n$total = 0;\nforeach (['1e2', '0x1A', '08'] as $s) {\n    $total += (int) $s;\n}\necho $total;",
+    "options": ["(int) '0x1A' yields 0, not 26, since (int) does not parse hex strings", "(int) '1e2' yields 0 because scientific notation is rejected", "(int) '08' triggers a fatal octal error", "The loop skips the last element"],
+    "answer": 0,
+    "explanation": "The (int) cast does not interpret a hex prefix: '0x1A' reads the leading '0', stops at 'x', and becomes 0 (not 26). The other casts work as expected: '1e2' is a numeric string in scientific notation casting to 100, and '08' to 8, so the total is 108. The hex assumption is the bug."
+  },
+  {
+    "id": "php-d5-07",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "<?php\n$gen = (function () {\n    $x = yield 1;\n    echo \"got $x\\n\";\n    yield 2;\n})();\necho $gen->current();\n$gen->send('hi');",
+    "options": ["1got hi", "1got 2", "got hi1", "1hi"],
+    "answer": 0,
+    "explanation": "current() returns 1 (printed). send('hi') resumes the generator: the first yield evaluates to 'hi' assigned to $x, then 'got hi' is echoed before reaching the next yield. Output is 1got hi (with newline)."
+  },
+  {
+    "id": "php-d5-08",
+    "language": "php",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Complete the code so it safely reads a possibly-missing nested key without notices, defaulting to 'N/A'.",
+    "code": "<?php\n$data = ['user' => []];\necho $data['user']['name'] ____ 'N/A';",
+    "options": ["??", "?:", "or", "&&"],
+    "answer": 0,
+    "explanation": "The null coalescing operator ?? suppresses the undefined-key warning and returns the right operand when the left is null or undefined. ?: would still emit a warning for the undefined key."
+  },
+  {
+    "id": "php-d5-09",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "<?php\nclass A {\n    public static function create(): static {\n        return new static();\n    }\n    public function name(): string {\n        return static::class;\n    }\n}\nclass B extends A {}\necho B::create()->name();",
+    "options": ["B", "A", "static", "A\\B"],
+    "answer": 0,
+    "explanation": "Late static binding: `new static()` and `static::class` resolve to the runtime class B (the class on which create() was called), so the output is B."
+  },
+  {
+    "id": "php-d5-10",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "<?php\nvar_dump(intdiv(-7, 2));\nvar_dump(-7 % 2);\nvar_dump(intval('-7') / 2);",
+    "options": ["int(-3) int(-1) float(-3.5)", "int(-4) int(1) float(-3.5)", "int(-3) int(1) int(-3)", "int(-4) int(-1) float(-3.5)"],
+    "answer": 0,
+    "explanation": "intdiv truncates toward zero, so intdiv(-7,2) is -3 (not -4). The % operator takes the sign of the dividend, so -7 % 2 is -1. Ordinary / always yields a float here: -7 / 2 is float(-3.5)."
+  },
+  {
+    "id": "php-d5-11",
+    "language": "php",
+    "type": "find-bug",
+    "difficulty": 5,
+    "prompt": "This code intends to check that a string contains 'cat' but matches incorrectly. What is the bug?",
+    "code": "<?php\n$haystack = 'concatenate';\nif (strpos($haystack, 'cat') == false) {\n    echo 'not found';\n} else {\n    echo 'found';\n}",
+    "options": ["== should be === because strpos can return 0, which == treats as false", "strpos arguments are in the wrong order", "strpos is case-sensitive and should be stripos", "strpos returns a boolean, never an integer"],
+    "answer": 0,
+    "explanation": "'cat' appears at index 3 here so it works, but the pattern is buggy: when a match is at index 0, strpos returns int 0 which == false is true, causing a false 'not found'. Use === false."
+  },
+  {
+    "id": "php-d5-12",
+    "language": "php",
+    "type": "true-false",
+    "difficulty": 5,
+    "prompt": "In PHP, two integer array keys '1' (string) and 1 (int) refer to the same array element because numeric string keys are normalized to integers.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Array keys that are integer-like strings (canonical decimal form) are cast to integer keys. So $a['1'] and $a[1] address the identical element."
+  },
+  {
+    "id": "php-d5-13",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "<?php\nfunction gen() {\n    try {\n        yield 1;\n        yield 2;\n    } finally {\n        echo \"cleanup\\n\";\n    }\n}\n$g = gen();\necho $g->current();\n$g = null;",
+    "options": ["1cleanup", "1", "cleanup1", "12cleanup"],
+    "answer": 0,
+    "explanation": "current() yields 1 (printed). Setting $g = null destroys the generator while suspended; its finally block runs during destruction, printing 'cleanup'. Output is 1 then cleanup."
+  },
+  {
+    "id": "php-d5-14",
+    "language": "php",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "What does `===` do when comparing two objects in PHP?",
+    "options": ["Returns true only if both operands reference the exact same instance", "Returns true if both objects are of the same class with equal properties", "Returns true if the objects have the same class regardless of properties", "Always returns false for objects"],
+    "answer": 0,
+    "explanation": "For objects, === is identity comparison: true only when both variables point to the same instance. The == operator is the one that checks same class plus equal property values."
+  },
+  {
+    "id": "php-d5-15",
+    "language": "php",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Complete the code so $result is the integer 4 (true integer division, discarding remainder).",
+    "code": "<?php\n$result = ____(17, 4);\nvar_dump($result);",
+    "options": ["intdiv", "fdiv", "floor", "round"],
+    "answer": 0,
+    "explanation": "intdiv(17, 4) performs integer division returning int(4). floor would return a float, fdiv returns a float, and round does not perform integer division."
+  },
+  {
+    "id": "php-d5-16",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "<?php\n$a = '1';\n$b = &$a;\n$b = 2;\nunset($b);\n$b = 3;\necho $a;",
+    "options": ["2", "3", "1", "Notice: undefined variable"],
+    "answer": 0,
+    "explanation": "$b is bound by reference to $a, so $b = 2 sets $a to 2. unset($b) only breaks the reference (it does not affect $a). The later $b = 3 creates a fresh independent variable, leaving $a as 2."
+  }
+]

@@ -1,0 +1,183 @@
+[
+  {
+    "id": "ruby-d2-01",
+    "language": "ruby",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "puts [1, 2, 3, 4].select { |n| n.even? }.sum",
+    "options": ["6", "4", "10", "2"],
+    "answer": 0,
+    "explanation": "select keeps the even numbers [2, 4], and sum adds them to give 6."
+  },
+  {
+    "id": "ruby-d2-02",
+    "language": "ruby",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the code so it prints the number of characters in the string.",
+    "code": "name = \"Ruby\"\nputs name.____",
+    "options": ["length", "chars", "count", "len"],
+    "answer": 0,
+    "explanation": "String#length returns the number of characters (4). chars returns an array of characters (not a count), count requires an argument, and len does not exist."
+  },
+  {
+    "id": "ruby-d2-03",
+    "language": "ruby",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "In Ruby, the value nil is treated as falsy in a conditional.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "In Ruby only nil and false are falsy; everything else, including 0 and empty strings, is truthy."
+  },
+  {
+    "id": "ruby-d2-04",
+    "language": "ruby",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "Which method converts the string \"42\" into the integer 42?",
+    "options": ["to_i", "to_int", "parse", "as_int"],
+    "answer": 0,
+    "explanation": "String#to_i parses leading digits into an Integer. to_int is for numeric coercion, and parse/as_int are not String methods for this."
+  },
+  {
+    "id": "ruby-d2-05",
+    "language": "ruby",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "puts \"hello world\".split.map(&:capitalize).join(\" \")",
+    "options": ["Hello World", "hello world", "HELLO WORLD", "Hello world"],
+    "answer": 0,
+    "explanation": "split breaks the string into [\"hello\", \"world\"], capitalize uppercases each word's first letter, and join recombines them into \"Hello World\"."
+  },
+  {
+    "id": "ruby-d2-06",
+    "language": "ruby",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This code should print each number, but it raises an error. What is the problem?",
+    "code": "[1, 2, 3].each do |n|\n  puts n\nend.times { puts \"done\" }",
+    "options": [
+      "each returns the array, and Array has no times method",
+      "The block needs curly braces instead of do/end",
+      "puts cannot print an integer",
+      "n is undefined inside the block"
+    ],
+    "answer": 0,
+    "explanation": "Array#each returns the original array, and arrays do not respond to times, so calling .times raises a NoMethodError. times is an Integer method."
+  },
+  {
+    "id": "ruby-d2-07",
+    "language": "ruby",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this return?",
+    "code": "{ a: 1, b: 2 }.map { |k, v| [k, v * 10] }.to_h",
+    "options": ["{a: 10, b: 20}", "[[:a, 10], [:b, 20]]", "{a: 1, b: 2}", "{10=>:a, 20=>:b}"],
+    "answer": 0,
+    "explanation": "map yields each key/value pair, builds pairs with values multiplied by 10, and to_h rebuilds the hash {a: 10, b: 20}."
+  },
+  {
+    "id": "ruby-d2-08",
+    "language": "ruby",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the code so it prints true when the array contains 3.",
+    "code": "nums = [1, 2, 3]\nputs nums.____(3)",
+    "options": ["include?", "has?", "contains?", "exists?"],
+    "answer": 0,
+    "explanation": "Array#include? checks whether the array contains the given element. has?, contains?, and exists? are not Array methods."
+  },
+  {
+    "id": "ruby-d2-09",
+    "language": "ruby",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "What does the spaceship operator <=> return when comparing 5 <=> 5?",
+    "options": ["0", "true", "1", "nil"],
+    "answer": 0,
+    "explanation": "The <=> operator returns -1, 0, or 1 for less-than, equal, or greater-than. Equal values give 0."
+  },
+  {
+    "id": "ruby-d2-10",
+    "language": "ruby",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "x = 7\nputs x > 5 ? \"big\" : \"small\"",
+    "options": ["big", "small", "true", "7"],
+    "answer": 0,
+    "explanation": "The ternary checks 7 > 5, which is true, so it evaluates to \"big\"."
+  },
+  {
+    "id": "ruby-d2-11",
+    "language": "ruby",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the loop so it prints 0, 1, 2, 3, and 4.",
+    "code": "(0____4).each { |i| puts i }",
+    "options": ["..", "...", "to", "->"],
+    "answer": 0,
+    "explanation": "The two-dot range (0..4) is inclusive of its end value, yielding 0, 1, 2, 3, 4. The three-dot range (0...4) excludes 4."
+  },
+  {
+    "id": "ruby-d2-12",
+    "language": "ruby",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "In Ruby, symbols like :name and the string \"name\" are equal when compared with ==.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": ":name == \"name\" is false because a Symbol and a String are different object types and never equal under ==."
+  },
+  {
+    "id": "ruby-d2-13",
+    "language": "ruby",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This method should return the doubled value, but it returns nil. What is the bug?",
+    "code": "def double(n)\n  result = n * 2\n  puts result\nend\n\nx = double(5)",
+    "options": [
+      "puts returns nil, so the method returns nil instead of result",
+      "n * 2 should be n ** 2",
+      "The method needs an explicit return keyword on every line",
+      "double cannot be called with an argument"
+    ],
+    "answer": 0,
+    "explanation": "A Ruby method returns its last expression; here that is puts, which returns nil. The method should end with result (or return result) instead."
+  },
+  {
+    "id": "ruby-d2-14",
+    "language": "ruby",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "Which method removes leading and trailing whitespace from a string?",
+    "options": ["strip", "trim", "chomp", "squeeze"],
+    "answer": 0,
+    "explanation": "String#strip removes whitespace from both ends. chomp only removes a trailing newline, and trim is not a Ruby method."
+  },
+  {
+    "id": "ruby-d2-15",
+    "language": "ruby",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "h = Hash.new(0)\n\"banana\".each_char { |c| h[c] += 1 }\nputs h[\"a\"]",
+    "options": ["3", "0", "nil", "1"],
+    "answer": 0,
+    "explanation": "Hash.new(0) gives a default of 0 for missing keys, so counting characters in \"banana\" makes h[\"a\"] equal 3."
+  },
+  {
+    "id": "ruby-d2-16",
+    "language": "ruby",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the code so it builds the array [1, 4, 9].",
+    "code": "puts [1, 2, 3].____ { |n| n * n }.inspect",
+    "options": ["map", "select", "each", "reduce"],
+    "answer": 0,
+    "explanation": "map transforms each element using the block, squaring them into [1, 4, 9]. select filters, each returns the original array, and reduce produces a single value."
+  }
+]

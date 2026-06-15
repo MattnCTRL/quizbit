@@ -1,0 +1,183 @@
+[
+  {
+    "id": "java-d2-01",
+    "language": "java",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "String s = \"Quizbit\";\nSystem.out.println(s.substring(0, 4));",
+    "options": ["uizb", "Quizb", "Quiz", "bit"],
+    "answer": 2,
+    "explanation": "substring(0, 4) returns characters at indexes 0 through 3 (the end index is exclusive), giving \"Quiz\"."
+  },
+  {
+    "id": "java-d2-02",
+    "language": "java",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the code so it prints the number of characters in the string.",
+    "code": "String name = \"hello\";\nSystem.out.println(name.____);",
+    "options": ["size()", "length()", "length", "count()"],
+    "answer": 1,
+    "explanation": "String exposes its character count through the length() method. Arrays use a length field, but String uses a method call."
+  },
+  {
+    "id": "java-d2-03",
+    "language": "java",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "In Java, comparing two String objects with == compares their references, not their character contents.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "== tests reference identity for objects; use equals() to compare String contents. Two equal-content strings can be different objects."
+  },
+  {
+    "id": "java-d2-04",
+    "language": "java",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "int x = 7;\nint y = 2;\nSystem.out.println(x / y);",
+    "options": ["3.5", "4", "3", "3.0"],
+    "answer": 2,
+    "explanation": "Dividing two ints performs integer division, which truncates toward zero, so 7 / 2 yields 3."
+  },
+  {
+    "id": "java-d2-05",
+    "language": "java",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "Which method converts a String like \"42\" into the int value 42?",
+    "options": ["Integer.toString", "Integer.parseInt", "String.valueOf", "int.parse"],
+    "answer": 1,
+    "explanation": "Integer.parseInt(\"42\") returns the primitive int 42. Integer.toString and String.valueOf go the other direction, producing a String."
+  },
+  {
+    "id": "java-d2-06",
+    "language": "java",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This loop should print 0 1 2 3 4, but it does not. What is the bug?",
+    "code": "for (int i = 0; i <= 5; i++) {\n    System.out.print(i + \" \");\n}",
+    "options": [
+      "i should start at 1",
+      "The condition should be i < 5, not i <= 5",
+      "i++ should be ++i",
+      "print should be println"
+    ],
+    "answer": 1,
+    "explanation": "With i <= 5 the loop runs while i is 0 through 5, printing 0 1 2 3 4 5. Using i < 5 stops after 4 as intended."
+  },
+  {
+    "id": "java-d2-07",
+    "language": "java",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "System.out.println(\"5\" + 3 + 2);",
+    "options": ["55", "10", "532", "37"],
+    "answer": 2,
+    "explanation": "The + operator is left-associative; \"5\" + 3 is string concatenation giving \"53\", then + 2 gives \"532\"."
+  },
+  {
+    "id": "java-d2-08",
+    "language": "java",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the code to print true when text contains \"cat\".",
+    "code": "String text = \"concatenate\";\nSystem.out.println(text.____(\"cat\"));",
+    "options": ["includes", "has", "contains", "startsWith"],
+    "answer": 2,
+    "explanation": "String.contains returns a boolean indicating whether the substring appears anywhere. includes() and has() do not exist on String, and startsWith only checks the beginning."
+  },
+  {
+    "id": "java-d2-09",
+    "language": "java",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "What is the default value of a boolean instance field that is declared but not initialized?",
+    "options": ["true", "false", "null", "0"],
+    "answer": 1,
+    "explanation": "Uninitialized boolean fields default to false. null applies to object references, and 0 to numeric primitives."
+  },
+  {
+    "id": "java-d2-10",
+    "language": "java",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "int[] nums = {3, 6, 9};\nint sum = 0;\nfor (int n : nums) {\n    sum += n;\n}\nSystem.out.println(sum);",
+    "options": ["9", "18", "369", "0"],
+    "answer": 1,
+    "explanation": "The enhanced for loop adds each element, so sum becomes 3 + 6 + 9 = 18."
+  },
+  {
+    "id": "java-d2-11",
+    "language": "java",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This code should compare two strings for equal content but fails. What is the bug?",
+    "code": "String a = \"yes\";\nString b = new String(\"yes\");\nif (a == b) {\n    System.out.println(\"match\");\n}",
+    "options": [
+      "new String is not allowed",
+      "The if needs an else",
+      "It uses == instead of a.equals(b)",
+      "Strings cannot be compared at all"
+    ],
+    "answer": 2,
+    "explanation": "== compares references, and new String creates a distinct object, so the condition is false. Use a.equals(b) to compare contents."
+  },
+  {
+    "id": "java-d2-12",
+    "language": "java",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "In Java, array indexes start at 0, so the first element of arr is arr[0].",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Java arrays are zero-indexed; the first element is at index 0 and the last is at index length - 1."
+  },
+  {
+    "id": "java-d2-13",
+    "language": "java",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "String s = \"Hello\";\nSystem.out.println(s.toUpperCase());",
+    "options": ["Hello", "hello", "HELLO", "hELLO"],
+    "answer": 2,
+    "explanation": "toUpperCase() returns a new String with every letter converted to uppercase, producing \"HELLO\"."
+  },
+  {
+    "id": "java-d2-14",
+    "language": "java",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the loop so it runs as long as count is less than 3.",
+    "code": "int count = 0;\n____ (count < 3) {\n    System.out.println(count);\n    count++;\n}",
+    "options": ["if", "while", "do", "loop"],
+    "answer": 1,
+    "explanation": "A while loop repeats its body while the condition is true. if would run the block at most once, and do uses a different trailing-condition syntax."
+  },
+  {
+    "id": "java-d2-15",
+    "language": "java",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "Which statement immediately exits the nearest enclosing loop?",
+    "options": ["continue", "return", "break", "exit"],
+    "answer": 2,
+    "explanation": "break terminates the innermost loop entirely. continue only skips to the next iteration rather than exiting."
+  },
+  {
+    "id": "java-d2-16",
+    "language": "java",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "boolean a = true;\nboolean b = false;\nSystem.out.println(a && b || true);",
+    "options": ["false", "true", "1", "null"],
+    "answer": 1,
+    "explanation": "&& binds tighter than ||, so this is (a && b) || true = (false) || true = true."
+  }
+]

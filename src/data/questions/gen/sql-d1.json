@@ -1,0 +1,186 @@
+[
+  {
+    "id": "sql-d1-01",
+    "language": "sql",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which SQL keyword is used to retrieve data from a table?",
+    "options": ["SELECT", "GET", "FETCH", "READ"],
+    "answer": 0,
+    "explanation": "SELECT is the standard SQL statement for querying and retrieving rows from a table. GET, FETCH, and READ are not used to begin a basic query."
+  },
+  {
+    "id": "sql-d1-02",
+    "language": "sql",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the query so it returns every column from the users table.",
+    "code": "SELECT ____ FROM users;",
+    "options": ["*", "ALL", "EVERY", "COLUMNS"],
+    "answer": 0,
+    "explanation": "The asterisk (*) is the wildcard that selects all columns. ALL, EVERY, and COLUMNS are not valid ways to select every column."
+  },
+  {
+    "id": "sql-d1-03",
+    "language": "sql",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which clause filters which rows are returned by a query?",
+    "options": ["WHERE", "FILTER", "HAVING", "ONLY"],
+    "answer": 0,
+    "explanation": "WHERE restricts rows based on a condition. HAVING filters groups after aggregation, not individual rows in a basic query, and FILTER/ONLY are not row-filtering clauses here."
+  },
+  {
+    "id": "sql-d1-04",
+    "language": "sql",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "SQL keywords like SELECT and FROM are case-insensitive, so 'select' and 'SELECT' both work.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "SQL keywords are case-insensitive in all standard databases, so select and SELECT are equivalent. Uppercase is just a common convention for readability."
+  },
+  {
+    "id": "sql-d1-05",
+    "language": "sql",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What value does this query return?",
+    "code": "SELECT 7 + 3 AS total;",
+    "options": ["10", "73", "'7 + 3'", "total"],
+    "answer": 0,
+    "explanation": "SQL evaluates the arithmetic expression 7 + 3 to 10, and AS total just names the result column. The numbers are added, not concatenated."
+  },
+  {
+    "id": "sql-d1-06",
+    "language": "sql",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the query to sort results from highest price to lowest.",
+    "code": "SELECT name, price\nFROM products\nORDER BY price ____;",
+    "options": ["DESC", "DOWN", "HIGH", "REVERSE"],
+    "answer": 0,
+    "explanation": "DESC sorts in descending order (highest first). The default is ascending (ASC); DOWN, HIGH, and REVERSE are not valid sort keywords."
+  },
+  {
+    "id": "sql-d1-07",
+    "language": "sql",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which statement is used to add a new row to a table?",
+    "options": ["INSERT INTO", "ADD ROW", "CREATE ROW", "APPEND"],
+    "answer": 0,
+    "explanation": "INSERT INTO adds new rows to a table. ADD ROW, CREATE ROW, and APPEND are not valid SQL statements for inserting data."
+  },
+  {
+    "id": "sql-d1-08",
+    "language": "sql",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This query is meant to return two separate columns, name and age, but it only returns one column. What is the bug?",
+    "code": "SELECT name age\nFROM employees;",
+    "options": [
+      "A comma is missing between the column names name and age",
+      "FROM should be written as FORM",
+      "The semicolon is in the wrong place",
+      "SELECT must be lowercase"
+    ],
+    "answer": 0,
+    "explanation": "Column names in a SELECT list must be separated by commas; without one, 'name age' is read as the column name aliased as 'age', yielding a single column. The correct line is SELECT name, age."
+  },
+  {
+    "id": "sql-d1-09",
+    "language": "sql",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "Given a products table with 5 rows, how many rows does this return?",
+    "code": "SELECT COUNT(*) FROM products;",
+    "options": ["1", "5", "0", "It returns an error"],
+    "answer": 0,
+    "explanation": "COUNT(*) is an aggregate that returns a single row containing the total count (5 here), so the result set has exactly one row. The value in that row is 5, but the row count is 1."
+  },
+  {
+    "id": "sql-d1-10",
+    "language": "sql",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "What does the DISTINCT keyword do in a SELECT query?",
+    "options": [
+      "Removes duplicate rows from the result",
+      "Sorts the rows alphabetically",
+      "Counts the number of rows",
+      "Deletes duplicate rows from the table"
+    ],
+    "answer": 0,
+    "explanation": "DISTINCT eliminates duplicate rows from the query's result set. It does not sort, count, or modify the underlying table data."
+  },
+  {
+    "id": "sql-d1-11",
+    "language": "sql",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the query to keep only customers from the city 'Paris'.",
+    "code": "SELECT *\nFROM customers\nWHERE city ____ 'Paris';",
+    "options": ["=", "==", "IS", "LIKE THE"],
+    "answer": 0,
+    "explanation": "SQL uses a single equals sign (=) for equality comparison. Unlike many programming languages, SQL does not use == for comparison."
+  },
+  {
+    "id": "sql-d1-12",
+    "language": "sql",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "In SQL, single-line comments start with two dashes (--).",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "A double dash (--) begins a single-line comment in standard SQL, making the rest of the line ignored. Block comments use /* ... */."
+  },
+  {
+    "id": "sql-d1-13",
+    "language": "sql",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This query is meant to find rows where name equals 'Sam' but it returns no rows. What is wrong?",
+    "code": "SELECT *\nFROM users\nWHERE name = \"Sam\";",
+    "options": [
+      "String literals should use single quotes: 'Sam'",
+      "WHERE must come before FROM",
+      "name should be in uppercase",
+      "The query needs a GROUP BY clause"
+    ],
+    "answer": 0,
+    "explanation": "Standard SQL uses single quotes for string literals; double quotes denote identifiers like column names, so \"Sam\" is treated as a column, not a value. Use 'Sam'."
+  },
+  {
+    "id": "sql-d1-14",
+    "language": "sql",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which clause limits a query to return at most a certain number of rows in most databases?",
+    "options": ["LIMIT", "MAX", "TOPMOST", "CAP"],
+    "answer": 0,
+    "explanation": "LIMIT restricts the number of rows returned (e.g., LIMIT 10). MAX is an aggregate function, and TOPMOST and CAP are not SQL keywords."
+  },
+  {
+    "id": "sql-d1-15",
+    "language": "sql",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this query return?",
+    "code": "SELECT 'Hello' AS greeting;",
+    "options": ["Hello", "greeting", "'Hello'", "NULL"],
+    "answer": 0,
+    "explanation": "The query returns a single row with the string value Hello in a column named greeting. The AS clause names the column but does not change the value."
+  },
+  {
+    "id": "sql-d1-16",
+    "language": "sql",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the statement to remove all rows from the orders table.",
+    "code": "____ FROM orders;",
+    "options": ["DELETE", "REMOVE", "DROP", "CLEAR"],
+    "answer": 0,
+    "explanation": "DELETE FROM removes rows from a table. DROP removes the entire table itself, while REMOVE and CLEAR are not valid SQL keywords."
+  }
+]

@@ -1,0 +1,198 @@
+[
+  {
+    "id": "rust-d3-01",
+    "language": "rust",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "fn main() {\n    let v = vec![1, 2, 3, 4, 5];\n    let s: i32 = v.iter().filter(|&&x| x % 2 == 0).sum();\n    println!(\"{}\", s);\n}",
+    "options": ["6", "15", "9", "2"],
+    "answer": 0,
+    "explanation": "The filter keeps only even numbers (2 and 4), and sum() adds them to 6. The double reference pattern &&x dereferences the &&i32 yielded by iter() then filter."
+  },
+  {
+    "id": "rust-d3-02",
+    "language": "rust",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What is the key difference between String and &str in Rust?",
+    "options": [
+      "String is a growable, heap-allocated owned type; &str is a borrowed, fixed-size view into UTF-8 data",
+      "String is stack-allocated; &str is heap-allocated",
+      "They are identical aliases for the same type",
+      "&str can be mutated in place, but String cannot"
+    ],
+    "answer": 0,
+    "explanation": "String owns its heap buffer and can grow; &str is an immutable borrowed slice (a fat pointer of ptr + length) viewing existing UTF-8 bytes."
+  },
+  {
+    "id": "rust-d3-03",
+    "language": "rust",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "fn main() {\n    let x = Some(5);\n    let y = x.map(|n| n * 2).unwrap_or(0);\n    let z: Option<i32> = None;\n    let w = z.map(|n| n * 2).unwrap_or(0);\n    println!(\"{} {}\", y, w);\n}",
+    "options": ["10 0", "5 0", "10 None", "0 0"],
+    "answer": 0,
+    "explanation": "map on Some(5) yields Some(10), so unwrap_or returns 10. map on None stays None, so unwrap_or returns the default 0."
+  },
+  {
+    "id": "rust-d3-04",
+    "language": "rust",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This code fails to compile. What is the problem?",
+    "code": "fn main() {\n    let s = String::from(\"hello\");\n    let r = &s;\n    let s2 = s;\n    println!(\"{} {}\", r, s2);\n}",
+    "options": [
+      "Moving s into s2 while r still borrows s violates the borrow checker",
+      "You cannot create a reference to a String",
+      "println! cannot print two values",
+      "String::from is not a valid constructor"
+    ],
+    "answer": 0,
+    "explanation": "The reference r borrows s, but then s is moved into s2; using r afterward is a use-after-move of a borrowed value, which the borrow checker rejects."
+  },
+  {
+    "id": "rust-d3-05",
+    "language": "rust",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the code so it pattern-matches and prints the inner value or \"none\".",
+    "code": "fn main() {\n    let opt = Some(42);\n    ____ Some(n) = opt {\n        println!(\"{}\", n);\n    } else {\n        println!(\"none\");\n    }\n}",
+    "options": ["if let", "match", "while let", "let if"],
+    "answer": 0,
+    "explanation": "if let Some(n) = opt { ... } else { ... } is the idiomatic way to handle one pattern with a fallback. match would not use this exact syntax, and while let loops."
+  },
+  {
+    "id": "rust-d3-06",
+    "language": "rust",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "In Rust, the Drop trait's drop method can be called manually like value.drop() to free a value early.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "Calling Drop::drop directly is forbidden by the compiler to prevent double-frees; you must use std::mem::drop(value) to drop something early."
+  },
+  {
+    "id": "rust-d3-07",
+    "language": "rust",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "fn main() {\n    let mut v = vec![3, 1, 2];\n    v.sort();\n    v.dedup();\n    v.push(1);\n    println!(\"{:?}\", v);\n}",
+    "options": ["[1, 2, 3, 1]", "[1, 2, 3]", "[3, 1, 2, 1]", "[1, 1, 2, 3]"],
+    "answer": 0,
+    "explanation": "sort() produces [1,2,3], dedup() removes consecutive duplicates (none here), then push(1) appends 1 to give [1, 2, 3, 1]."
+  },
+  {
+    "id": "rust-d3-08",
+    "language": "rust",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What does the ? operator do when used on a Result in a function returning Result?",
+    "options": [
+      "Returns the Ok value, or short-circuits by returning the Err from the current function",
+      "Panics if the Result is an Err",
+      "Converts the Result into an Option",
+      "Always unwraps the value, ignoring any error"
+    ],
+    "answer": 0,
+    "explanation": "The ? operator unwraps Ok in place; on Err it returns early from the enclosing function, applying From to convert the error type. It does not panic."
+  },
+  {
+    "id": "rust-d3-09",
+    "language": "rust",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "fn main() {\n    let s = \"héllo\";\n    println!(\"{} {}\", s.len(), s.chars().count());\n}",
+    "options": ["6 5", "5 5", "6 6", "5 6"],
+    "answer": 0,
+    "explanation": "len() returns the byte length of the UTF-8 string; 'é' is 2 bytes so the total is 6. chars().count() counts Unicode scalar values, which is 5."
+  },
+  {
+    "id": "rust-d3-10",
+    "language": "rust",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the code so each iteration borrows the elements immutably without consuming the vector.",
+    "code": "fn main() {\n    let v = vec![1, 2, 3];\n    for x in ____ {\n        print!(\"{} \", x);\n    }\n    println!(\"len={}\", v.len());\n}",
+    "options": ["&v", "v", "v.into_iter()", "v.drain(..)"],
+    "answer": 0,
+    "explanation": "Iterating over &v borrows the vector, so v is still usable afterward (v.len() works). Using v or into_iter() would move/consume it, and drain empties it."
+  },
+  {
+    "id": "rust-d3-11",
+    "language": "rust",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This integer arithmetic has a problem. What is it?",
+    "code": "fn main() {\n    let a: u8 = 200;\n    let b: u8 = 100;\n    let c = a + b;\n    println!(\"{}\", c);\n}",
+    "options": [
+      "200 + 100 overflows u8 (max 255), panicking in debug builds",
+      "u8 cannot hold the value 200",
+      "You cannot add two u8 values without casting",
+      "println! cannot format a u8"
+    ],
+    "answer": 0,
+    "explanation": "u8 ranges 0-255, so 300 overflows. In debug builds this panics; in release it wraps to 44. The fix is wrapping_add/checked_add or a wider type."
+  },
+  {
+    "id": "rust-d3-12",
+    "language": "rust",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "use std::collections::HashMap;\nfn main() {\n    let mut m: HashMap<&str, i32> = HashMap::new();\n    *m.entry(\"a\").or_insert(0) += 1;\n    *m.entry(\"a\").or_insert(0) += 1;\n    *m.entry(\"b\").or_insert(0) += 1;\n    println!(\"{} {}\", m[\"a\"], m[\"b\"]);\n}",
+    "options": ["2 1", "1 1", "2 0", "0 0"],
+    "answer": 0,
+    "explanation": "entry().or_insert(0) returns a mutable reference to the value, inserting 0 if absent. Key \"a\" is incremented twice (2) and \"b\" once (1)."
+  },
+  {
+    "id": "rust-d3-13",
+    "language": "rust",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "A closure that moves and consumes a captured value implements FnOnce but not necessarily Fn.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Closures that consume captured values implement FnOnce. They only implement Fn/FnMut if they can be called repeatedly without consuming captures, which a consuming closure cannot guarantee."
+  },
+  {
+    "id": "rust-d3-14",
+    "language": "rust",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "Why does Rust provide both Rc<T> and Arc<T> for shared ownership?",
+    "options": [
+      "Arc uses atomic reference counting and is thread-safe (Send/Sync); Rc is non-atomic and faster but single-threaded only",
+      "Rc is for the heap and Arc is for the stack",
+      "Arc allows mutation while Rc does not",
+      "Rc can hold trait objects but Arc cannot"
+    ],
+    "answer": 0,
+    "explanation": "Arc atomically updates its reference counts so it can be shared across threads; Rc avoids atomic overhead but is not thread-safe, making it cheaper for single-threaded use."
+  },
+  {
+    "id": "rust-d3-15",
+    "language": "rust",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "fn main() {\n    let nums = [1, 2, 3, 4];\n    let result: Vec<i32> = nums\n        .iter()\n        .map(|&x| x * x)\n        .take(2)\n        .collect();\n    println!(\"{:?}\", result);\n}",
+    "options": ["[1, 4]", "[1, 4, 9, 16]", "[9, 16]", "[1, 2]"],
+    "answer": 0,
+    "explanation": "map squares each element lazily, then take(2) keeps only the first two squares (1 and 4) before collect builds the Vec."
+  },
+  {
+    "id": "rust-d3-16",
+    "language": "rust",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the trait implementation so values can be compared for equality with == automatically derived.",
+    "code": "#[derive(____)]\nstruct Point {\n    x: i32,\n    y: i32,\n}\n\nfn main() {\n    println!(\"{}\", Point { x: 1, y: 2 } == Point { x: 1, y: 2 });\n}",
+    "options": ["PartialEq", "Eq", "Ord", "Compare"],
+    "answer": 0,
+    "explanation": "Deriving PartialEq generates the == and != operators field-by-field. Eq is a marker requiring PartialEq but does not by itself enable ==, and Compare is not a real trait."
+  }
+]

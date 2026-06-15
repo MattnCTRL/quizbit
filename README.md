@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Quizbit
 
-## Getting Started
+A fast, fun coding quiz arcade — a **Nublear** game. Test yourself across 16
+languages with multiple-choice, predict-the-output, fill-the-blank, find-the-bug
+and true/false challenges. Rack up combos, beat the clock, and climb the ranks
+from **Bit Beginner** to **Grandmaster Architect**.
 
-First, run the development server:
+Built with Next.js 16 (App Router) + TypeScript + Tailwind v4 + Motion. The whole
+game runs client-side — no backend, no sign-up. Stats and high scores live in
+`localStorage`.
+
+## Develop
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build (static export)
+npm start        # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Game modes
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Classic Run** — 12 questions, 3 lives, ramping difficulty.
+- **Marathon** — endless, 3 lives, gets harder and faster.
+- **Time Attack** — 90 seconds; wrong answers cost 5s.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Question bank
 
-## Learn More
+~1,300 questions live in `src/data/`:
 
-To learn more about Next.js, take a look at the following resources:
+- `questions/seed.json` — a small fallback set (always bundled).
+- `questions.generated.json` — the full verified bank, merged from per-language
+  batches in `questions/gen/`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Regenerating / expanding the bank
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The batches in `src/data/questions/gen/` are split by language and difficulty.
+After editing or adding batch files, re-merge them with:
 
-## Deploy on Vercel
+```bash
+node scripts/merge-questions.mjs
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+This validates every question (schema, exactly-one-correct-answer, no duplicate
+options), de-duplicates, and rewrites `src/data/questions.generated.json`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Verify
+
+```bash
+node scripts/smoke.mjs   # drives the full flow in Chromium (desktop + mobile)
+```
+
+## Architecture
+
+- `src/lib/types.ts` — the `Question` schema and run/result types.
+- `src/lib/useQuizRun.ts` — the reducer-driven game engine (timers, lives,
+  combos, scoring, endless queue extension).
+- `src/lib/scoring.ts` / `ranks.ts` — points, combo multipliers, rank ladder.
+- `src/lib/questions.ts` — loads, validates, and selects questions.
+- `src/lib/sound.ts` — Web Audio SFX (generated, no asset files).
+- `src/components/screens/` — Home, Language, Mode, Game, Results.
+
+## Deploy
+
+Optimized for Vercel (`quizbit.nublear.com`). It's a static client app, so any
+static host works too.

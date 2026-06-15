@@ -1,0 +1,200 @@
+[
+  {
+    "id": "bash-d4-01",
+    "language": "bash",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "x=5\n( x=10 )\necho \"$x\"",
+    "options": ["10", "5", "0", "(empty line)"],
+    "answer": 1,
+    "explanation": "Parentheses run the assignment in a subshell, so the change to x is local to that subshell and the parent's x remains 5. Curly braces { } would have modified it to 10."
+  },
+  {
+    "id": "bash-d4-02",
+    "language": "bash",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "arr=(a b c d e)\necho \"${arr[@]:1:2}\"",
+    "options": ["a b", "b c", "b c d", "c d"],
+    "answer": 1,
+    "explanation": "Array slicing ${arr[@]:offset:length} starts at index 1 (b) and takes 2 elements, giving 'b c'."
+  },
+  {
+    "id": "bash-d4-03",
+    "language": "bash",
+    "type": "true-false",
+    "difficulty": 4,
+    "prompt": "Given `a=(1 2 3)`, the expression `${#a[@]}` yields the number of elements, while `${#a}` yields the length of the first element.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "${#a[@]} expands to the element count (3), but ${a} without an index is equivalent to ${a[0]}, so ${#a} is the character length of the first element."
+  },
+  {
+    "id": "bash-d4-04",
+    "language": "bash",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "s=\"Hello World\"\necho \"${s,,}\"",
+    "options": ["HELLO WORLD", "Hello World", "hello world", "hELLO wORLD"],
+    "answer": 2,
+    "explanation": "The ${var,,} parameter expansion (Bash 4+) lowercases every character. ${var^^} would uppercase, and ${var~~} would swap case."
+  },
+  {
+    "id": "bash-d4-05",
+    "language": "bash",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Complete the parameter expansion so that `port` is substituted with `8080` only if it is currently unset or empty, without permanently assigning it.",
+    "code": "unset port\necho \"${port____8080}\"",
+    "options": [":=", ":-", ":+", ":?"],
+    "answer": 1,
+    "explanation": "${var:-word} substitutes the default 'word' when var is unset/empty but does NOT assign it. ${var:=word} would also assign, and ${var:+word} substitutes only when var IS set."
+  },
+  {
+    "id": "bash-d4-06",
+    "language": "bash",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This script is meant to read lines from a file and count them, but the count is always 0. What is the bug?",
+    "code": "count=0\ncat data.txt | while read -r line; do\n  ((count++))\ndone\necho \"$count\"",
+    "options": [
+      "read -r is wrong; it should be read -l",
+      "The while loop runs in a subshell (via the pipe), so changes to count are lost",
+      "((count++)) returns non-zero when count is 0, aborting the loop",
+      "echo needs the -n flag to print the count"
+    ],
+    "answer": 1,
+    "explanation": "Piping into `while` runs the loop body in a subshell, so the modified count does not propagate to the parent. Using `while read ... done < data.txt` (input redirection) keeps it in the current shell."
+  },
+  {
+    "id": "bash-d4-07",
+    "language": "bash",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "echo $((2#1010 + 0x0F))",
+    "options": ["20", "1019", "25", "16"],
+    "answer": 2,
+    "explanation": "In arithmetic, 2#1010 is binary 10 and 0x0F is hex 15, so 10 + 15 = 25. Bash supports base#number and 0x/0 prefixes inside $(( ))."
+  },
+  {
+    "id": "bash-d4-08",
+    "language": "bash",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "What is the effect of `set -o pipefail` in a Bash script?",
+    "code": "set -o pipefail\nfalse | true\necho $?",
+    "options": [
+      "It makes a pipeline always exit 0",
+      "It aborts the script immediately on the first failing command in a pipe",
+      "The pipeline's exit status is that of the last command to exit non-zero (here 1)",
+      "It reports the exit status of the first command only, ignoring the rest"
+    ],
+    "answer": 2,
+    "explanation": "With pipefail, a pipeline returns the status of the rightmost command that failed (non-zero), so `false | true` yields 1 instead of the default 0 (status of `true`)."
+  },
+  {
+    "id": "bash-d4-09",
+    "language": "bash",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "x=10\ny=20\necho $((x > y ? x : y))",
+    "options": ["10", "20", "1", "0"],
+    "answer": 1,
+    "explanation": "Bash arithmetic supports the C-style ternary operator. Since 10 > 20 is false, it evaluates to y, which is 20."
+  },
+  {
+    "id": "bash-d4-10",
+    "language": "bash",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This is intended to test whether the string in $var is empty, but it produces a 'unary operator expected' error when var is empty. What fixes it (using [ ])?",
+    "code": "if [ $var = \"\" ]; then\n  echo empty\nfi",
+    "options": [
+      "Use a single = sign instead of ==",
+      "Replace = with -eq for string comparison",
+      "Quote the variable: [ \"$var\" = \"\" ]",
+      "Add the -z test operator before $var without quotes"
+    ],
+    "answer": 2,
+    "explanation": "When var is empty and unquoted, the test sees `[ = \"\" ]`, leaving = with a missing left operand. Quoting as \"$var\" preserves the empty argument so the comparison works."
+  },
+  {
+    "id": "bash-d4-11",
+    "language": "bash",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Complete the redirection so that BOTH stdout and stderr of the command are sent to log.txt.",
+    "code": "command > log.txt ____",
+    "options": ["1>&2", "&>2", "2>&1", "2>1"],
+    "answer": 2,
+    "explanation": "`2>&1` placed AFTER `> log.txt` makes fd 2 (stderr) point to wherever fd 1 currently points (the file). `2>1` would write to a file literally named '1', and 1>&2 sends stdout to the terminal's stderr."
+  },
+  {
+    "id": "bash-d4-12",
+    "language": "bash",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "f=\"/home/user/report.tar.gz\"\necho \"${f%.*}\"",
+    "options": ["/home/user/report", "/home/user/report.tar", "gz", "/home/user/report.tar.gz"],
+    "answer": 1,
+    "explanation": "${f%.*} removes the shortest suffix matching '.*', stripping only the final extension '.gz'. The greedy ${f%%.*} would strip from the first dot onward."
+  },
+  {
+    "id": "bash-d4-13",
+    "language": "bash",
+    "type": "true-false",
+    "difficulty": 4,
+    "prompt": "In Bash, `[[ \"abc\" == a* ]]` evaluates to true because the right-hand side of == inside [[ ]] is treated as a glob pattern, not a literal string.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Inside [[ ]], an unquoted right operand of == (or =) is a pattern, so a* matches 'abc'. Quoting it as \"a*\" would force a literal match and yield false."
+  },
+  {
+    "id": "bash-d4-14",
+    "language": "bash",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "What does the special variable `${PIPESTATUS[0]}` refer to immediately after running a pipeline like `cmd1 | cmd2`?",
+    "options": [
+      "The exit status of cmd2 (the last command in the pipeline)",
+      "The exit status of cmd1 (the first command in the pipeline)",
+      "The combined exit status of the whole pipeline",
+      "The PID of the first command in the pipeline"
+    ],
+    "answer": 1,
+    "explanation": "PIPESTATUS is an array holding each pipeline command's exit status; index 0 is the first command. The plain $? only gives the last command's status."
+  },
+  {
+    "id": "bash-d4-15",
+    "language": "bash",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "declare -A m\nm[apple]=3\nm[banana]=7\nfor k in \"${!m[@]}\"; do :; done\necho \"${m[banana]}\"",
+    "options": ["3", "7", "banana", "(empty line)"],
+    "answer": 1,
+    "explanation": "declare -A creates an associative array; ${!m[@]} expands to its keys. The value stored under key 'banana' is 7, which is printed directly."
+  },
+  {
+    "id": "bash-d4-16",
+    "language": "bash",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This function is supposed to return a string via stdout, but the caller's variable ends up empty. What is wrong?",
+    "code": "get_name() {\n  local name=\"Alice\"\n  return \"$name\"\n}\nresult=$(get_name)\necho \"$result\"",
+    "options": [
+      "local must be declared as global for the value to escape the function",
+      "$(get_name) should be `get_name`",
+      "`return` only sets a numeric exit status; the function should `echo \"$name\"` to output a string",
+      "return must be followed by exit to flush the value"
+    ],
+    "answer": 2,
+    "explanation": "`return` accepts only a numeric exit code (and errors on a string), not arbitrary data. To pass a string back through command substitution, the function must write it to stdout with echo/printf."
+  }
+]

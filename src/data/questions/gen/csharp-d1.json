@@ -1,0 +1,172 @@
+[
+  {
+    "id": "csharp-d1-01",
+    "language": "csharp",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which method is the standard way to print a line of text to the console in C#?",
+    "options": ["Console.WriteLine", "System.print", "Console.Log", "print"],
+    "answer": 0,
+    "explanation": "Console.WriteLine writes text followed by a newline to standard output. Console.Log and print are not C# methods."
+  },
+  {
+    "id": "csharp-d1-02",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "int x = 7;\nint y = 3;\nConsole.WriteLine(x + y);",
+    "options": ["10", "73", "21", "4"],
+    "answer": 0,
+    "explanation": "Both x and y are integers, so the + operator adds them numerically: 7 + 3 = 10."
+  },
+  {
+    "id": "csharp-d1-03",
+    "language": "csharp",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the declaration of a whole-number variable.",
+    "code": "____ count = 5;",
+    "options": ["int", "number", "integer", "whole"],
+    "answer": 0,
+    "explanation": "int is the C# keyword for a 32-bit integer. number, integer, and whole are not valid C# types."
+  },
+  {
+    "id": "csharp-d1-04",
+    "language": "csharp",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "In C#, a simple statement such as a variable assignment must end with a semicolon (;).",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "C# uses the semicolon to terminate simple statements like assignments and method calls, so they must end with one."
+  },
+  {
+    "id": "csharp-d1-05",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "string name = \"Ada\";\nConsole.WriteLine(\"Hi \" + name);",
+    "options": ["Hi Ada", "Hi name", "Hi + Ada", "HiAda"],
+    "answer": 0,
+    "explanation": "The + operator concatenates the string \"Hi \" with the value of name (\"Ada\"), producing \"Hi Ada\"."
+  },
+  {
+    "id": "csharp-d1-06",
+    "language": "csharp",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which C# keyword declares a value that cannot be changed after it is assigned at compile time?",
+    "options": ["const", "var", "let", "static"],
+    "answer": 0,
+    "explanation": "const declares a compile-time constant whose value cannot change. var infers a type for a normal (mutable) variable, and let is not a C# keyword."
+  },
+  {
+    "id": "csharp-d1-07",
+    "language": "csharp",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the line so it declares a true/false variable.",
+    "code": "____ isReady = true;",
+    "options": ["bool", "boolean", "bit", "flag"],
+    "answer": 0,
+    "explanation": "bool is the C# keyword for the Boolean type that holds true or false. boolean (with an 'ean') is not a C# keyword."
+  },
+  {
+    "id": "csharp-d1-08",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "Console.WriteLine(10 / 3);",
+    "options": ["3", "3.3333333", "3.33", "4"],
+    "answer": 0,
+    "explanation": "Dividing two integers performs integer division, which discards the fractional part, so 10 / 3 is 3."
+  },
+  {
+    "id": "csharp-d1-09",
+    "language": "csharp",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This line should print a message but it has an error. What is wrong?",
+    "code": "Console.WriteLine(Hello World);",
+    "options": ["The text must be in double quotes: \"Hello World\"", "It should use single quotes: 'Hello World'", "WriteLine should be lowercase", "It is missing a semicolon"],
+    "answer": 0,
+    "explanation": "A text literal (string) must be enclosed in double quotes. Without them, the compiler treats Hello and World as identifiers."
+  },
+  {
+    "id": "csharp-d1-10",
+    "language": "csharp",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "What does the // symbol indicate in C# code?",
+    "options": ["A single-line comment", "Integer division", "The start of a string", "A namespace separator"],
+    "answer": 0,
+    "explanation": "// begins a single-line comment; everything after it on that line is ignored by the compiler. A single / is the division operator."
+  },
+  {
+    "id": "csharp-d1-11",
+    "language": "csharp",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This declaration causes a compile error. What is the problem?",
+    "code": "int 2count = 5;",
+    "options": ["A variable name cannot start with a digit", "int must be capitalized as Int", "The value 5 needs quotes", "You cannot assign a value when declaring"],
+    "answer": 0,
+    "explanation": "C# identifiers must begin with a letter or underscore, never a digit, so 2count is invalid."
+  },
+  {
+    "id": "csharp-d1-12",
+    "language": "csharp",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "C# is a case-sensitive language, so myVar and MyVar are two different identifiers.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "C# is case-sensitive, meaning identifiers that differ only in letter casing refer to distinct names."
+  },
+  {
+    "id": "csharp-d1-13",
+    "language": "csharp",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the if statement so it runs when score is greater than 50.",
+    "code": "if (score ____ 50) {\n    Console.WriteLine(\"Pass\");\n}",
+    "options": [">", "=>", "->", ">>"],
+    "answer": 0,
+    "explanation": "The > operator tests whether the left value is greater than the right. => is the lambda operator and >> is a shift operator."
+  },
+  {
+    "id": "csharp-d1-14",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "bool a = true;\nbool b = false;\nConsole.WriteLine(a && b);",
+    "options": ["False", "True", "0", "true && false"],
+    "answer": 0,
+    "explanation": "The && operator is logical AND, which is true only when both operands are true. Since b is false, the result is False."
+  },
+  {
+    "id": "csharp-d1-15",
+    "language": "csharp",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which symbols are used to group a block of statements in C#?",
+    "options": ["Curly braces { }", "Parentheses ( )", "Square brackets [ ]", "Angle brackets < >"],
+    "answer": 0,
+    "explanation": "Curly braces { } delimit a block of code, such as a method or loop body. Parentheses hold arguments and brackets are used for indexing."
+  },
+  {
+    "id": "csharp-d1-16",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "string s = \"hello\";\nConsole.WriteLine(s.ToUpper());",
+    "options": ["HELLO", "hello", "Hello", "hELLO"],
+    "answer": 0,
+    "explanation": "ToUpper returns a new string with all characters converted to uppercase, so \"hello\" becomes \"HELLO\"."
+  }
+]

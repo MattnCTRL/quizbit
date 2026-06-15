@@ -1,0 +1,203 @@
+[
+  {
+    "id": "csharp-d3-01",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "var list = new List<int> { 1, 2, 3, 4 };\nvar q = list.Where(x => x % 2 == 0);\nlist.Add(6);\nConsole.WriteLine(string.Join(\",\", q));",
+    "options": ["2,4,6", "2,4", "1,2,3,4", "Throws an exception"],
+    "answer": 0,
+    "explanation": "LINQ query operators like Where are lazily evaluated; q is not executed until enumerated by string.Join, so the later Add(6) is included, yielding 2,4,6."
+  },
+  {
+    "id": "csharp-d3-02",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What is printed?",
+    "code": "int? a = null;\nint b = a ?? 5;\nConsole.WriteLine(b + (a.HasValue ? 1 : 0));",
+    "options": ["5", "6", "0", "Compile error"],
+    "answer": 0,
+    "explanation": "a is null, so a ?? 5 yields 5; a.HasValue is false so 0 is added, giving 5."
+  },
+  {
+    "id": "csharp-d3-03",
+    "language": "csharp",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "In C#, a string is a reference type but is immutable, so methods like Replace and ToUpper return a new string rather than modifying the original.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "string is a reference type whose instances are immutable; mutating methods return new string objects and leave the original unchanged."
+  },
+  {
+    "id": "csharp-d3-04",
+    "language": "csharp",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the code so the method runs asynchronously and returns the awaited result.",
+    "code": "public async Task<int> GetCountAsync()\n{\n    int n = ____ FetchAsync();\n    return n + 1;\n}",
+    "options": ["await", "async", "yield", "Task.Run"],
+    "answer": 0,
+    "explanation": "Inside an async method, await asynchronously unwraps the Task<int> returned by FetchAsync into its int result."
+  },
+  {
+    "id": "csharp-d3-05",
+    "language": "csharp",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This code is meant to compare two strings for equal contents but has a subtle bug. What is the issue?",
+    "code": "object x = \"hello\";\nobject y = \"hel\" + Console.ReadLine();\nif (x == y)\n    Console.WriteLine(\"equal\");",
+    "options": [
+      "Comparing two object references with == uses reference equality, not string content equality",
+      "String concatenation with + is not allowed on object variables",
+      "Console.ReadLine() returns int, causing a type error",
+      "== cannot be used with the object type at all"
+    ],
+    "answer": 0,
+    "explanation": "Because the variables are typed as object, == resolves to reference equality; the runtime-built string won't be the same reference, so content equality fails. Use string.Equals or type the variables as string."
+  },
+  {
+    "id": "csharp-d3-06",
+    "language": "csharp",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What is the primary purpose of the 'using' statement (using var resource = ...) in C#?",
+    "options": [
+      "It ensures Dispose() is called on the object when the block exits, even if an exception is thrown",
+      "It imports a namespace so its types can be referenced without qualification",
+      "It marks the variable as read-only for the duration of the block",
+      "It runs the block on a background thread"
+    ],
+    "answer": 0,
+    "explanation": "A using statement guarantees deterministic cleanup by calling Dispose() on an IDisposable when the scope exits, including on exceptions. Namespace import is a separate using directive."
+  },
+  {
+    "id": "csharp-d3-07",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "var d = new Dictionary<string, int>();\nd[\"a\"] = 1;\nd[\"a\"] += 10;\nConsole.WriteLine(d.TryGetValue(\"b\", out var v) + \" \" + v);",
+    "options": ["False 0", "True 0", "False 11", "Throws KeyNotFoundException"],
+    "answer": 0,
+    "explanation": "Key \"b\" is absent, so TryGetValue returns False and sets the out parameter v to default(int) = 0; ToString of bool yields \"False\"."
+  },
+  {
+    "id": "csharp-d3-08",
+    "language": "csharp",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "Which statement about value types and reference types in C# is correct?",
+    "options": [
+      "A struct is a value type and is copied by value when assigned or passed to a method",
+      "All structs are allocated on the managed heap like classes",
+      "Assigning one class instance to another copies the entire object",
+      "An int variable is stored on the heap by default"
+    ],
+    "answer": 0,
+    "explanation": "Structs are value types: assignment and parameter passing copy the whole value. Classes are reference types where assignment copies only the reference, not the object."
+  },
+  {
+    "id": "csharp-d3-09",
+    "language": "csharp",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the code so it prints each item with its index using LINQ.",
+    "code": "var arr = new[] { \"x\", \"y\" };\nforeach (var item in arr.____((s, i) => $\"{i}:{s}\"))\n    Console.WriteLine(item);",
+    "options": ["Select", "Where", "Aggregate", "OrderBy"],
+    "answer": 0,
+    "explanation": "Select has an overload that provides the element index as a second parameter, projecting each item to \"index:value\"."
+  },
+  {
+    "id": "csharp-d3-10",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What is the output?",
+    "code": "Console.WriteLine(7 / 2);\nConsole.WriteLine(7.0 / 2);\nConsole.WriteLine(7 % 3);",
+    "options": ["3\n3.5\n1", "3.5\n3.5\n1", "3\n3\n1", "3\n3.5\n2"],
+    "answer": 0,
+    "explanation": "Integer division 7/2 truncates to 3; 7.0/2 is floating-point giving 3.5; 7 % 3 is the remainder 1."
+  },
+  {
+    "id": "csharp-d3-11",
+    "language": "csharp",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This loop is intended to register handlers that each capture their own index, but in older capture semantics it can misbehave. Which describes a correct, safe fix?",
+    "code": "var actions = new List<Action>();\nfor (int i = 0; i < 3; i++)\n    actions.Add(() => Console.Write(i));\nforeach (var a in actions) a();",
+    "options": [
+      "Introduce a local copy inside the loop (int copy = i;) and capture copy",
+      "Change Action to Func<int> so it returns the value",
+      "Use a while loop instead of a for loop",
+      "Mark i as readonly to prevent it changing"
+    ],
+    "answer": 0,
+    "explanation": "A classic closure pitfall: all lambdas capture the same loop variable. Declaring a fresh local copy each iteration and capturing it gives each lambda its own value."
+  },
+  {
+    "id": "csharp-d3-12",
+    "language": "csharp",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "In C#, the 'is' pattern expression `obj is string s` both tests the type and, if it matches, assigns the value to a new variable s.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "A type pattern with a declaration introduces a variable that is assigned when the type test succeeds, combining the check and cast in one expression."
+  },
+  {
+    "id": "csharp-d3-13",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "var sb = new System.Text.StringBuilder();\nsb.Append(\"a\").Append(1).Append(true);\nConsole.WriteLine(sb.ToString());",
+    "options": ["a1True", "a1true", "a 1 True", "a1"],
+    "answer": 0,
+    "explanation": "StringBuilder.Append is chainable and converts each argument via ToString; bool true renders as \"True\", producing \"a1True\"."
+  },
+  {
+    "id": "csharp-d3-14",
+    "language": "csharp",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What does the 'yield return' statement do inside a method that returns IEnumerable<T>?",
+    "options": [
+      "It produces the next value of a lazily evaluated iterator, pausing execution until the next item is requested",
+      "It immediately returns the entire collection and exits the method",
+      "It returns control to another thread asynchronously",
+      "It throws if the enumerable is already in use"
+    ],
+    "answer": 0,
+    "explanation": "yield return builds a state machine that lazily yields values one at a time, resuming the method where it left off when the consumer asks for the next element."
+  },
+  {
+    "id": "csharp-d3-15",
+    "language": "csharp",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the code so the switch expression returns \"small\" for values below 10 and \"big\" otherwise.",
+    "code": "string Size(int n) => n switch\n{\n    < 10 => \"small\",\n    ____ => \"big\"\n};",
+    "options": ["_", "default", "else", "case _"],
+    "answer": 0,
+    "explanation": "In a switch expression the discard pattern _ is the catch-all arm; 'default' and 'else' are not valid switch-expression arm syntax."
+  },
+  {
+    "id": "csharp-d3-16",
+    "language": "csharp",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This method should return the average of the numbers but produces 0 for { 1, 2 }. What is the bug?",
+    "code": "double Average(int[] nums)\n{\n    int sum = 0;\n    foreach (var n in nums) sum += n;\n    return sum / nums.Length;\n}",
+    "options": [
+      "sum / nums.Length uses integer division; one operand must be a double to get a fractional result",
+      "foreach cannot iterate an int array",
+      "sum should be initialized to 1, not 0",
+      "nums.Length returns a long, causing an overflow"
+    ],
+    "answer": 0,
+    "explanation": "Both sum and nums.Length are int, so the division truncates before the result is widened to double. Casting one operand, e.g. (double)sum / nums.Length, fixes it."
+  }
+]

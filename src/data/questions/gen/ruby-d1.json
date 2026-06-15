@@ -1,0 +1,172 @@
+[
+  {
+    "id": "ruby-d1-01",
+    "language": "ruby",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which method prints text to standard output followed by a newline?",
+    "options": ["puts", "echo", "print_line", "write"],
+    "answer": 0,
+    "explanation": "puts writes its argument followed by a newline. print also outputs but does not add a trailing newline, and echo is not a Ruby method."
+  },
+  {
+    "id": "ruby-d1-02",
+    "language": "ruby",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "puts \"Hello, \" + \"World\"",
+    "options": ["Hello, World", "Hello,World", "Hello, \" + \"World", "Hello, +World"],
+    "answer": 0,
+    "explanation": "The + operator concatenates the two strings, producing \"Hello, World\"."
+  },
+  {
+    "id": "ruby-d1-03",
+    "language": "ruby",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the code so it defines a method named greet.",
+    "code": "____ greet\n  puts \"hi\"\nend",
+    "options": ["def", "function", "func", "method"],
+    "answer": 0,
+    "explanation": "Methods in Ruby are defined with the def keyword and closed with end."
+  },
+  {
+    "id": "ruby-d1-04",
+    "language": "ruby",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "In Ruby, a variable name that starts with a capital letter (like Name) is treated as a constant.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Identifiers beginning with an uppercase letter are constants in Ruby; reassigning them triggers a warning."
+  },
+  {
+    "id": "ruby-d1-05",
+    "language": "ruby",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "puts 7 + 3 * 2",
+    "options": ["13", "20", "17", "12"],
+    "answer": 0,
+    "explanation": "Multiplication has higher precedence than addition, so 3 * 2 is 6 and 7 + 6 is 13."
+  },
+  {
+    "id": "ruby-d1-06",
+    "language": "ruby",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "How do you write a single-line comment in Ruby?",
+    "options": ["# this is a comment", "// this is a comment", "-- this is a comment", "/* this is a comment */"],
+    "answer": 0,
+    "explanation": "Ruby uses the # symbol to start a single-line comment. The other styles belong to languages like C, JavaScript, or SQL."
+  },
+  {
+    "id": "ruby-d1-07",
+    "language": "ruby",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the line so it stores the text Ruby in a variable.",
+    "code": "name ____ \"Ruby\"\nputs name",
+    "options": ["=", "==", ":=", "<-"],
+    "answer": 0,
+    "explanation": "A single = is the assignment operator. == is comparison, and the other forms are not valid Ruby."
+  },
+  {
+    "id": "ruby-d1-08",
+    "language": "ruby",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "puts \"ruby\".upcase",
+    "options": ["RUBY", "ruby", "Ruby", "rUBY"],
+    "answer": 0,
+    "explanation": "The upcase method returns a copy of the string with all letters converted to uppercase."
+  },
+  {
+    "id": "ruby-d1-09",
+    "language": "ruby",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This method should print a greeting but raises an error. What is wrong?",
+    "code": "def greet\n  puts \"hello\"",
+    "options": ["The method is missing the closing end keyword", "puts should be print", "The method name needs parentheses", "Strings must use single quotes"],
+    "answer": 0,
+    "explanation": "Every def must be closed with a matching end; without it Ruby raises a syntax error."
+  },
+  {
+    "id": "ruby-d1-10",
+    "language": "ruby",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "What does the .length method return when called on \"hello\"?",
+    "options": ["5", "4", "6", "\"hello\""],
+    "answer": 0,
+    "explanation": "length returns the number of characters in the string, and \"hello\" has 5 characters."
+  },
+  {
+    "id": "ruby-d1-11",
+    "language": "ruby",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "In Ruby, both nil and false are the only values that are considered falsey.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Only nil and false are falsey in Ruby; every other value, including 0 and empty strings, is truthy."
+  },
+  {
+    "id": "ruby-d1-12",
+    "language": "ruby",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "puts [1, 2, 3].first",
+    "options": ["1", "3", "[1, 2, 3]", "0"],
+    "answer": 0,
+    "explanation": "The first method returns the first element of the array, which is 1."
+  },
+  {
+    "id": "ruby-d1-13",
+    "language": "ruby",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the code so it converts the string to an integer.",
+    "code": "x = \"42\".____\nputs x + 1",
+    "options": ["to_i", "to_int", "as_int", "integer"],
+    "answer": 0,
+    "explanation": "to_i converts a string to its integer value, so \"42\".to_i is 42 and the result is 43."
+  },
+  {
+    "id": "ruby-d1-14",
+    "language": "ruby",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This code should print Ruby but does not behave as intended. What is the problem?",
+    "code": "name = \"Ruby\"\nputs 'Hello #{name}'",
+    "options": ["Single quotes do not interpolate, so #{name} is printed literally", "puts cannot print variables", "The variable must be a constant", "#{} is invalid Ruby syntax"],
+    "answer": 0,
+    "explanation": "String interpolation with #{} only works inside double quotes; single quotes print the text literally as Hello #{name}."
+  },
+  {
+    "id": "ruby-d1-15",
+    "language": "ruby",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which symbol begins a Ruby symbol literal, such as :name?",
+    "options": [":", "@", "$", "#"],
+    "answer": 0,
+    "explanation": "Symbols are written with a leading colon, like :name. @ denotes instance variables and $ denotes global variables."
+  },
+  {
+    "id": "ruby-d1-16",
+    "language": "ruby",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "puts 10 % 3",
+    "options": ["1", "3", "0", "3.33"],
+    "answer": 0,
+    "explanation": "The % operator returns the remainder of division; 10 divided by 3 leaves a remainder of 1."
+  }
+]

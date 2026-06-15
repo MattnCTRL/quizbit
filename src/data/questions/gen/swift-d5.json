@@ -1,0 +1,194 @@
+[
+  {
+    "id": "swift-d5-01",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "struct Counter { var n = 0; mutating func inc() { n += 1 } }\nvar dict = [\"a\": Counter()]\ndict[\"a\", default: Counter()].inc()\ndict[\"a\", default: Counter()].inc()\nprint(dict[\"a\"]!.n)",
+    "options": ["2", "1", "0", "Compile error"],
+    "answer": 0,
+    "explanation": "subscript(_:default:) returns a mutable addressable location via modify accessor, so the mutating inc() writes back into the dictionary each time, yielding 2."
+  },
+  {
+    "id": "swift-d5-02",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "let a: Int? = nil\nlet b: Int?? = a\nprint(b == nil)",
+    "options": ["false", "true", "nil", "Compile error"],
+    "answer": 0,
+    "explanation": "Assigning an Int? into an Int?? wraps it as .some(nil), so b is not the outer .none; b == nil is false."
+  },
+  {
+    "id": "swift-d5-03",
+    "language": "swift",
+    "type": "true-false",
+    "difficulty": 5,
+    "prompt": "In Swift, a class that conforms to a protocol with a default method implementation in an extension will dispatch that method dynamically (via the witness table) even if the method is not listed in the protocol's requirements.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "Methods only in a protocol extension (not declared as requirements) use static dispatch based on the static type; only declared requirements go through the witness table and dispatch dynamically."
+  },
+  {
+    "id": "swift-d5-04",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "var x = [1, 2, 3]\nlet y = x\nx.append(4)\nwithUnsafePointer(to: &x) { _ in }\nprint(y.count, x.count)",
+    "options": ["3 4", "4 4", "3 3", "4 3"],
+    "answer": 0,
+    "explanation": "Array has value semantics with copy-on-write. The append triggers a copy because y still shares the buffer, so y stays at 3 while x becomes 4."
+  },
+  {
+    "id": "swift-d5-05",
+    "language": "swift",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "What is the result type and behavior of `Int.max &+ 1` in Swift?",
+    "options": [
+      "It wraps around to Int.min using overflow addition",
+      "It traps with a runtime overflow error",
+      "It returns an optional Int equal to nil",
+      "It promotes to a wider integer type automatically"
+    ],
+    "answer": 0,
+    "explanation": "The &+ operator is the overflow (wrapping) addition operator; Int.max &+ 1 wraps to Int.min instead of trapping like the ordinary + operator."
+  },
+  {
+    "id": "swift-d5-06",
+    "language": "swift",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "This code captures `self` weakly and stores the closure in `self.completion`. Which statement about it is correct?",
+    "code": "class Loader {\n  var completion: (() -> Void)?\n  func start() {\n    completion = { [weak self] in\n      self?.finish()\n    }\n  }\n  func finish() {}\n}",
+    "options": [
+      "There is no retain cycle bug here; storing the closure does not cause one because self is weak",
+      "weak self is illegal on a non-optional capture and won't compile",
+      "self?.finish() force-unwraps and crashes if self is nil",
+      "The closure must be marked @escaping or it leaks"
+    ],
+    "answer": 0,
+    "explanation": "Because self is captured weakly, storing the closure in self.completion does not create a strong reference cycle; the code is correct and self?.finish() safely no-ops if self is deallocated."
+  },
+  {
+    "id": "swift-d5-07",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "protocol P { func f() -> String }\nextension P { func f() -> String { \"P\" } }\nstruct S: P { func f() -> String { \"S\" } }\nlet items: [P] = [S()]\nprint(items[0].f())",
+    "options": ["S", "P", "PS", "Compile error"],
+    "answer": 0,
+    "explanation": "f() is a protocol requirement, so it dispatches through the witness table. Even via the existential P, S's implementation is called, printing \"S\"."
+  },
+  {
+    "id": "swift-d5-08",
+    "language": "swift",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Complete the code so the closure can mutate the captured local and the change is visible outside.",
+    "code": "func make() -> () -> Int {\n  ____ count = 0\n  return { count += 1; return count }\n}",
+    "options": ["var", "let", "lazy var", "inout"],
+    "answer": 0,
+    "explanation": "Closures capture variables by reference. A var local is captured so the closure can increment it across calls; let would be immutable and inout is only for parameters."
+  },
+  {
+    "id": "swift-d5-09",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "let s = \"café\"\nprint(s.count, s.utf8.count, s.unicodeScalars.count)",
+    "options": ["4 5 4", "4 4 4", "5 5 5", "4 5 5"],
+    "answer": 0,
+    "explanation": "\"café\" is 4 extended grapheme clusters and 4 unicode scalars (é is one precomposed scalar), but é encodes as 2 UTF-8 bytes so utf8.count is 5."
+  },
+  {
+    "id": "swift-d5-10",
+    "language": "swift",
+    "type": "true-false",
+    "difficulty": 5,
+    "prompt": "In Swift, comparing two NaN Double values with == returns false, but placing two NaN values in a Set can result in both being stored as distinct elements.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "NaN != NaN under IEEE-754 equality, and because Double's Hashable/Equatable conformance reflects this, multiple NaNs are not deduplicated and can coexist in a Set."
+  },
+  {
+    "id": "swift-d5-11",
+    "language": "swift",
+    "type": "find-bug",
+    "difficulty": 5,
+    "prompt": "This generic function is meant to return the larger value, but it has a subtle bug. What is the problem?",
+    "code": "func biggest<T: Comparable>(_ xs: [T]) -> T {\n  var best = xs[0]\n  for x in xs where x > best { best = x }\n  return best\n}",
+    "options": [
+      "It crashes when passed an empty array because xs[0] is out of bounds",
+      "The where clause is invalid syntax in a for-in loop",
+      "It returns the smallest element, not the largest",
+      "Comparable does not provide the > operator, so it won't compile"
+    ],
+    "answer": 0,
+    "explanation": "Indexing xs[0] on an empty array traps at runtime. A robust version should guard for emptiness or return an optional; the comparison logic itself is correct."
+  },
+  {
+    "id": "swift-d5-12",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "var total = 0\nfor i in stride(from: 0, to: 10, by: 3) { total += i }\nprint(total)",
+    "options": ["18", "27", "21", "15"],
+    "answer": 0,
+    "explanation": "stride(from:to:by:) is exclusive of the end, yielding 0, 3, 6, 9 (10 excluded). Their sum is 18."
+  },
+  {
+    "id": "swift-d5-13",
+    "language": "swift",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "Given `let closure: @autoclosure () -> Int = 5`, what is the key semantic effect of @autoclosure on the argument?",
+    "options": [
+      "The expression 5 is wrapped in a closure and evaluated lazily only when closure() is called",
+      "It forces the expression to be evaluated eagerly before the function is entered",
+      "It makes the closure escape its enclosing scope automatically",
+      "It converts 5 into an Optional<Int> for safe unwrapping"
+    ],
+    "answer": 0,
+    "explanation": "@autoclosure automatically wraps the passed expression in a no-argument closure, deferring its evaluation until the closure is invoked (enabling short-circuiting like &&)."
+  },
+  {
+    "id": "swift-d5-14",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "func test() -> Int {\n  var r = 0\n  defer { r = 99 }\n  r = 1\n  return r\n}\nprint(test())",
+    "options": ["1", "99", "0", "Compile error"],
+    "answer": 0,
+    "explanation": "The return value is captured (a copy of r = 1) before the defer block runs. The defer mutates the local r to 99 afterward, but that no longer affects the already-determined return value."
+  },
+  {
+    "id": "swift-d5-15",
+    "language": "swift",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Complete the code so the type erases the element while preserving Sequence iteration over Int.",
+    "code": "let xs = [1, 2, 3]\nlet erased: ____<Int> = AnySequence(xs)\nprint(Array(erased))",
+    "options": ["AnySequence", "AnyIterator", "AnyCollection", "AnyHashable"],
+    "answer": 0,
+    "explanation": "AnySequence<Int> is the standard type-erasing wrapper for a sequence of Int; AnyIterator erases an iterator, not a full sequence, and won't match the AnySequence(xs) initializer's result."
+  },
+  {
+    "id": "swift-d5-16",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "enum E: Int { case a = 1, b, c }\nprint(E.b.rawValue, E(rawValue: 3)?.rawValue ?? -1, E(rawValue: 9)?.rawValue ?? -1)",
+    "options": ["2 3 -1", "1 3 9", "2 2 -1", "1 2 3"],
+    "answer": 0,
+    "explanation": "Implicit raw values auto-increment, so b is 2 and c is 3. E(rawValue: 3) succeeds (case c, rawValue 3), while rawValue 9 has no case and returns nil, falling back to -1."
+  }
+]

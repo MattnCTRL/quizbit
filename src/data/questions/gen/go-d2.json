@@ -1,0 +1,173 @@
+[
+  {
+    "id": "go-d2-01",
+    "language": "go",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    s := []int{1, 2, 3}\n    s = append(s, 4)\n    fmt.Println(len(s), s[3])\n}",
+    "options": ["4 4", "3 4", "4 3", "3 3"],
+    "answer": 0,
+    "explanation": "append adds 4 to the slice, making its length 4, and s[3] is the newly added element 4."
+  },
+  {
+    "id": "go-d2-02",
+    "language": "go",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the code so it prints each index and value of the slice.",
+    "code": "nums := []int{10, 20, 30}\nfor i, v := ____ nums {\n    fmt.Println(i, v)\n}",
+    "options": ["range", "in", "each", "over"],
+    "answer": 0,
+    "explanation": "Go uses the range keyword to iterate, yielding the index and value for each slice element."
+  },
+  {
+    "id": "go-d2-03",
+    "language": "go",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "In Go, an identifier that starts with an uppercase letter is exported (visible outside its package).",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Go uses capitalization for visibility: identifiers beginning with an uppercase letter are exported, lowercase ones are package-private."
+  },
+  {
+    "id": "go-d2-04",
+    "language": "go",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    m := map[string]int{\"a\": 1}\n    v, ok := m[\"b\"]\n    fmt.Println(v, ok)\n}",
+    "options": ["0 false", "0 true", "nil false", "1 true"],
+    "answer": 0,
+    "explanation": "Reading a missing map key returns the value type's zero value (0 for int) and ok is false."
+  },
+  {
+    "id": "go-d2-05",
+    "language": "go",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "Which package and function are conventionally used to print a line to standard output?",
+    "options": ["fmt.Println", "os.Print", "io.WriteLine", "log.Out"],
+    "answer": 0,
+    "explanation": "fmt.Println writes its arguments to standard output followed by a newline; the others are not real printing helpers."
+  },
+  {
+    "id": "go-d2-06",
+    "language": "go",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This function should return the sum of two ints, but it does not compile. What is the bug?",
+    "code": "func add(a, b int) {\n    return a + b\n}",
+    "options": ["The return type int is missing from the signature", "Parameters must be declared as (a int, b int)", "return must be written as Return", "You cannot add two int values"],
+    "answer": 0,
+    "explanation": "The function returns a value but declares no return type; the signature should be func add(a, b int) int. Grouped parameters like (a, b int) are valid Go."
+  },
+  {
+    "id": "go-d2-07",
+    "language": "go",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "package main\n\nimport (\n    \"fmt\"\n    \"strings\"\n)\n\nfunc main() {\n    fmt.Println(strings.ToUpper(\"go\"))\n}",
+    "options": ["GO", "Go", "go", "gO"],
+    "answer": 0,
+    "explanation": "strings.ToUpper converts every letter to uppercase, turning \"go\" into \"GO\"."
+  },
+  {
+    "id": "go-d2-08",
+    "language": "go",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the code so it declares a constant named Pi.",
+    "code": "____ Pi = 3.14159",
+    "options": ["const", "let", "final", "var const"],
+    "answer": 0,
+    "explanation": "Go declares constants with the const keyword; there is no let or final in Go."
+  },
+  {
+    "id": "go-d2-09",
+    "language": "go",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    x := 7\n    if x%2 == 0 {\n        fmt.Println(\"even\")\n    } else {\n        fmt.Println(\"odd\")\n    }\n}",
+    "options": ["odd", "even", "7", "true"],
+    "answer": 0,
+    "explanation": "7 % 2 is 1, which is not 0, so the else branch runs and prints \"odd\"."
+  },
+  {
+    "id": "go-d2-10",
+    "language": "go",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "What is the zero value of a string variable declared with `var s string`?",
+    "options": ["\"\" (empty string)", "nil", "\"null\"", "A runtime panic"],
+    "answer": 0,
+    "explanation": "Strings cannot be nil in Go; their zero value is the empty string \"\"."
+  },
+  {
+    "id": "go-d2-11",
+    "language": "go",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This loop is meant to print 0, 1, 2 but never terminates. What is the bug?",
+    "code": "for i := 0; i < 3; {\n    fmt.Println(i)\n}",
+    "options": ["The post statement i++ is missing, so i never changes", "The condition should be i <= 3", "fmt.Println cannot be called inside a loop", "i must be declared with var instead of :="],
+    "answer": 0,
+    "explanation": "Without an i++ post statement (or increment in the body), i stays 0 forever, making the loop infinite."
+  },
+  {
+    "id": "go-d2-12",
+    "language": "go",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    a := []int{1, 2, 3, 4}\n    fmt.Println(a[1:3])\n}",
+    "options": ["[2 3]", "[1 2 3]", "[2 3 4]", "[1 2]"],
+    "answer": 0,
+    "explanation": "Slicing a[1:3] includes index 1 up to but not including index 3, yielding [2 3]."
+  },
+  {
+    "id": "go-d2-13",
+    "language": "go",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "In Go, the := short variable declaration can be used at the package level (outside any function).",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "The := short declaration is only allowed inside functions; package-level variables must use var."
+  },
+  {
+    "id": "go-d2-14",
+    "language": "go",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the code so it converts the integer to its string representation \"42\".",
+    "code": "import \"strconv\"\n\nn := 42\ns := strconv.____(n)",
+    "options": ["Itoa", "Atoi", "ToString", "ParseInt"],
+    "answer": 0,
+    "explanation": "strconv.Itoa (integer to ASCII) converts an int to its decimal string; Atoi does the reverse."
+  },
+  {
+    "id": "go-d2-15",
+    "language": "go",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "What does the keyword `defer` do when used before a function call?",
+    "options": ["Schedules the call to run when the surrounding function returns", "Runs the call in a new goroutine immediately", "Skips the call entirely", "Repeats the call until it succeeds"],
+    "answer": 0,
+    "explanation": "A deferred call is pushed onto a stack and executed when the enclosing function returns, commonly used for cleanup."
+  },
+  {
+    "id": "go-d2-16",
+    "language": "go",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    fmt.Printf(\"%d-%s\\n\", 5, \"go\")\n}",
+    "options": ["5-go", "%d-%s", "5 go", "5-\"go\""],
+    "answer": 0,
+    "explanation": "%d formats the int 5 and %s formats the string \"go\", producing \"5-go\"."
+  }
+]

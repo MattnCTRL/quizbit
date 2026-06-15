@@ -1,0 +1,186 @@
+[
+  {
+    "id": "rust-d1-01",
+    "language": "rust",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which macro is used to print a line of text to standard output in Rust?",
+    "options": ["println!", "print", "console.log", "echo!"],
+    "answer": 0,
+    "explanation": "println! is the standard macro for printing a line followed by a newline. print is not a macro, and the others are not Rust."
+  },
+  {
+    "id": "rust-d1-02",
+    "language": "rust",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which keyword declares an immutable variable binding in Rust?",
+    "options": ["let", "var", "const", "def"],
+    "answer": 0,
+    "explanation": "let creates a variable binding, which is immutable by default. const declares a compile-time constant, not a regular variable binding."
+  },
+  {
+    "id": "rust-d1-03",
+    "language": "rust",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this program print?",
+    "code": "fn main() {\n    let x = 5 + 3;\n    println!(\"{}\", x);\n}",
+    "options": ["8", "53", "5 + 3", "{}"],
+    "answer": 0,
+    "explanation": "5 + 3 evaluates to 8, and {} is replaced by the value of x, so it prints 8."
+  },
+  {
+    "id": "rust-d1-04",
+    "language": "rust",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the function so it can be run as the program's entry point.",
+    "code": "fn ____() {\n    println!(\"Hello, world!\");\n}",
+    "options": ["main", "start", "run", "init"],
+    "answer": 0,
+    "explanation": "Every executable Rust program begins at the main function, which is the required entry point."
+  },
+  {
+    "id": "rust-d1-05",
+    "language": "rust",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "In Rust, variables declared with let are immutable by default.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Bindings made with let cannot be reassigned unless you add the mut keyword to make them mutable."
+  },
+  {
+    "id": "rust-d1-06",
+    "language": "rust",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the declaration so the variable can be reassigned later.",
+    "code": "let ____ count = 0;\ncount = count + 1;",
+    "options": ["mut", "var", "mutable", "let"],
+    "answer": 0,
+    "explanation": "The mut keyword makes a binding mutable so its value can change. Without mut, reassignment is a compile error."
+  },
+  {
+    "id": "rust-d1-07",
+    "language": "rust",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this program print?",
+    "code": "fn main() {\n    let name = \"Rust\";\n    println!(\"Hello, {}!\", name);\n}",
+    "options": ["Hello, Rust!", "Hello, {}!", "Hello, name!", "Rust"],
+    "answer": 0,
+    "explanation": "The {} placeholder is replaced by the value of name, which is \"Rust\", producing Hello, Rust!."
+  },
+  {
+    "id": "rust-d1-08",
+    "language": "rust",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "What is the type of the value true in Rust?",
+    "options": ["bool", "boolean", "int", "bit"],
+    "answer": 0,
+    "explanation": "Rust's Boolean type is named bool and has exactly two values: true and false."
+  },
+  {
+    "id": "rust-d1-09",
+    "language": "rust",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This code fails to compile. What is the problem?",
+    "code": "fn main() {\n    println!(\"Total: {}\", 10);\n    let result = x + 1;\n}",
+    "options": [
+      "x is used but was never declared",
+      "println! must use parentheses, not quotes",
+      "10 must be written as \"10\"",
+      "main must return a value"
+    ],
+    "answer": 0,
+    "explanation": "The name x is referenced in x + 1 but no variable named x was ever declared, so the compiler reports a cannot find value error."
+  },
+  {
+    "id": "rust-d1-10",
+    "language": "rust",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this program print?",
+    "code": "fn main() {\n    let a = 10;\n    let b = 4;\n    println!(\"{}\", a - b);\n}",
+    "options": ["6", "14", "40", "2"],
+    "answer": 0,
+    "explanation": "Subtracting 4 from 10 gives 6, which is printed by the {} placeholder."
+  },
+  {
+    "id": "rust-d1-11",
+    "language": "rust",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which keyword is used to define a function in Rust?",
+    "options": ["fn", "func", "function", "def"],
+    "answer": 0,
+    "explanation": "Functions in Rust are introduced with the fn keyword, such as fn main()."
+  },
+  {
+    "id": "rust-d1-12",
+    "language": "rust",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the line so it begins a single-line comment.",
+    "code": "____ This is a comment\nlet x = 1;",
+    "options": ["//", "#", "<!--", "--"],
+    "answer": 0,
+    "explanation": "Rust uses // to start a single-line comment. # and the others are not Rust comment syntax."
+  },
+  {
+    "id": "rust-d1-13",
+    "language": "rust",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "In Rust, println! is a macro, which is why it is written with an exclamation mark.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "The trailing ! signals a macro invocation; println! is a macro, not an ordinary function."
+  },
+  {
+    "id": "rust-d1-14",
+    "language": "rust",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This program does not compile. What is the corrected version of the variable line?",
+    "code": "fn main() {\n    let x: i32 = \"hello\";\n    println!(\"{}\", x);\n}",
+    "options": [
+      "let x: i32 = 42;",
+      "let x: str = \"hello\";",
+      "let x = i32(\"hello\");",
+      "let x: i32 == 42;"
+    ],
+    "answer": 0,
+    "explanation": "An i32 holds an integer, so assigning the string \"hello\" is a type mismatch. Using an integer literal like 42 fixes it."
+  },
+  {
+    "id": "rust-d1-15",
+    "language": "rust",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this program print?",
+    "code": "fn main() {\n    let mut n = 1;\n    n = n * 10;\n    println!(\"{}\", n);\n}",
+    "options": ["10", "1", "110", "100"],
+    "answer": 0,
+    "explanation": "n starts at 1 and is reassigned to 1 * 10, which is 10, so it prints 10."
+  },
+  {
+    "id": "rust-d1-16",
+    "language": "rust",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "What does the {} inside a println! format string represent?",
+    "options": [
+      "A placeholder where an argument's value is inserted",
+      "An empty code block",
+      "An empty struct literal",
+      "A required newline character"
+    ],
+    "answer": 0,
+    "explanation": "Inside a format string, {} is a placeholder that is filled in by the corresponding argument passed to the macro."
+  }
+]

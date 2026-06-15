@@ -1,0 +1,173 @@
+[
+  {
+    "id": "cpp-d5-01",
+    "language": "cpp",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "#include <iostream>\nstruct B { virtual int f() { return 1; } };\nstruct D : B { int f() override { return 2; } };\nint main() {\n    D d;\n    B& r = d;\n    std::cout << r.f() << r.B::f();\n}",
+    "options": ["21", "12", "22", "11"],
+    "answer": 0,
+    "explanation": "r.f() uses virtual dispatch on the dynamic type D, calling D::f() which returns 2. The qualified call r.B::f() suppresses virtual dispatch and statically calls B::f(), returning 1. The chained << prints left to right, giving 21."
+  },
+  {
+    "id": "cpp-d5-02",
+    "language": "cpp",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "What is the result of a `static_cast` from a derived class pointer to a private base class pointer, when the inheritance is inaccessible?",
+    "options": ["A compile-time error", "Runtime undefined behavior", "A null pointer", "It silently performs the conversion"],
+    "answer": 0,
+    "explanation": "static_cast cannot perform a conversion that would be ill-formed due to inaccessible base classes; the program is ill-formed and fails to compile. dynamic_cast or C-style casts behave differently."
+  },
+  {
+    "id": "cpp-d5-03",
+    "language": "cpp",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "#include <iostream>\n#include <vector>\nint main() {\n    std::vector<bool> v{true, false, true};\n    auto x = v[0];\n    v[0] = false;\n    std::cout << x;\n}",
+    "options": ["0", "1", "true", "Compile error"],
+    "answer": 0,
+    "explanation": "std::vector<bool> is a specialization storing bits; v[0] returns a proxy reference, not a bool. `auto x` deduces that proxy, so x still refers to bit 0, which was set to false, printing 0."
+  },
+  {
+    "id": "cpp-d5-04",
+    "language": "cpp",
+    "type": "true-false",
+    "difficulty": 5,
+    "prompt": "Calling a virtual function from within a base class constructor dispatches to the most-derived override of the object being constructed.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "During base construction the dynamic type is the base class, so virtual dispatch resolves to the base's version (or pure-virtual is UB), not the derived override, because the derived part is not yet constructed."
+  },
+  {
+    "id": "cpp-d5-05",
+    "language": "cpp",
+    "type": "find-bug",
+    "difficulty": 5,
+    "prompt": "This code intends to safely manage two resources. What is the defect?",
+    "code": "struct Widget {\n    Widget(int a, int b);\n};\nvoid f() {\n    std::shared_ptr<Widget> w(new Widget(g(), h()),\n                              Deleter());\n}",
+    "options": ["The two arguments g() and h() may interleave with new in a leaky way only before C++17", "shared_ptr cannot take a custom deleter via constructor", "Deleter() must be passed by pointer", "new Widget is always a memory leak here"],
+    "answer": 0,
+    "explanation": "Prior to C++17, the evaluation of new, g(), and h() was unsequenced, so an exception from one call after new could leak the allocation; C++17 tightened sequencing of function arguments to fix this hazard. Using make_shared avoids it entirely."
+  },
+  {
+    "id": "cpp-d5-06",
+    "language": "cpp",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "#include <iostream>\nstruct S { S() { std::cout << \"C\"; } ~S() { std::cout << \"D\"; } };\nint main() {\n    S();\n    std::cout << \"M\";\n}",
+    "options": ["CDM", "CMD", "CM", "MCD"],
+    "answer": 0,
+    "explanation": "S() creates a temporary whose destructor runs at the end of the full-expression (the semicolon), so it prints C then D before reaching the line that prints M, giving CDM."
+  },
+  {
+    "id": "cpp-d5-07",
+    "language": "cpp",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Complete the code so the trait correctly detects whether T has a member typedef `value_type` using SFINAE.",
+    "code": "template <typename T, typename = void>\nstruct has_vt : std::false_type {};\ntemplate <typename T>\nstruct has_vt<T, std::____<typename T::value_type>>\n    : std::true_type {};",
+    "options": ["void_t", "enable_if_t", "conditional_t", "type_identity_t"],
+    "answer": 0,
+    "explanation": "std::void_t maps any well-formed type to void, so the partial specialization is selected only when `typename T::value_type` is valid, matching the `= void` default; otherwise SFINAE removes it and false_type is used."
+  },
+  {
+    "id": "cpp-d5-08",
+    "language": "cpp",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "#include <iostream>\nint main() {\n    int a[] = {1, 2, 3, 4, 5};\n    std::cout << (3[a] - a[1]);\n}",
+    "options": ["2", "-2", "1", "Compile error"],
+    "answer": 0,
+    "explanation": "a[i] is defined as *(a+i), which is commutative, so 3[a] equals a[3] == 4. Then 4 - a[1] == 4 - 2 == 2."
+  },
+  {
+    "id": "cpp-d5-09",
+    "language": "cpp",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "In the C++ memory model, what does `std::memory_order_consume` provide that `relaxed` does not?",
+    "options": ["Dependency-ordered-before guarantees for data-dependent loads", "Full sequential consistency", "A total order across all atomic operations", "A bidirectional acquire/release fence"],
+    "answer": 0,
+    "explanation": "consume establishes a dependency-ordering: loads carrying a dependency from the consume load are ordered, without the broader synchronization of acquire. In practice most implementations promote it to acquire, but its defined semantics are dependency-based."
+  },
+  {
+    "id": "cpp-d5-10",
+    "language": "cpp",
+    "type": "find-bug",
+    "difficulty": 5,
+    "prompt": "This template is meant to perfectly forward. What is wrong?",
+    "code": "template <typename T>\nvoid wrapper(T&& arg) {\n    inner(std::move(arg));\n}",
+    "options": ["std::move should be std::forward<T>", "T&& is not a valid parameter type", "inner must be a template", "std::move requires an explicit template argument"],
+    "answer": 0,
+    "explanation": "T&& is a forwarding reference, but std::move unconditionally casts to rvalue, so even lvalue arguments are moved-from. std::forward<T> preserves the value category (lvalue stays lvalue, rvalue becomes rvalue)."
+  },
+  {
+    "id": "cpp-d5-11",
+    "language": "cpp",
+    "type": "true-false",
+    "difficulty": 5,
+    "prompt": "Reading from the inactive member of a union (type punning) is well-defined behavior in standard C++.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "In C++ only the most recently written union member is active; reading a different member is undefined behavior (unlike C, which permits it). std::bit_cast or std::memcpy is the standard-conforming way to reinterpret bytes."
+  },
+  {
+    "id": "cpp-d5-12",
+    "language": "cpp",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "#include <iostream>\n#include <string>\nint main() {\n    std::string s = \"abc\";\n    std::cout << (s += s).size() << s;\n}",
+    "options": ["6abcabc", "3abc", "6abc", "Undefined"],
+    "answer": 0,
+    "explanation": "s += s appends s to itself yielding \"abcabc\" (size 6) and returns a reference to s; printing .size() gives 6, then s is \"abcabc\". The chained << evaluates left to right so output is 6abcabc."
+  },
+  {
+    "id": "cpp-d5-13",
+    "language": "cpp",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Complete the line so that the lambda can mutate its captured copy of `count`.",
+    "code": "int count = 0;\nauto inc = [count]() ____ {\n    return ++count;\n};",
+    "options": ["mutable", "const", "noexcept", "-> int"],
+    "answer": 0,
+    "explanation": "A lambda's call operator is const by default, so a by-value captured variable cannot be modified. The `mutable` specifier removes that const-ness, allowing ++count on the copy."
+  },
+  {
+    "id": "cpp-d5-14",
+    "language": "cpp",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "Given `std::map<int,int> m;`, what is the effect of `m[5];` on a key that does not exist?",
+    "options": ["Inserts key 5 with a value-initialized (0) mapped value", "Throws std::out_of_range", "Returns a temporary without inserting", "Is undefined behavior"],
+    "answer": 0,
+    "explanation": "operator[] on a map default-inserts the key if absent and value-initializes the mapped value (0 for int), returning a reference to it. .at() is the throwing accessor; operator[] never throws on missing keys."
+  },
+  {
+    "id": "cpp-d5-15",
+    "language": "cpp",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "#include <iostream>\ntemplate <typename T> void f(T)        { std::cout << 1; }\ntemplate <typename T> void f(T*)       { std::cout << 2; }\ntemplate <>          void f<int>(int*) { std::cout << 3; }\nint main() {\n    int* p = nullptr;\n    f(p);\n}",
+    "options": ["3", "2", "1", "Ambiguous call"],
+    "answer": 0,
+    "explanation": "Overload resolution first picks the most specialized primary template f(T*) (T deduced as int), then the explicit specialization f<int>(int*) of that template is the actual function instantiated, so 3 is printed. Specializations don't take part in overload resolution; they attach to a chosen template."
+  },
+  {
+    "id": "cpp-d5-16",
+    "language": "cpp",
+    "type": "find-bug",
+    "difficulty": 5,
+    "prompt": "This RAII guard is intended to be move-only. What is the bug?",
+    "code": "class Guard {\n    int fd;\npublic:\n    explicit Guard(int f) : fd(f) {}\n    ~Guard() { close(fd); }\n    Guard(Guard&& o) : fd(o.fd) {}\n};",
+    "options": ["The move constructor does not null out o.fd, causing a double close", "close must be virtual", "fd should be a reference", "explicit is not allowed on this constructor"],
+    "answer": 0,
+    "explanation": "After moving, both the source and destination hold the same fd; when both destructors run, close(fd) is called twice on the same descriptor. The move constructor must reset o.fd (e.g., to -1) to transfer ownership."
+  }
+]

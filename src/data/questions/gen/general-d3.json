@@ -1,0 +1,172 @@
+[
+  {
+    "id": "general-d3-01",
+    "language": "general",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "Which data structure is best suited for implementing a breadth-first search (BFS) traversal of a graph?",
+    "options": ["Queue (FIFO)", "Stack (LIFO)", "Min-heap", "Binary search tree"],
+    "answer": 0,
+    "explanation": "BFS explores nodes level by level, so it uses a FIFO queue to process nodes in the order they were discovered. A stack would instead produce depth-first behavior."
+  },
+  {
+    "id": "general-d3-02",
+    "language": "general",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What is the worst-case time complexity of quicksort?",
+    "options": ["O(n^2)", "O(n log n)", "O(n)", "O(log n)"],
+    "answer": 0,
+    "explanation": "If the pivot is consistently the smallest or largest element (e.g., an already-sorted array with naive pivot choice), partitioning becomes O(n) over n levels, giving O(n^2). Its average case is O(n log n)."
+  },
+  {
+    "id": "general-d3-03",
+    "language": "general",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "In the OSI model, which layer is responsible for reliable end-to-end delivery, segmentation, and port addressing (e.g., TCP)?",
+    "options": ["Transport layer", "Network layer", "Data link layer", "Session layer"],
+    "answer": 0,
+    "explanation": "The transport layer (Layer 4) handles end-to-end reliability, segmentation, flow control, and port-based addressing. The network layer (Layer 3) handles logical IP addressing and routing instead."
+  },
+  {
+    "id": "general-d3-04",
+    "language": "general",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What does the hexadecimal value 0x2A equal in decimal?",
+    "options": ["42", "30", "21", "52"],
+    "answer": 0,
+    "explanation": "0x2A = 2 * 16 + 10 = 32 + 10 = 42. The 'A' digit represents 10 in hexadecimal."
+  },
+  {
+    "id": "general-d3-05",
+    "language": "general",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "A stack starts empty. Given these operations, what is the final state from bottom to top? (push X adds X, pop removes top)",
+    "code": "push 1\npush 2\npush 3\npop\npush 4\npop",
+    "options": ["1, 2", "1, 2, 4", "1, 4", "2, 3"],
+    "answer": 0,
+    "explanation": "After push 1,2,3 the stack is [1,2,3]. pop removes 3 -> [1,2]. push 4 -> [1,2,4]. pop removes 4 -> [1,2]."
+  },
+  {
+    "id": "general-d3-06",
+    "language": "general",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "Using two's complement in 8 bits, what decimal value does the bit pattern 11111111 represent?",
+    "code": "bits = 11111111  (signed 8-bit, two's complement)",
+    "options": ["-1", "255", "-128", "127"],
+    "answer": 0,
+    "explanation": "In two's complement, the value is -2^7 + (sum of the lower seven set bits) = -128 + 127 = -1. Equivalently, 11111111 is one less than 00000000 (mod 256), so it represents -1. As an unsigned byte it would be 255 instead."
+  },
+  {
+    "id": "general-d3-07",
+    "language": "general",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "Evaluating this expression with short-circuit boolean logic, how many times is expensive() called? Assume isReady is false.",
+    "code": "isReady AND expensive()",
+    "options": ["0", "1", "2", "Depends on expensive()"],
+    "answer": 0,
+    "explanation": "With short-circuit AND, if the left operand is false the result is already determined to be false, so the right side expensive() is never evaluated."
+  },
+  {
+    "id": "general-d3-08",
+    "language": "general",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "Given a perfectly balanced binary search tree containing 7 nodes, what is its height (counting edges on the longest root-to-leaf path)?",
+    "code": "nodes = 7, balanced BST",
+    "options": ["2", "3", "1", "7"],
+    "answer": 0,
+    "explanation": "A balanced BST with 7 nodes has 3 full levels (1 + 2 + 4 = 7 nodes). Counting edges, the height from root to a deepest leaf is 2."
+  },
+  {
+    "id": "general-d3-09",
+    "language": "general",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the Git command that creates a new commit which undoes the changes of a previous commit without rewriting history.",
+    "code": "git ____ <commit-hash>",
+    "options": ["revert", "reset", "rebase", "checkout"],
+    "answer": 0,
+    "explanation": "git revert creates a new commit that inverts a previous commit's changes, preserving history. git reset moves the branch pointer and can rewrite history instead."
+  },
+  {
+    "id": "general-d3-10",
+    "language": "general",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the regex quantifier so the pattern matches one or more digits.",
+    "code": "[0-9]____",
+    "options": ["+", "*", "?", "{0}"],
+    "answer": 0,
+    "explanation": "The + quantifier matches one or more occurrences. * matches zero or more (allowing an empty match), and ? matches zero or one."
+  },
+  {
+    "id": "general-d3-11",
+    "language": "general",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the term: An OOP principle where a subclass provides a specific implementation of a method already defined in its superclass is called method ____.",
+    "code": "method ____",
+    "options": ["overriding", "overloading", "hiding", "shadowing"],
+    "answer": 0,
+    "explanation": "Method overriding replaces a superclass method with a subclass version sharing the same signature. Overloading instead defines multiple methods with the same name but different parameter lists."
+  },
+  {
+    "id": "general-d3-12",
+    "language": "general",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This binary search pseudocode has a bug. What is wrong?",
+    "code": "low = 0\nhigh = len(arr)\nwhile low < high:\n  mid = (low + high) / 2\n  if arr[mid] == target: return mid\n  if arr[mid] < target: low = mid\n  else: high = mid",
+    "options": ["Setting low = mid (not mid + 1) can cause an infinite loop", "high should be initialized to len(arr) + 1", "The loop condition should be low <= high", "mid should be computed as low + high"],
+    "answer": 0,
+    "explanation": "When arr[mid] < target, low must advance past mid (low = mid + 1). Setting low = mid means mid never changes when high = low + 1, causing an infinite loop."
+  },
+  {
+    "id": "general-d3-13",
+    "language": "general",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This pseudocode reverses a singly linked list but has a bug. Which line is the problem?",
+    "code": "prev = null\ncurr = head\nwhile curr != null:\n  curr.next = prev\n  prev = curr\n  curr = curr.next",
+    "options": ["curr.next is reassigned before saving the original next node", "prev should start at head, not null", "The loop should run while curr.next != null", "prev = curr should come before curr.next = prev"],
+    "answer": 0,
+    "explanation": "Overwriting curr.next = prev before storing the original curr.next loses the rest of the list. A temp variable (next = curr.next) must be saved first, then curr advances via curr = next."
+  },
+  {
+    "id": "general-d3-14",
+    "language": "general",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This loop is meant to sum integers 1 through n inclusive, but it has an off-by-one bug. What is the fix?",
+    "code": "total = 0\nfor i = 1; i < n; i = i + 1:\n  total = total + i\nreturn total",
+    "options": ["Change the condition to i <= n", "Initialize total = 1", "Start the loop at i = 0", "Change i = i + 1 to i = i + 2"],
+    "answer": 0,
+    "explanation": "The condition i < n stops before adding n itself, so the sum excludes n. Using i <= n includes n in the total."
+  },
+  {
+    "id": "general-d3-15",
+    "language": "general",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "A hash function used for a hash table must be deterministic, meaning the same input always produces the same hash value.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Determinism is essential: if the same key hashed to different buckets across calls, the table could never reliably find a previously stored entry."
+  },
+  {
+    "id": "general-d3-16",
+    "language": "general",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "Symmetric encryption uses the same key to both encrypt and decrypt data, whereas asymmetric encryption uses a public/private key pair.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Symmetric algorithms (e.g., AES) share one secret key for both operations, while asymmetric algorithms (e.g., RSA) use a mathematically linked public and private key pair."
+  }
+]

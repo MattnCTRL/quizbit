@@ -1,0 +1,182 @@
+[
+  {
+    "id": "javascript-d1-01",
+    "language": "javascript",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which keyword declares a variable whose value can never be reassigned?",
+    "options": ["const", "let", "var", "static"],
+    "answer": 0,
+    "explanation": "const creates a binding that cannot be reassigned. let and var allow reassignment, and static is not a variable-declaration keyword in plain JavaScript."
+  },
+  {
+    "id": "javascript-d1-02",
+    "language": "javascript",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "console.log(\"Hello\" + \" \" + \"World\");",
+    "options": ["Hello World", "HelloWorld", "Hello + World", "\"Hello World\""],
+    "answer": 0,
+    "explanation": "The + operator concatenates strings, joining the three pieces into Hello World with a single space between the words."
+  },
+  {
+    "id": "javascript-d1-03",
+    "language": "javascript",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the code so it prints a message to the console.",
+    "code": "console.____(\"Hi there\");",
+    "options": ["log", "print", "write", "echo"],
+    "answer": 0,
+    "explanation": "console.log is the standard method for writing output to the console. print, write, and echo are not methods of the console object."
+  },
+  {
+    "id": "javascript-d1-04",
+    "language": "javascript",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "In JavaScript, statements are commonly ended with a semicolon (;).",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "JavaScript statements are conventionally terminated with a semicolon. Automatic semicolon insertion exists, but the semicolon is the standard, well-defined terminator."
+  },
+  {
+    "id": "javascript-d1-05",
+    "language": "javascript",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "console.log(typeof \"hello\");",
+    "options": ["string", "text", "String", "char"],
+    "answer": 0,
+    "explanation": "The typeof operator returns the lowercase string \"string\" for string values. There is no separate char type in JavaScript."
+  },
+  {
+    "id": "javascript-d1-06",
+    "language": "javascript",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which value represents a Boolean in JavaScript?",
+    "options": ["true", "\"yes\"", "1", "on"],
+    "answer": 0,
+    "explanation": "true is one of the two Boolean literals (the other is false). \"yes\" is a string, 1 is a number, and on is not a valid literal."
+  },
+  {
+    "id": "javascript-d1-07",
+    "language": "javascript",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "console.log(2 + 3 * 4);",
+    "options": ["14", "20", "24", "9"],
+    "answer": 0,
+    "explanation": "Multiplication has higher precedence than addition, so 3 * 4 is 12 first, then 2 + 12 equals 14."
+  },
+  {
+    "id": "javascript-d1-08",
+    "language": "javascript",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the function declaration.",
+    "code": "____ greet() {\n  return \"hi\";\n}",
+    "options": ["function", "func", "def", "fn"],
+    "answer": 0,
+    "explanation": "The function keyword declares a function in JavaScript. func, def, and fn are keywords from other languages, not JavaScript."
+  },
+  {
+    "id": "javascript-d1-09",
+    "language": "javascript",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This line should print to the console but throws an error. What is wrong?",
+    "code": "console.log(Hello);",
+    "options": [
+      "Hello is missing quotes, so it is treated as an undefined variable",
+      "console.log should be console.print",
+      "The semicolon is not allowed here",
+      "log must be capitalized as Log"
+    ],
+    "answer": 0,
+    "explanation": "Without quotes, Hello is read as a variable name that was never declared, causing a ReferenceError. It should be \"Hello\"."
+  },
+  {
+    "id": "javascript-d1-10",
+    "language": "javascript",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "let x = 5;\nx = x + 1;\nconsole.log(x);",
+    "options": ["6", "5", "51", "x + 1"],
+    "answer": 0,
+    "explanation": "x starts at 5, then x = x + 1 reassigns it to 6, which is what gets logged."
+  },
+  {
+    "id": "javascript-d1-11",
+    "language": "javascript",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "How do you write a single-line comment in JavaScript?",
+    "options": ["// this is a comment", "# this is a comment", "<!-- this is a comment -->", "** this is a comment"],
+    "answer": 0,
+    "explanation": "Single-line comments start with //. The # syntax is from other languages, and <!-- --> is HTML comment syntax."
+  },
+  {
+    "id": "javascript-d1-12",
+    "language": "javascript",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "The === operator checks for equality without type conversion (strict equality).",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "=== is the strict equality operator: it compares both value and type without coercion. The loose == operator is the one that performs type conversion."
+  },
+  {
+    "id": "javascript-d1-13",
+    "language": "javascript",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This code is meant to declare a constant but throws a SyntaxError. What is the problem?",
+    "code": "const = 10;",
+    "options": [
+      "A variable name is missing between const and =",
+      "const cannot hold a number",
+      "The value must be in quotes",
+      "const should be spelled constant"
+    ],
+    "answer": 0,
+    "explanation": "A declaration needs a name, like const x = 10;. Writing const = 10; omits the identifier, producing a SyntaxError."
+  },
+  {
+    "id": "javascript-d1-14",
+    "language": "javascript",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "console.log(10 > 4);",
+    "options": ["true", "false", "10", "yes"],
+    "answer": 0,
+    "explanation": "The greater-than comparison 10 > 4 is true, and a comparison evaluates to a Boolean, so true is printed."
+  },
+  {
+    "id": "javascript-d1-15",
+    "language": "javascript",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the if statement so it runs only when age is at least 18.",
+    "code": "if (age ____ 18) {\n  console.log(\"adult\");\n}",
+    "options": [">=", "=>", "=<", "><"],
+    "answer": 0,
+    "explanation": "The >= operator means greater than or equal to. => is the arrow-function syntax, and =< and >< are not valid operators."
+  },
+  {
+    "id": "javascript-d1-16",
+    "language": "javascript",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "What is the result of an arithmetic operation that has no meaningful numeric value, such as 0 / 0?",
+    "options": ["NaN", "null", "undefined", "Infinity"],
+    "answer": 0,
+    "explanation": "NaN stands for Not-a-Number and is produced by invalid math like 0 / 0. Infinity results from things like 1 / 0, not 0 / 0."
+  }
+]

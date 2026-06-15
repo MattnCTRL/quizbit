@@ -1,0 +1,173 @@
+[
+  {
+    "id": "python-d2-01",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "nums = [3, 1, 2]\nprint(sorted(nums))",
+    "options": ["[3, 2, 1]", "[3, 1, 2]", "[1, 2, 3]", "None"],
+    "answer": 2,
+    "explanation": "sorted() returns a new list in ascending order, leaving the original list unchanged."
+  },
+  {
+    "id": "python-d2-02",
+    "language": "python",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the code so it prints the number of characters in the string.",
+    "code": "s = \"hello\"\nprint(____(s))",
+    "options": ["size", "len", "length", "count"],
+    "answer": 1,
+    "explanation": "The built-in len() returns the number of items in a sequence, including characters in a string."
+  },
+  {
+    "id": "python-d2-03",
+    "language": "python",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "In Python, the expression 7 // 2 evaluates to 3.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "The // operator performs floor division, so 7 // 2 is 3 (the quotient discarding the remainder), not 3.5."
+  },
+  {
+    "id": "python-d2-04",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "print(\"ab\" * 3)",
+    "options": ["ab3", "abababab", "ababab", "TypeError"],
+    "answer": 2,
+    "explanation": "Multiplying a string by an integer repeats it, so \"ab\" * 3 yields \"ababab\"."
+  },
+  {
+    "id": "python-d2-05",
+    "language": "python",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "Which method removes whitespace from both ends of a string?",
+    "options": ["trim()", "strip()", "clean()", "cut()"],
+    "answer": 1,
+    "explanation": "str.strip() returns a copy with leading and trailing whitespace removed; Python has no trim() method."
+  },
+  {
+    "id": "python-d2-06",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "d = {\"a\": 1, \"b\": 2}\nprint(list(d.keys()))",
+    "options": ["[1, 2]", "['a', 'b']", "['a', 'b', 1, 2]", "{'a', 'b'}"],
+    "answer": 1,
+    "explanation": "d.keys() yields the dictionary's keys, and list() turns them into ['a', 'b']."
+  },
+  {
+    "id": "python-d2-07",
+    "language": "python",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the loop so it prints 0, 1, 2 on separate lines.",
+    "code": "for i in ____(3):\n    print(i)",
+    "options": ["len", "range", "list", "count"],
+    "answer": 1,
+    "explanation": "range(3) produces 0, 1, 2, which the loop iterates over and prints."
+  },
+  {
+    "id": "python-d2-08",
+    "language": "python",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This function should return True if n is even, but it has a bug. What is wrong?",
+    "code": "def is_even(n):\n    if n % 2 = 0:\n        return True\n    return False",
+    "options": ["% should be //", "= should be == in the comparison", "return True is unreachable", "n % 2 should be n / 2"],
+    "answer": 1,
+    "explanation": "A single = is assignment and is invalid in an if condition; equality comparison requires ==, so it should be n % 2 == 0."
+  },
+  {
+    "id": "python-d2-09",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "print(bool(0), bool(\"\"), bool([1]))",
+    "options": ["True True True", "False False False", "False False True", "0  []"],
+    "answer": 2,
+    "explanation": "0 and the empty string are falsy, while a non-empty list is truthy, so bool() gives False, False, True."
+  },
+  {
+    "id": "python-d2-10",
+    "language": "python",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "What does the in operator check in the expression 'x in [1, 2, 3]'?",
+    "options": ["The index of x in the list", "Whether the list is empty", "Whether x is an element of the list", "The length of the list"],
+    "answer": 2,
+    "explanation": "For a list, in tests membership, returning True if x equals one of the elements."
+  },
+  {
+    "id": "python-d2-11",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "s = \"a,b,c\"\nprint(s.split(\",\"))",
+    "options": ["'a b c'", "['a', 'b', 'c']", "['a,b,c']", "['abc']"],
+    "answer": 1,
+    "explanation": "str.split(',') breaks the string at each comma, returning the list ['a', 'b', 'c']."
+  },
+  {
+    "id": "python-d2-12",
+    "language": "python",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the code so it adds 4 to the end of the list.",
+    "code": "nums = [1, 2, 3]\nnums.____(4)\nprint(nums)",
+    "options": ["add", "push", "append", "insert"],
+    "answer": 2,
+    "explanation": "list.append(x) adds a single item to the end of the list; lists have no add() or push() method."
+  },
+  {
+    "id": "python-d2-13",
+    "language": "python",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This code should print each name, but it raises an error. What is the bug?",
+    "code": "names = [\"Ana\", \"Bob\"]\nfor name in names\n    print(name)",
+    "options": ["names should be a tuple", "Missing colon after the for clause", "print needs no parentheses", "in should be of"],
+    "answer": 1,
+    "explanation": "A for statement header must end with a colon; without it Python raises a SyntaxError."
+  },
+  {
+    "id": "python-d2-14",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "x = 5\nx += 3\nprint(x)",
+    "options": ["53", "8", "5", "3"],
+    "answer": 1,
+    "explanation": "x += 3 is shorthand for x = x + 3, so x becomes 5 + 3 = 8."
+  },
+  {
+    "id": "python-d2-15",
+    "language": "python",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "What does the str() built-in do?",
+    "options": ["Removes spaces from a string", "Reverses a string", "Converts a value to its string representation", "Checks if a value is a string"],
+    "answer": 2,
+    "explanation": "str() returns a string version of an object, e.g. str(42) gives \"42\"."
+  },
+  {
+    "id": "python-d2-16",
+    "language": "python",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "Indentation is significant in Python and is used to define code blocks.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Python uses indentation rather than braces to delimit blocks; inconsistent indentation raises an IndentationError."
+  }
+]

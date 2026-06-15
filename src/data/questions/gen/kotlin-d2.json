@@ -1,0 +1,188 @@
+[
+  {
+    "id": "kotlin-d2-01",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "val nums = listOf(1, 2, 3, 4)\nprintln(nums.filter { it % 2 == 0 }.sum())",
+    "options": ["10", "6", "4", "2"],
+    "answer": 1,
+    "explanation": "filter keeps the even numbers 2 and 4, and sum() adds them to 6."
+  },
+  {
+    "id": "kotlin-d2-02",
+    "language": "kotlin",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the code so it prints the number of characters in the string.",
+    "code": "val s = \"Kotlin\"\nprintln(s.____)",
+    "options": ["size", "length", "count", "len()"],
+    "answer": 1,
+    "explanation": "String exposes its character count via the length property; size is for collections."
+  },
+  {
+    "id": "kotlin-d2-03",
+    "language": "kotlin",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "In Kotlin, a variable declared with val can be reassigned a new value later.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "val declares a read-only (immutable) reference; reassignment is only allowed for var."
+  },
+  {
+    "id": "kotlin-d2-04",
+    "language": "kotlin",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "Which operator safely accesses a property only when the value is non-null, returning null otherwise?",
+    "options": ["!!", "?:", "?.", "=="],
+    "answer": 2,
+    "explanation": "The safe-call operator ?. returns null instead of throwing when the receiver is null; !! forces a non-null assertion and ?: is the Elvis operator."
+  },
+  {
+    "id": "kotlin-d2-05",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "val name = \"World\"\nprintln(\"Hello, $name!\")",
+    "options": ["Hello, $name!", "Hello, World!", "Hello, name!", "Hello, World"],
+    "answer": 1,
+    "explanation": "String templates substitute the value of name, producing \"Hello, World!\"."
+  },
+  {
+    "id": "kotlin-d2-06",
+    "language": "kotlin",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the loop so it prints 1 2 3 4 5 (one per line).",
+    "code": "for (i in 1..5) {\n    ____(i)\n}",
+    "options": ["console.log", "println", "print.ln", "echo"],
+    "answer": 1,
+    "explanation": "println prints a value followed by a newline; 1..5 is an inclusive range covering 1 through 5."
+  },
+  {
+    "id": "kotlin-d2-07",
+    "language": "kotlin",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This code fails to compile. What is the problem?",
+    "code": "val count = 5\ncount = count + 1\nprintln(count)",
+    "options": [
+      "count + 1 should be count++",
+      "println requires a String argument",
+      "count is a val and cannot be reassigned",
+      "5 must be written as 5.0"
+    ],
+    "answer": 2,
+    "explanation": "count is declared with val, making it read-only, so the reassignment on line 2 is a compile error; it would need to be var."
+  },
+  {
+    "id": "kotlin-d2-08",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "val list = mutableListOf(\"a\", \"b\")\nlist.add(\"c\")\nprintln(list.size)",
+    "options": ["2", "3", "1", "c"],
+    "answer": 1,
+    "explanation": "Starting with two elements and adding one more yields a list of size 3."
+  },
+  {
+    "id": "kotlin-d2-09",
+    "language": "kotlin",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "What is the result type and value of the expression 7 / 2 in Kotlin?",
+    "options": ["Double with value 3.5", "Int with value 4", "Int with value 3", "Float with value 3.0"],
+    "answer": 2,
+    "explanation": "Dividing two Int values performs integer division, truncating toward zero to give the Int 3."
+  },
+  {
+    "id": "kotlin-d2-10",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "val x = 10\nval result = if (x > 5) \"big\" else \"small\"\nprintln(result)",
+    "options": ["small", "big", "true", "10"],
+    "answer": 1,
+    "explanation": "In Kotlin if is an expression; since 10 > 5 is true, result is assigned \"big\"."
+  },
+  {
+    "id": "kotlin-d2-11",
+    "language": "kotlin",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the code so it converts the string to uppercase.",
+    "code": "val s = \"hello\"\nprintln(s.____())",
+    "options": ["toUpper", "capitalize", "uppercase", "upperCase"],
+    "answer": 2,
+    "explanation": "uppercase() returns the string with all characters in upper case; the older toUpperCase() also works but toUpper is not a function."
+  },
+  {
+    "id": "kotlin-d2-12",
+    "language": "kotlin",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "In Kotlin, the when expression can be used as a replacement for a chain of if/else if statements.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "when matches a value against branches and can serve the same role as if/else if chains, returning a value when used as an expression."
+  },
+  {
+    "id": "kotlin-d2-13",
+    "language": "kotlin",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This code throws an exception at runtime. Why?",
+    "code": "val name: String? = null\nprintln(name!!.length)",
+    "options": [
+      "length is not a property of String",
+      "!! throws a NullPointerException because name is null",
+      "String? is not a valid type",
+      "println cannot accept an Int"
+    ],
+    "answer": 1,
+    "explanation": "The !! operator asserts non-null and throws a NullPointerException when applied to a null value like name."
+  },
+  {
+    "id": "kotlin-d2-14",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "val map = mapOf(\"a\" to 1, \"b\" to 2)\nprintln(map[\"b\"])",
+    "options": ["1", "b", "2", "null"],
+    "answer": 2,
+    "explanation": "Indexing the map with the key \"b\" returns its associated value 2."
+  },
+  {
+    "id": "kotlin-d2-15",
+    "language": "kotlin",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "Which function transforms each element of a list into a new value, producing a new list of the same size?",
+    "options": ["filter", "forEach", "map", "reduce"],
+    "answer": 2,
+    "explanation": "map applies a transform to every element and returns a new list of equal size; filter selects a subset and forEach returns nothing."
+  },
+  {
+    "id": "kotlin-d2-16",
+    "language": "kotlin",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "The intent is to print each item on its own line. Which line is wrong?",
+    "code": "val items = listOf(\"x\", \"y\", \"z\")\nfor item in items {\n    println(item)\n}",
+    "options": [
+      "println should be print",
+      "listOf should be arrayOf",
+      "The for line is missing parentheses: it should be for (item in items)",
+      "The loop body needs a return statement"
+    ],
+    "answer": 2,
+    "explanation": "Kotlin's for loop requires parentheses around the iteration clause, so it must be written for (item in items)."
+  }
+]

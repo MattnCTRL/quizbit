@@ -1,0 +1,189 @@
+[
+  {
+    "id": "swift-d4-01",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "let a = [1, 2, 3]\nlet b = a.reduce(into: [Int]()) { acc, x in\n    acc.append(x * x)\n}\nprint(b)",
+    "options": ["[1, 4, 9]", "[1, 2, 3]", "14", "[2, 4, 6]"],
+    "answer": 0,
+    "explanation": "reduce(into:) mutates the accumulator array in place, appending each squared element, yielding [1, 4, 9]."
+  },
+  {
+    "id": "swift-d4-02",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "var x = 0\nlet closure = { [x] in print(x) }\nx = 10\nclosure()",
+    "options": ["0", "10", "nil", "Compile error"],
+    "answer": 0,
+    "explanation": "Capturing x in the capture list copies its value (0) at closure creation; later mutation of x does not affect the captured copy."
+  },
+  {
+    "id": "swift-d4-03",
+    "language": "swift",
+    "type": "true-false",
+    "difficulty": 4,
+    "prompt": "In Swift, a struct's stored property declared with `lazy var` can be accessed inside a method marked with the default (non-mutating) behavior without `mutating`.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "Accessing a lazy property triggers its initialization, which mutates the instance, so the enclosing method must be marked `mutating` for a struct."
+  },
+  {
+    "id": "swift-d4-04",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "let set: Set = [1, 2, 3]\nlet result = set.contains { $0 % 2 == 0 }\nprint(result)",
+    "options": ["true", "false", "2", "[2]"],
+    "answer": 0,
+    "explanation": "contains(where:) returns a Bool; the set contains 2, which is even, so the predicate is satisfied and it returns true."
+  },
+  {
+    "id": "swift-d4-05",
+    "language": "swift",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This code is intended to safely unwrap and use an optional. What is the bug?",
+    "code": "func describe(_ value: Int?) -> String {\n    guard let value else {\n        return \"none\"\n    }\n    return \"value is \\(value)\"\n    print(\"done\")\n}",
+    "options": [
+      "`guard let value` without `= value` is invalid syntax",
+      "The `print(\"done\")` line is unreachable code after `return`",
+      "guard requires an else with a throw, not a return",
+      "String interpolation \\(value) is not allowed in a return"
+    ],
+    "answer": 1,
+    "explanation": "Shorthand `guard let value` is valid since Swift 5.7. The actual issue is that print after the return is dead/unreachable code (a warning)."
+  },
+  {
+    "id": "swift-d4-06",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "enum E: Int { case a = 1, b, c }\nprint(E.c.rawValue)",
+    "options": ["3", "2", "0", "c"],
+    "answer": 0,
+    "explanation": "For an Int-backed enum, raw values auto-increment from the previous case: a=1, b=2, c=3."
+  },
+  {
+    "id": "swift-d4-07",
+    "language": "swift",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Complete the blank so the property observer fires only when the new value differs.",
+    "code": "var score = 0 {\n    didSet {\n        if score != ____ {\n            print(\"changed\")\n        }\n    }\n}",
+    "options": ["oldValue", "newValue", "score - 1", "self"],
+    "answer": 0,
+    "explanation": "In a didSet observer, the previous value is available via the implicit `oldValue` constant; comparing score to oldValue detects a real change."
+  },
+  {
+    "id": "swift-d4-08",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "let nums = [3, 1, 2]\nlet sorted = nums.sorted(by: >)\nprint(sorted.first!)",
+    "options": ["3", "1", "2", "nil"],
+    "answer": 0,
+    "explanation": "sorted(by: >) orders in descending order to [3, 2, 1], so first is 3."
+  },
+  {
+    "id": "swift-d4-09",
+    "language": "swift",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "What is the key difference between `@escaping` and non-escaping closures in Swift?",
+    "options": [
+      "An @escaping closure may be stored and called after the function returns; non-escaping must be called before the function returns",
+      "@escaping closures cannot capture self",
+      "Non-escaping closures are always run on a background thread",
+      "@escaping closures cannot take parameters"
+    ],
+    "answer": 0,
+    "explanation": "@escaping marks that a closure can outlive the function call (e.g. stored in a property or run async). Non-escaping closures are guaranteed to finish before the function returns, enabling optimizations and implicit self capture."
+  },
+  {
+    "id": "swift-d4-10",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "struct P { var x = 0 }\nvar p1 = P()\nvar p2 = p1\np2.x = 5\nprint(p1.x, p2.x)",
+    "options": ["0 5", "5 5", "0 0", "5 0"],
+    "answer": 0,
+    "explanation": "Structs have value semantics; assigning p1 to p2 copies it, so mutating p2.x leaves p1.x unchanged at 0."
+  },
+  {
+    "id": "swift-d4-11",
+    "language": "swift",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Complete the blank so the function returns an opaque type hiding the concrete return.",
+    "code": "func makeSequence() -> ____ Sequence {\n    return [1, 2, 3]\n}",
+    "options": ["some", "any", "opaque", "where"],
+    "answer": 0,
+    "explanation": "`some Sequence` is an opaque return type: the caller knows it conforms to Sequence but not the concrete type. `any` would be an existential, which is a different feature."
+  },
+  {
+    "id": "swift-d4-12",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "let r = (1...5).map { $0 }.filter { $0 % 2 == 1 }\nprint(r.reduce(0, +))",
+    "options": ["9", "15", "6", "5"],
+    "answer": 0,
+    "explanation": "Mapping 1...5 gives [1,2,3,4,5], filtering to odds gives [1,3,5], and reducing with + sums to 9."
+  },
+  {
+    "id": "swift-d4-13",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "protocol Shape { func area() -> Double }\nextension Shape {\n    func describe() -> String { \"a shape\" }\n}\nstruct Circle: Shape {\n    func area() -> Double { 3.14 }\n    func describe() -> String { \"a circle\" }\n}\nlet s: Shape = Circle()\nprint(s.describe())",
+    "options": ["a shape", "a circle", "Compile error", "an empty string"],
+    "answer": 0,
+    "explanation": "describe() is declared ONLY in the protocol extension, not as a protocol requirement, so it uses static dispatch based on the declared type (Shape), printing \"a shape\" even though s is a Circle."
+  },
+  {
+    "id": "swift-d4-14",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "let dict = [\"a\": 1, \"b\": 2]\nlet v = dict[\"c\", default: 0] + 10\nprint(v)",
+    "options": ["10", "0", "nil", "Compile error"],
+    "answer": 0,
+    "explanation": "The subscript with `default:` returns a non-optional Int; key \"c\" is absent so it yields 0, and 0 + 10 = 10."
+  },
+  {
+    "id": "swift-d4-15",
+    "language": "swift",
+    "type": "true-false",
+    "difficulty": 4,
+    "prompt": "In Swift, `defer` blocks within a function execute in last-in, first-out (reverse) order relative to how they were declared.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Multiple defer statements run in reverse order of declaration as the scope exits, like a stack (LIFO)."
+  },
+  {
+    "id": "swift-d4-16",
+    "language": "swift",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "What does the `rethrows` keyword indicate on a function?",
+    "options": [
+      "The function only throws if one of its closure/function parameters throws",
+      "The function automatically retries after catching an error",
+      "The function converts any error it throws into a fatal error",
+      "The function may throw but callers are not required to use try"
+    ],
+    "answer": 0,
+    "explanation": "rethrows means the function itself only propagates errors thrown by a throwing argument passed to it; if called with a non-throwing closure, the call need not use try."
+  }
+]

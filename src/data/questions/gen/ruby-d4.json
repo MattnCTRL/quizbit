@@ -1,0 +1,194 @@
+[
+  {
+    "id": "ruby-d4-01",
+    "language": "ruby",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "a = [1, 2, 3]\nb = a\nb << 4\na = a + [5]\np b",
+    "options": ["[1, 2, 3, 4]", "[1, 2, 3, 4, 5]", "[1, 2, 3, 5]", "[1, 2, 3]"],
+    "answer": 0,
+    "explanation": "b and a alias the same array, so b << 4 mutates it to [1,2,3,4]. But a = a + [5] creates a NEW array and rebinds a, leaving b pointing at [1,2,3,4]."
+  },
+  {
+    "id": "ruby-d4-02",
+    "language": "ruby",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "def foo\n  return 1 ensure return 2\nend\np foo",
+    "options": ["2", "1", "nil", "raises an error"],
+    "answer": 0,
+    "explanation": "A return inside an ensure block overrides the return value of the method body, so the method returns 2 instead of 1."
+  },
+  {
+    "id": "ruby-d4-03",
+    "language": "ruby",
+    "type": "true-false",
+    "difficulty": 4,
+    "prompt": "In Ruby, freezing a string literal also freezes the strings it is concatenated with using +.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "String#+ returns a brand-new unfrozen string. Freezing one operand does not affect the result, which is always mutable unless explicitly frozen."
+  },
+  {
+    "id": "ruby-d4-04",
+    "language": "ruby",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "h = Hash.new([])\nh[:a] << 1\nh[:a] << 2\np h[:a]\np h.keys",
+    "options": ["[1, 2]\n[]", "[1, 2]\n[:a]", "[1, 2]\n[:a, :a]", "[]\n[]"],
+    "answer": 0,
+    "explanation": "Hash.new([]) shares ONE default array for every missing key; << mutates that array but never stores a key. So h[:a] is [1,2] but h.keys is empty."
+  },
+  {
+    "id": "ruby-d4-05",
+    "language": "ruby",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "What is the difference between `proc { }` and `lambda { }` regarding `return`?",
+    "options": [
+      "A return in a lambda returns from the lambda; a return in a proc returns from the enclosing method",
+      "Both return from the enclosing method",
+      "Both return only from the block itself",
+      "A return in a proc returns from the proc; a lambda raises LocalJumpError"
+    ],
+    "answer": 0,
+    "explanation": "Lambdas have method-like return semantics (return exits the lambda). A non-lambda proc's return propagates out of the method that defined it, often causing LocalJumpError if that method already returned."
+  },
+  {
+    "id": "ruby-d4-06",
+    "language": "ruby",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "p [1, 2, 3, 4].each_slice(3).to_a",
+    "options": ["[[1, 2, 3], [4]]", "[[1, 2, 3, 4]]", "[[1, 2], [3, 4]]", "[1, 2, 3, 4]"],
+    "answer": 0,
+    "explanation": "each_slice(3) chunks the array into groups of at most 3 consecutive elements, yielding [1,2,3] then the remaining [4]."
+  },
+  {
+    "id": "ruby-d4-07",
+    "language": "ruby",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Complete the line so it prints the symbol :hi by calling the method dynamically.",
+    "code": "class Greeter\n  def hi; :hi; end\nend\np Greeter.new.____(:hi)",
+    "options": ["send", "call", "method", "respond_to?"],
+    "answer": 0,
+    "explanation": "Object#send invokes a method by name (symbol or string), so send(:hi) calls hi and returns :hi. call is for Proc/Method objects, not arbitrary receivers."
+  },
+  {
+    "id": "ruby-d4-08",
+    "language": "ruby",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "x = 1\ny = x.equal?(1.0)\nz = 1 == 1.0\np [y, z]",
+    "options": ["[false, true]", "[true, true]", "[false, false]", "[true, false]"],
+    "answer": 0,
+    "explanation": "equal? tests object identity; 1 (Integer) and 1.0 (Float) are different objects, so it is false. == does numeric value comparison across types, so 1 == 1.0 is true."
+  },
+  {
+    "id": "ruby-d4-09",
+    "language": "ruby",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This is meant to memoize an expensive computation, but the cache never persists. What is the bug?",
+    "code": "def value\n  @value ||= compute\nend\n\ndef compute\n  nil\nend",
+    "options": [
+      "compute returns nil/false, so ||= re-runs it every call instead of caching",
+      "@value should be a local variable named value",
+      "||= cannot be used with instance variables",
+      "compute must be called with self.compute"
+    ],
+    "answer": 0,
+    "explanation": "||= only caches truthy values. When compute legitimately returns nil (or false), @value stays falsy and the expensive call repeats every time. Use defined?/a sentinel instead."
+  },
+  {
+    "id": "ruby-d4-10",
+    "language": "ruby",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "module M\n  def greet; \"M\"; end\nend\n\nclass C\n  include M\n  def greet; \"C+\" + super; end\nend\n\np C.new.greet",
+    "options": ["\"C+M\"", "\"C+\"", "\"M\"", "raises NoMethodError: super"],
+    "answer": 0,
+    "explanation": "include M inserts the module below C in the ancestor chain, so C#greet's super finds M#greet (returns \"M\"), producing \"C+M\"."
+  },
+  {
+    "id": "ruby-d4-11",
+    "language": "ruby",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Complete the blank so the output is [1, 2, [3]] (flattening only one level deep).",
+    "code": "p [1, [2, [3]]].____(1)",
+    "options": ["flatten", "flat_map", "compact", "join"],
+    "answer": 0,
+    "explanation": "Array#flatten(depth) flattens only the given number of levels; flatten(1) turns [1, [2, [3]]] into [1, 2, [3]], leaving the inner [3] nested."
+  },
+  {
+    "id": "ruby-d4-12",
+    "language": "ruby",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "p (1..Float::INFINITY).lazy.select(&:even?).first(3)",
+    "options": ["[2, 4, 6]", "[1, 2, 3]", "[0, 2, 4]", "hangs / infinite loop"],
+    "answer": 0,
+    "explanation": "lazy defers evaluation so select doesn't try to consume the infinite range eagerly; first(3) pulls only enough even values: 2, 4, 6."
+  },
+  {
+    "id": "ruby-d4-13",
+    "language": "ruby",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This method should return a copy of the array sorted descending, but it has a subtle bug. What is it?",
+    "code": "def desc(arr)\n  arr.sort! { |a, b| b <=> a }\nend",
+    "options": [
+      "sort! mutates the caller's original array instead of returning a copy",
+      "The block arguments a and b are reversed incorrectly",
+      "<=> returns a string, not an integer",
+      "sort! cannot take a block"
+    ],
+    "answer": 0,
+    "explanation": "sort! sorts in place, mutating the argument the caller passed in. To return an independent sorted copy without side effects, use sort (non-bang)."
+  },
+  {
+    "id": "ruby-d4-14",
+    "language": "ruby",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "p \"hello\".gsub(/l/) { |m| m.upcase }.gsub(\"o\", \"0\")",
+    "options": ["\"heLL0\"", "\"heLLo\"", "\"hell0\"", "\"heLL0\".freeze"],
+    "answer": 0,
+    "explanation": "The first gsub uppercases both l's to give \"heLLo\"; the second gsub replaces \"o\" with \"0\", yielding \"heLL0\"."
+  },
+  {
+    "id": "ruby-d4-15",
+    "language": "ruby",
+    "type": "true-false",
+    "difficulty": 4,
+    "prompt": "In Ruby, `defined?(x)` returns nil for an undefined local variable but returns the string \"expression\" for an assigned one.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "For a defined local variable, defined? returns the string \"local-variable\", not \"expression\". It returns nil only when the name is not defined."
+  },
+  {
+    "id": "ruby-d4-16",
+    "language": "ruby",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "What does `Comparable` require a class to implement so that <, >, ==, between?, and clamp all work?",
+    "options": [
+      "The <=> (spaceship) method returning -1, 0, 1, or nil",
+      "Separate <, >, and == methods",
+      "A compare method returning a boolean",
+      "The eql? and hash methods"
+    ],
+    "answer": 0,
+    "explanation": "Mixing in Comparable and defining a single <=> method gives you all comparison operators plus between? and clamp for free. <=> must return -1, 0, 1, or nil for incomparable values."
+  }
+]

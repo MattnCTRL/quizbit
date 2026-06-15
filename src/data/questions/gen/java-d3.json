@@ -1,0 +1,193 @@
+[
+  {
+    "id": "java-d3-01",
+    "language": "java",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "Integer a = 127, b = 127;\nInteger c = 128, d = 128;\nSystem.out.println((a == b) + \" \" + (c == d));",
+    "options": ["true false", "true true", "false false", "false true"],
+    "answer": 0,
+    "explanation": "The Integer cache reuses objects for values in -128..127, so a and b are the same object (true), while 128 is outside the cache, producing distinct objects (false)."
+  },
+  {
+    "id": "java-d3-02",
+    "language": "java",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "List<Integer> list = new ArrayList<>(Arrays.asList(1, 2, 3));\nlist.remove(Integer.valueOf(2));\nSystem.out.println(list);",
+    "options": ["[1, 3]", "[2, 3]", "[1, 2]", "[1, 2, 3]"],
+    "answer": 0,
+    "explanation": "remove(Object) with Integer.valueOf(2) removes the element equal to 2, leaving [1, 3]. Calling remove(2) instead would remove by index 2."
+  },
+  {
+    "id": "java-d3-03",
+    "language": "java",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "In Java, the String comparison \"abc\" == \"abc\" using two string literals evaluates to true because both refer to the same interned String object in the string pool.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Identical compile-time string literals are interned and share the same reference, so == returns true. The same is not guaranteed for strings built at runtime with new."
+  },
+  {
+    "id": "java-d3-04",
+    "language": "java",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "Which collection maintains its elements in their natural sorted order while preventing duplicates?",
+    "options": ["TreeSet", "HashSet", "LinkedHashSet", "ArrayList"],
+    "answer": 0,
+    "explanation": "TreeSet is a NavigableSet backed by a red-black tree that keeps elements sorted. HashSet has no order, and LinkedHashSet preserves insertion order, not sorted order."
+  },
+  {
+    "id": "java-d3-05",
+    "language": "java",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "String s = \"Hello\";\ns.concat(\" World\");\ns.toUpperCase();\nSystem.out.println(s);",
+    "options": ["Hello", "Hello World", "HELLO", "HELLO WORLD"],
+    "answer": 0,
+    "explanation": "String is immutable, so concat and toUpperCase return new strings that are discarded because their results are never assigned. s still references the original \"Hello\"."
+  },
+  {
+    "id": "java-d3-06",
+    "language": "java",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This method intends to compare two strings for equal content. What is the bug?",
+    "code": "boolean sameText(String a, String b) {\n    return a == b;\n}",
+    "options": [
+      "It compares references with == instead of content; it should use a.equals(b)",
+      "It should use a.compareTo(b) which returns a boolean",
+      "It needs to call a.intern() before comparing",
+      "There is no bug; == compares String content in Java"
+    ],
+    "answer": 0,
+    "explanation": "== compares object references, not character content. To compare textual content you must use equals (ideally Objects.equals to be null-safe)."
+  },
+  {
+    "id": "java-d3-07",
+    "language": "java",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the code so it safely prints the value or \"none\" if absent.",
+    "code": "Optional<String> opt = Optional.empty();\nSystem.out.println(opt.____(\"none\"));",
+    "options": ["orElse", "get", "getOrDefault", "ifPresent"],
+    "answer": 0,
+    "explanation": "orElse returns the contained value or the supplied default when empty. get would throw NoSuchElementException on an empty Optional, and getOrDefault is not an Optional method."
+  },
+  {
+    "id": "java-d3-08",
+    "language": "java",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "int[] arr = {5, 2, 8, 1};\nArrays.sort(arr);\nSystem.out.println(Arrays.toString(arr));",
+    "options": ["[1, 2, 5, 8]", "[5, 2, 8, 1]", "[8, 5, 2, 1]", "[1, 2, 8, 5]"],
+    "answer": 0,
+    "explanation": "Arrays.sort sorts a primitive int array in ascending order in place, and Arrays.toString formats it as a bracketed, comma-separated list."
+  },
+  {
+    "id": "java-d3-09",
+    "language": "java",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "List<Integer> nums = Arrays.asList(1, 2, 3, 4, 5);\nint sum = nums.stream()\n              .filter(n -> n % 2 == 0)\n              .mapToInt(Integer::intValue)\n              .sum();\nSystem.out.println(sum);",
+    "options": ["6", "9", "15", "2"],
+    "answer": 0,
+    "explanation": "The filter keeps even numbers 2 and 4, and their sum is 6."
+  },
+  {
+    "id": "java-d3-10",
+    "language": "java",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This code throws an exception at runtime. Why?",
+    "code": "List<String> items = new ArrayList<>(List.of(\"a\", \"b\", \"c\"));\nfor (String s : items) {\n    if (s.equals(\"b\")) {\n        items.remove(s);\n    }\n}",
+    "options": [
+      "ConcurrentModificationException: the list is modified during iteration with a for-each loop",
+      "NullPointerException: s can be null inside the loop",
+      "IndexOutOfBoundsException: removing shifts the indices",
+      "UnsupportedOperationException: the list is immutable"
+    ],
+    "answer": 0,
+    "explanation": "Structurally modifying a list while iterating with the enhanced for loop invalidates the iterator, causing a ConcurrentModificationException. Use Iterator.remove or removeIf instead."
+  },
+  {
+    "id": "java-d3-11",
+    "language": "java",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the code to iterate over the entries of a Map.",
+    "code": "Map<String, Integer> m = Map.of(\"a\", 1, \"b\", 2);\nfor (Map.____<String, Integer> e : m.entrySet()) {\n    System.out.println(e.getKey() + \"=\" + e.getValue());\n}",
+    "options": ["Entry", "Pair", "Node", "KeyValue"],
+    "answer": 0,
+    "explanation": "Map.entrySet() returns a Set of Map.Entry objects, which expose getKey and getValue. Pair, Node, and KeyValue are not standard Map nested types."
+  },
+  {
+    "id": "java-d3-12",
+    "language": "java",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What is the purpose of the try-with-resources statement?",
+    "options": [
+      "It automatically closes resources implementing AutoCloseable when the block exits",
+      "It retries the block automatically if an exception is thrown",
+      "It suppresses all exceptions thrown inside the block",
+      "It runs the block in a separate thread to free resources"
+    ],
+    "answer": 0,
+    "explanation": "try-with-resources declares resources that implement AutoCloseable and guarantees their close() is called when the block completes, even on exception. It does not retry or silently suppress errors."
+  },
+  {
+    "id": "java-d3-13",
+    "language": "java",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "System.out.println(10 / 3);\nSystem.out.println(10 % 3);\nSystem.out.println(10.0 / 3 == 3.0);",
+    "options": ["3\\n1\\nfalse", "3.33\\n1\\ntrue", "3\\n0\\nfalse", "3\\n1\\ntrue"],
+    "answer": 0,
+    "explanation": "Integer division 10/3 truncates to 3, 10%3 is the remainder 1, and 10.0/3 is about 3.333 which is not equal to 3.0, so the comparison is false."
+  },
+  {
+    "id": "java-d3-14",
+    "language": "java",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "A checked exception (a subclass of Exception that is not a RuntimeException) must either be caught or declared in the method's throws clause.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Java enforces handle-or-declare for checked exceptions at compile time. Unchecked exceptions (RuntimeException and Error subclasses) are exempt from this requirement."
+  },
+  {
+    "id": "java-d3-15",
+    "language": "java",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "Why should you override hashCode() whenever you override equals()?",
+    "options": [
+      "Equal objects must return equal hash codes, or hash-based collections like HashMap will misbehave",
+      "equals() will not compile unless hashCode() is also overridden",
+      "hashCode() is required to make a class Serializable",
+      "Without it, the object cannot be used as a method argument"
+    ],
+    "answer": 0,
+    "explanation": "The equals/hashCode contract requires that objects considered equal produce the same hash code; otherwise HashMap and HashSet may fail to find stored entries. The compiler does not enforce this."
+  },
+  {
+    "id": "java-d3-16",
+    "language": "java",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "StringBuilder sb = new StringBuilder(\"abc\");\nsb.reverse().append(\"d\").insert(0, \"X\");\nSystem.out.println(sb);",
+    "options": ["Xcbad", "Xabcd", "cbadX", "abcdX"],
+    "answer": 0,
+    "explanation": "reverse() makes \"cba\", append(\"d\") makes \"cbad\", and insert(0, \"X\") prepends to give \"Xcbad\". StringBuilder methods mutate and return the same instance, enabling chaining."
+  }
+]

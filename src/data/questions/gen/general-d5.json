@@ -1,0 +1,169 @@
+[
+  {
+    "id": "general-d5-01",
+    "language": "general",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "In a hash table using open addressing with linear probing, what primarily causes performance to degrade catastrophically as the load factor approaches 1.0?",
+    "options": ["Primary clustering of occupied slots", "Hash collisions becoming impossible", "The table automatically switching to chaining", "Keys being stored in a balanced tree"],
+    "answer": 0,
+    "explanation": "Linear probing creates primary clustering: long runs of occupied slots that grow and merge, so each insert/lookup must scan ever-longer contiguous blocks as the load factor nears 1."
+  },
+  {
+    "id": "general-d5-02",
+    "language": "general",
+    "type": "true-false",
+    "difficulty": 5,
+    "prompt": "A comparison-based sorting algorithm can have a worst-case time complexity better than O(n log n) for arbitrary inputs.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "The decision-tree lower bound proves any comparison-based sort needs at least ceil(log2(n!)) = Omega(n log n) comparisons in the worst case; only non-comparison sorts (e.g., radix) can beat it under special assumptions."
+  },
+  {
+    "id": "general-d5-03",
+    "language": "general",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "Why is amortized analysis (e.g., for a dynamic array's append) NOT the same as average-case analysis?",
+    "options": ["Amortized analysis guarantees the average per-operation cost over any worst-case sequence, with no probability assumptions", "Amortized analysis assumes a uniform random distribution of inputs", "Amortized cost is always equal to the best-case cost", "Average-case analysis ignores the size of the input"],
+    "answer": 0,
+    "explanation": "Amortized analysis bounds the total cost of a worst-case operation sequence divided by the count, making no probabilistic assumptions, whereas average-case analysis averages over a probability distribution of inputs."
+  },
+  {
+    "id": "general-d5-04",
+    "language": "general",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "Two's complement: on an 8-bit signed integer, what is the result of negating the most negative value (-128)?",
+    "options": ["It overflows and stays -128", "It becomes +128", "It becomes 0", "It becomes +127"],
+    "answer": 0,
+    "explanation": "In 8-bit two's complement the range is -128..127, so +128 is unrepresentable; negating -128 overflows and the bit pattern 10000000 maps back to -128 itself."
+  },
+  {
+    "id": "general-d5-05",
+    "language": "general",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "Using IEEE 754 double precision, what does this comparison evaluate to?",
+    "code": "x = 0.1 + 0.2\ny = 0.3\nprint(x == y, x > y)",
+    "options": ["False True", "True False", "False False", "True True"],
+    "answer": 0,
+    "explanation": "0.1 + 0.2 rounds to 0.30000000000000004, which is slightly larger than the nearest double to 0.3, so equality is False and x > y is True."
+  },
+  {
+    "id": "general-d5-06",
+    "language": "general",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "In the CAP theorem, a network partition occurs. A system chooses to keep responding to reads/writes on both sides. Which guarantee has it necessarily given up?",
+    "options": ["Consistency (linearizability)", "Availability", "Partition tolerance", "Durability"],
+    "answer": 0,
+    "explanation": "During a partition you can keep either consistency or availability but not both; responding on both sides preserves availability, so the system must sacrifice strong (linearizable) consistency."
+  },
+  {
+    "id": "general-d5-07",
+    "language": "general",
+    "type": "find-bug",
+    "difficulty": 5,
+    "prompt": "This binary search on a sorted array has a subtle defect. What is it?",
+    "code": "function bsearch(a, target):\n    lo = 0\n    hi = length(a) - 1\n    while lo < hi:\n        mid = (lo + hi) / 2   // integer division\n        if a[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid\n    return a[lo] == target",
+    "options": ["The loop condition lo < hi can leave the final candidate unexamined only if the array is empty, causing an out-of-bounds access", "mid should be (lo + hi + 1) / 2 or the loop never terminates", "lo = mid + 1 should be lo = mid", "The array must be reversed before searching"],
+    "answer": 0,
+    "explanation": "The lo<hi loop with hi=mid converges correctly for non-empty arrays, but when length(a) is 0, hi = -1 and the loop is skipped, so 'return a[lo]' reads a[0] on an empty array and is out of bounds."
+  },
+  {
+    "id": "general-d5-08",
+    "language": "general",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "What does the regular expression /^(a+)+$/ applied to a long string of 'a' characters followed by a single 'b' (e.g., 'aaaaaaaaaaaaaaaaaaaa!b') illustrate?",
+    "options": ["Catastrophic backtracking (exponential time) in backtracking regex engines", "A syntax error in the pattern", "Linear-time matching guaranteed by all engines", "That the pattern matches any string"],
+    "answer": 0,
+    "explanation": "Nested quantifiers like (a+)+ create exponentially many ways to partition the 'a's; on a non-matching suffix a backtracking engine explores all of them, causing catastrophic (ReDoS) blowup."
+  },
+  {
+    "id": "general-d5-09",
+    "language": "general",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Dijkstra's algorithm fails on graphs containing ____ , which is exactly what Bellman-Ford handles.",
+    "code": "Dijkstra assumes edge weights are ____ .",
+    "options": ["negative-weight edges (it assumes non-negative weights)", "integer-valued edges", "more than two outgoing edges per node", "exactly equal weights"],
+    "answer": 0,
+    "explanation": "Dijkstra's greedy 'finalize the closest node' step is only valid when edge weights are non-negative; a negative edge can make an already-finalized node's distance suboptimal, so Bellman-Ford is required."
+  },
+  {
+    "id": "general-d5-10",
+    "language": "general",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "Given this floating-point summation order, what is most likely printed (conceptually)?",
+    "code": "// big has magnitude ~1e16, small is 1.0, in IEEE 754 double\nbig = 1e16\nprint((big + 1.0) - big)\nprint((big - big) + 1.0)",
+    "options": ["0.0 then 1.0", "1.0 then 1.0", "0.0 then 0.0", "1.0 then 0.0"],
+    "answer": 0,
+    "explanation": "Doubles have ~15-16 significant digits; big + 1.0 rounds back to big (the 1.0 is absorbed), so the first line is 0.0, while (big - big) + 1.0 cancels first and yields 1.0. Floating-point addition is not associative."
+  },
+  {
+    "id": "general-d5-11",
+    "language": "general",
+    "type": "true-false",
+    "difficulty": 5,
+    "prompt": "In a deadlock, breaking any single one of the four Coffman conditions (mutual exclusion, hold-and-wait, no preemption, circular wait) is sufficient to make deadlock impossible.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Deadlock requires all four Coffman conditions to hold simultaneously; eliminating any one (e.g., imposing a global lock ordering to break circular wait) guarantees deadlock cannot occur."
+  },
+  {
+    "id": "general-d5-12",
+    "language": "general",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Complete the statement about cache-friendly traversal of a 2D array stored in row-major order.",
+    "code": "For best spatial locality, iterate the ____ index in the innermost loop.",
+    "options": ["column (last/rightmost)", "row (first/leftmost)", "diagonal", "it makes no difference to performance"],
+    "answer": 0,
+    "explanation": "In row-major storage, consecutive columns of a fixed row are contiguous in memory; iterating the last index innermost walks memory sequentially, maximizing cache-line reuse and prefetching."
+  },
+  {
+    "id": "general-d5-13",
+    "language": "general",
+    "type": "find-bug",
+    "difficulty": 5,
+    "prompt": "This salted-password check is intended to be secure. What is the security flaw?",
+    "code": "function verify(input, storedHash, salt):\n    computed = sha256(salt + input)\n    if computed == storedHash:\n        return true\n    return false",
+    "options": ["A fast unsalted-style SHA-256 (and naive == compare) is unsuitable: it lacks key stretching and uses non-constant-time comparison", "The salt should be appended after, not prepended", "SHA-256 output is too short to store", "It should use MD5 for stronger security"],
+    "answer": 0,
+    "explanation": "Plain SHA-256 is far too fast, enabling brute-force/GPU attacks; password storage needs a slow KDF (bcrypt/scrypt/Argon2) plus a constant-time comparison to avoid timing leaks. Salt placement is not the core issue, and MD5 is weaker."
+  },
+  {
+    "id": "general-d5-14",
+    "language": "general",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "In Git, what does a 'fast-forward' merge mean?",
+    "options": ["The target branch's tip is an ancestor of the source, so Git just moves the pointer with no new commit", "Git rewrites every commit hash to speed up the repo", "Git skips conflict detection entirely for performance", "Two divergent histories are squashed into a single commit"],
+    "answer": 0,
+    "explanation": "A fast-forward is possible only when the branch being merged into has not diverged (its tip is an ancestor of the incoming branch); Git simply advances the branch pointer, creating no merge commit."
+  },
+  {
+    "id": "general-d5-15",
+    "language": "general",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What is the value of this expression involving short-circuit evaluation and operator precedence? (&& binds tighter than ||, as in C-family languages)",
+    "code": "result = false || true && false",
+    "options": ["false", "true", "error", "undefined"],
+    "answer": 0,
+    "explanation": "&& has higher precedence than ||, so it parses as false || (true && false) = false || false = false."
+  },
+  {
+    "id": "general-d5-16",
+    "language": "general",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "A TCP connection's throughput is limited by the formula throughput <= (receive window size) / (round-trip time). On a high-bandwidth, high-latency 'long fat network', which mechanism removes this limit?",
+    "options": ["TCP window scaling (the window-scale option enlarging the 16-bit window field)", "Reducing the MSS to the smallest possible value", "Disabling Nagle's algorithm", "Switching from IPv4 to IPv6 addressing"],
+    "answer": 0,
+    "explanation": "The base TCP window field is 16 bits (max 64 KiB), which throttles bandwidth-delay-product-heavy links; the window-scaling option multiplies the advertised window, letting enough data stay in flight to fill the pipe."
+  }
+]

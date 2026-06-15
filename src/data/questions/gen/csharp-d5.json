@@ -1,0 +1,194 @@
+[
+  {
+    "id": "csharp-d5-01",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "var actions = new List<Action>();\nfor (int i = 0; i < 3; i++)\n    actions.Add(() => Console.Write(i));\nforeach (var a in actions) a();",
+    "options": ["333", "012", "000", "111"],
+    "answer": 0,
+    "explanation": "A for-loop declares a single variable i that all three closures capture by reference. By the time the actions run, the loop has finished and i equals 3, so each call prints 3. (A foreach over a collection would capture a fresh per-iteration variable.)"
+  },
+  {
+    "id": "csharp-d5-02",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "decimal a = 1.0m;\ndecimal b = 1.00m;\nConsole.Write(a == b);\nConsole.Write('|');\nConsole.Write(a.ToString());\nConsole.Write('|');\nConsole.Write(b.ToString());",
+    "options": ["True|1.0|1.00", "True|1|1", "False|1.0|1.00", "True|1.0|1.0"],
+    "answer": 0,
+    "explanation": "decimal preserves trailing-zero scale in its representation, so 1.0m and 1.00m print '1.0' and '1.00'. Equality compares numeric value, so a == b is True."
+  },
+  {
+    "id": "csharp-d5-03",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What is written to the console?",
+    "code": "Console.Write(0.1 + 0.2 == 0.3);\nConsole.Write('|');\nConsole.Write(0.1f + 0.2f == 0.3f);",
+    "options": ["False|True", "True|True", "False|False", "True|False"],
+    "answer": 0,
+    "explanation": "In double, 0.1 + 0.2 is 0.30000000000000004, not equal to 0.3. In float the rounding happens to land exactly on 0.3f, so the float comparison is True."
+  },
+  {
+    "id": "csharp-d5-04",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "int? x = null;\nint y = 5;\nConsole.Write(x > y);\nConsole.Write('|');\nConsole.Write(x < y);\nConsole.Write('|');\nConsole.Write(x == null);",
+    "options": ["False|False|True", "True|True|True", "False|True|True", "False|False|False"],
+    "answer": 0,
+    "explanation": "Lifted relational operators on Nullable<T> return false whenever either operand is null, so both x > y and x < y are False, while x == null is True."
+  },
+  {
+    "id": "csharp-d5-05",
+    "language": "csharp",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "What is the primary semantic difference between a readonly struct and a non-readonly struct when accessed via a 'readonly' field or 'in' parameter?",
+    "options": [
+      "For a non-readonly struct, calling an instance member through a readonly reference creates a defensive copy; a readonly struct avoids the copy",
+      "A readonly struct cannot be boxed",
+      "A readonly struct is always allocated on the heap",
+      "A readonly struct disables all instance methods entirely"
+    ],
+    "answer": 0,
+    "explanation": "Because a non-readonly struct's members might mutate this, the compiler defensively copies the value before invoking members through a readonly reference. A readonly struct guarantees no mutation, so the compiler skips the copy."
+  },
+  {
+    "id": "csharp-d5-06",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "object a = \"hello\";\nobject b = \"hel\" + \"lo\";\nobject c = string.Concat(\"hel\", \"lo\");\nConsole.Write(ReferenceEquals(a, b));\nConsole.Write('|');\nConsole.Write(ReferenceEquals(a, c));",
+    "options": ["True|False", "True|True", "False|False", "False|True"],
+    "answer": 0,
+    "explanation": "\"hel\" + \"lo\" is a compile-time constant folded into the interned literal \"hello\", so it shares the reference. string.Concat runs at runtime producing a new, non-interned instance, so ReferenceEquals is False."
+  },
+  {
+    "id": "csharp-d5-07",
+    "language": "csharp",
+    "type": "find-bug",
+    "difficulty": 5,
+    "prompt": "This code intends to print 1 through 5, but it doesn't behave as expected. What is the bug?",
+    "code": "IEnumerable<int> Numbers()\n{\n    for (int i = 1; i <= 5; i++)\n        yield return i;\n    throw new Exception(\"done\");\n}\nvar list = Numbers().Take(3).ToList();\nConsole.Write(string.Join(\",\", list));",
+    "options": [
+      "No bug: it prints '1,2,3' because Take(3) stops enumeration before the throw is reached",
+      "It throws the Exception because the whole iterator runs eagerly",
+      "It prints '1,2,3,4,5' then throws",
+      "It prints nothing; iterators cannot be combined with Take"
+    ],
+    "answer": 0,
+    "explanation": "Iterators are lazy; Take(3) requests only three elements and disposes the enumerator, so execution never advances past the third yield to the throw statement. Output is '1,2,3' with no exception."
+  },
+  {
+    "id": "csharp-d5-08",
+    "language": "csharp",
+    "type": "true-false",
+    "difficulty": 5,
+    "prompt": "In C#, an async method that has no await expressions and is not awaited runs entirely synchronously up to its first return, and the compiler emits a warning (CS1998) because the 'async' modifier is effectively redundant.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Without any await, an async method runs synchronously and the compiler issues CS1998 warning that the method will run synchronously. The async modifier only changes the return contract and exception capture, not threading."
+  },
+  {
+    "id": "csharp-d5-09",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "static int M(out int x) { x = 10; return 1; }\nint a = M(out var _) + (a = 5);\nConsole.Write(a);",
+    "options": ["6", "11", "15", "5"],
+    "answer": 0,
+    "explanation": "The expression evaluates left-to-right: M returns 1, then (a = 5) assigns 5 and yields 5, so the right side is 1 + 5 = 6, which is then assigned to a. Final value is 6."
+  },
+  {
+    "id": "csharp-d5-10",
+    "language": "csharp",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Complete the code so the struct can be used as a stack-only ref struct that may legally contain a Span<T> field.",
+    "code": "____ struct Buffer\n{\n    public Span<byte> Data;\n}",
+    "options": ["ref", "readonly", "unsafe", "fixed"],
+    "answer": 0,
+    "explanation": "A type containing a Span<T> field must be a ref struct, because Span<T> is itself a ref struct and is restricted to the stack. Only the 'ref' modifier on the struct allows this."
+  },
+  {
+    "id": "csharp-d5-11",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "var s = new HashSet<double> { double.NaN };\nConsole.Write(s.Contains(double.NaN));\nConsole.Write('|');\nConsole.Write(double.NaN == double.NaN);\nConsole.Write('|');\nConsole.Write(double.NaN.Equals(double.NaN));",
+    "options": ["True|False|True", "False|False|False", "True|True|True", "False|False|True"],
+    "answer": 0,
+    "explanation": "HashSet uses EqualityComparer<double>.Default, whose Equals treats NaN as equal to NaN (so Contains is True), as does double.Equals. But the == operator follows IEEE 754, where NaN == NaN is False."
+  },
+  {
+    "id": "csharp-d5-12",
+    "language": "csharp",
+    "type": "find-bug",
+    "difficulty": 5,
+    "prompt": "This generic method is meant to compare two values for equality without boxing. What is the bug?",
+    "code": "static bool AreEqual<T>(T a, T b)\n{\n    return a.Equals(b);\n}",
+    "options": [
+      "Calling a.Equals(b) on an unconstrained T can box value types; use EqualityComparer<T>.Default.Equals(a, b) to avoid boxing and handle null",
+      "It won't compile because T has no constraint",
+      "It throws for all reference types",
+      "Equals always returns reference equality here"
+    ],
+    "answer": 0,
+    "explanation": "For an unconstrained T, a.Equals(b) on a value type boxes through object.Equals (and throws NullReferenceException if a is a null reference). EqualityComparer<T>.Default dispatches to IEquatable<T> without boxing and is null-safe."
+  },
+  {
+    "id": "csharp-d5-13",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "Console.Write(typeof(List<>).GetGenericArguments()[0].Name);\nConsole.Write('|');\nConsole.Write(typeof(int[]).IsArray);\nConsole.Write('|');\nConsole.Write(typeof(int).MakeArrayType().GetElementType().Name);",
+    "options": ["T|True|Int32", "T|True|Array", "List|True|Int32", "T|False|Int32"],
+    "answer": 0,
+    "explanation": "An open generic's argument is the type parameter, whose Name is 'T'. typeof(int[]).IsArray is True, and GetElementType() of an int array type is System.Int32, whose Name is 'Int32'."
+  },
+  {
+    "id": "csharp-d5-14",
+    "language": "csharp",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "When does a static constructor for a class with the 'beforefieldinit' flag (i.e., no explicit static constructor) run relative to one without it?",
+    "options": [
+      "With beforefieldinit, the runtime may initialize statics lazily at any time before the first static field access; an explicit static constructor forces precise initialization just before first use of the type",
+      "Both always run exactly at program startup",
+      "beforefieldinit forces eager initialization at load time",
+      "An explicit static constructor disables type initialization entirely"
+    ],
+    "answer": 0,
+    "explanation": "A type with only static field initializers gets the beforefieldinit flag, letting the runtime initialize statics at any point before the first field access (eagerly or lazily). Declaring an explicit static constructor removes the flag, enforcing precise lazy initialization at first use."
+  },
+  {
+    "id": "csharp-d5-15",
+    "language": "csharp",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Complete the pattern so it matches any positive integer in a switch expression arm.",
+    "code": "string Describe(int n) => n switch\n{\n    ____ => \"positive\",\n    0 => \"zero\",\n    _ => \"negative\"\n};",
+    "options": ["> 0", "is > 0", "int and > 0", "x when x > 0"],
+    "answer": 0,
+    "explanation": "A relational pattern in a switch-expression arm is written directly as '> 0' (no 'is' keyword inside a pattern context). The other forms are either invalid syntax here or unnecessarily verbose."
+  },
+  {
+    "id": "csharp-d5-16",
+    "language": "csharp",
+    "type": "true-false",
+    "difficulty": 5,
+    "prompt": "Calling GC.SuppressFinalize(this) inside a Dispose method prevents the object's finalizer from being placed on the finalization queue, allowing it to be reclaimed in a single GC pass instead of two.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Finalizable objects normally survive one GC to run their finalizer, then are collected on a later pass. SuppressFinalize removes the object from finalization, so once Dispose has cleaned up it can be reclaimed in one collection."
+  }
+]

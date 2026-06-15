@@ -1,0 +1,169 @@
+[
+  {
+    "id": "general-d4-01",
+    "language": "general",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "Quicksort with a naive 'always pick the first element as pivot' strategy has what worst-case time complexity, and on what input does it occur?",
+    "options": ["O(n^2) on an already-sorted input", "O(n log n) on any input", "O(n^2) on a randomly shuffled input", "O(n log n) on a sorted input, O(n^2) on reversed"],
+    "answer": 0,
+    "explanation": "Choosing the first element as pivot on an already-sorted (or reverse-sorted) array produces maximally unbalanced partitions of size 0 and n-1, degrading to O(n^2). Random pivots avoid this in practice."
+  },
+  {
+    "id": "general-d4-02",
+    "language": "general",
+    "type": "true-false",
+    "difficulty": 4,
+    "prompt": "A hash table using separate chaining can have a load factor greater than 1, whereas one using open addressing cannot.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Separate chaining stores collisions in lists, so the number of entries can exceed the number of buckets (load factor > 1). Open addressing stores at most one entry per slot, so its load factor cannot exceed 1."
+  },
+  {
+    "id": "general-d4-03",
+    "language": "general",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "Two's complement: an 8-bit signed byte holds the bit pattern 1000 0000. What decimal value does it represent?",
+    "options": ["-128", "-0", "128", "-127"],
+    "answer": 0,
+    "explanation": "In 8-bit two's complement the range is -128 to 127; 1000 0000 is the most negative value, -128. There is no -0 in two's complement, which is why the negative range extends one further than the positive."
+  },
+  {
+    "id": "general-d4-04",
+    "language": "general",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "Using a max-binary-heap stored as an array, the values [50, 30, 40, 10, 20, 35] satisfy the heap property. After removing the max and re-heapifying (standard delete-max), what value is now at the root?",
+    "code": "Initial heap (array, 0-indexed):\nindex: 0  1  2  3  4  5\nvalue: 50 30 40 10 20 35",
+    "options": ["40", "35", "30", "50"],
+    "answer": 0,
+    "explanation": "Delete-max moves the last element (35) to the root, then sifts down: 35 vs children 30 and 40 — swap with the larger child 40, which becomes the new root."
+  },
+  {
+    "id": "general-d4-05",
+    "language": "general",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "Which statement about TCP's three-way handshake is correct?",
+    "options": ["SYN, SYN-ACK, ACK establishes the connection before data transfer", "SYN, ACK, FIN establishes the connection", "It guarantees encryption of the payload", "It is used by UDP to establish reliable delivery"],
+    "answer": 0,
+    "explanation": "TCP opens a connection with SYN, then SYN-ACK, then ACK, synchronizing sequence numbers. UDP is connectionless and TCP provides no encryption by itself (that is TLS)."
+  },
+  {
+    "id": "general-d4-06",
+    "language": "general",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "A directed graph has edges A->B, A->C, B->D, C->D, D->E. Running a topological sort, which of these is a VALID ordering?",
+    "options": ["A, C, B, D, E", "A, D, B, C, E", "B, A, C, D, E", "A, B, E, D, C"],
+    "answer": 0,
+    "explanation": "A valid topological order places every node before all nodes it points to. A must come first, D must follow both B and C, and E must come last; 'A, C, B, D, E' satisfies all constraints."
+  },
+  {
+    "id": "general-d4-07",
+    "language": "general",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Complete the regex anchor so it matches a string that is EXACTLY a 4-digit number and nothing else.",
+    "code": "____\\d{4}$",
+    "options": ["^", "\\b", "(?=", "\\A?"],
+    "answer": 0,
+    "explanation": "The caret ^ anchors to the start of the string; combined with $ it forces the entire string to be exactly four digits. \\b is only a word boundary and would still allow surrounding non-digit context."
+  },
+  {
+    "id": "general-d4-08",
+    "language": "general",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This binary search is meant to find a target in a sorted array. What is the bug?",
+    "code": "lo = 0\nhi = len(arr) - 1\nwhile lo < hi:\n    mid = (lo + hi) // 2\n    if arr[mid] == target:\n        return mid\n    elif arr[mid] < target:\n        lo = mid + 1\n    else:\n        hi = mid - 1\nreturn -1",
+    "options": ["The loop condition should be lo <= hi, or the last element can be missed", "mid should be (lo + hi + 1) // 2", "The < and > comparisons are swapped", "It should return mid + 1 instead of mid"],
+    "answer": 0,
+    "explanation": "With 'while lo < hi', when lo == hi the single remaining element is never checked, so a target located there is missed. Using 'lo <= hi' inspects that final candidate."
+  },
+  {
+    "id": "general-d4-09",
+    "language": "general",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "In Git, what is the key difference between 'git merge' and 'git rebase' when integrating a feature branch into main?",
+    "options": ["Rebase rewrites the feature branch's commits onto a new base, producing a linear history; merge creates a merge commit and preserves the original commits", "Merge rewrites history; rebase preserves it", "They produce identical commit graphs", "Rebase deletes the feature branch automatically"],
+    "answer": 0,
+    "explanation": "Rebase replays commits onto a new base, creating new commit hashes and a linear history. Merge keeps original commits and ties branches together with a merge commit, preserving the true branching topology."
+  },
+  {
+    "id": "general-d4-10",
+    "language": "general",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What is the decimal value of the hexadecimal number 0x2A bitwise-XOR'd with 0x0F?",
+    "code": "0x2A XOR 0x0F = ?",
+    "options": ["37", "53", "47", "63"],
+    "answer": 0,
+    "explanation": "0x2A is 0010 1010 and 0x0F is 0000 1111; XOR gives 0010 0101 = 0x25 = 37. (0x3F=63 would be OR; the XOR clears the bits that are set in both operands.)"
+  },
+  {
+    "id": "general-d4-11",
+    "language": "general",
+    "type": "true-false",
+    "difficulty": 4,
+    "prompt": "Dijkstra's shortest-path algorithm is guaranteed to produce correct results on a graph containing negative edge weights as long as there are no negative cycles.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "Dijkstra's greedy choice assumes that once a node is finalized its distance cannot improve, which negative edges can violate even without negative cycles. Bellman-Ford is the correct algorithm for negative weights."
+  },
+  {
+    "id": "general-d4-12",
+    "language": "general",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This pseudocode reverses a singly linked list. What bug prevents it from working correctly?",
+    "code": "prev = null\ncurr = head\nwhile curr != null:\n    curr.next = prev\n    prev = curr\n    curr = curr.next\nreturn prev",
+    "options": ["The link is reassigned before saving curr.next, so the rest of the list is lost", "prev should be initialized to head, not null", "The loop should run while prev != null", "It should return curr instead of prev"],
+    "answer": 0,
+    "explanation": "After 'curr.next = prev', the original next pointer is overwritten, so 'curr = curr.next' now follows the reversed link. You must save 'nextNode = curr.next' before rewiring."
+  },
+  {
+    "id": "general-d4-13",
+    "language": "general",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "An OS uses this page-replacement policy: evict the page that has not been used for the longest time. Fill in the policy name.",
+    "code": "Policy: ____ (Least Recently ____)",
+    "options": ["LRU / Used", "FIFO / First", "MRU / Modified", "LFU / Frequently"],
+    "answer": 0,
+    "explanation": "Evicting the page unused for the longest time is Least Recently Used (LRU). LFU evicts by access count, FIFO by insertion order, and MRU evicts the most recently used page."
+  },
+  {
+    "id": "general-d4-14",
+    "language": "general",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "A function makes a recursive call to itself as its very last action, with nothing left to compute afterward. What optimization can a compiler/runtime apply, and what does it prevent?",
+    "options": ["Tail-call optimization, which reuses the current stack frame and prevents stack overflow from deep recursion", "Memoization, which caches return values and prevents recomputation", "Loop unrolling, which prevents branch mispredictions", "Inlining, which prevents heap allocation"],
+    "answer": 0,
+    "explanation": "When the recursive call is in tail position, its result is the caller's result, so the runtime can replace the current frame instead of pushing a new one — tail-call optimization, avoiding stack growth."
+  },
+  {
+    "id": "general-d4-15",
+    "language": "general",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "Evaluate this expression using short-circuit boolean semantics. The function side() prints 'X' and returns true. What is printed, and what is the final value?",
+    "code": "result = false AND side() OR true\n// AND binds tighter than OR\n// short-circuit: false AND ... skips side()",
+    "options": ["Nothing printed; result is true", "'X' printed; result is true", "Nothing printed; result is false", "'X' printed; result is false"],
+    "answer": 0,
+    "explanation": "AND binds tighter, so it is (false AND side()) OR true. 'false AND ...' short-circuits without calling side(), giving false; 'false OR true' is true. Nothing is printed."
+  },
+  {
+    "id": "general-d4-16",
+    "language": "general",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "Which security practice correctly describes how passwords should be stored, and why is a per-user salt added?",
+    "options": ["Store a slow one-way hash (e.g., bcrypt) with a unique random salt per user, so identical passwords hash differently and precomputed rainbow tables are useless", "Store passwords encrypted with AES so they can be decrypted to verify logins", "Store a fast MD5 hash with a single global salt for all users", "Store plaintext but transmit only over HTTPS"],
+    "answer": 0,
+    "explanation": "Passwords should be salted and run through a deliberately slow one-way hash like bcrypt; a unique salt per user makes rainbow tables ineffective and ensures two users with the same password get different hashes."
+  }
+]

@@ -1,0 +1,193 @@
+[
+  {
+    "id": "python-d3-01",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "def f(x, items=[]):\n    items.append(x)\n    return items\n\nprint(f(1))\nprint(f(2))",
+    "options": ["[1]\n[2]", "[1]\n[1, 2]", "[1]\n[]", "[1, 2]\n[1, 2]"],
+    "answer": 1,
+    "explanation": "Default arguments are evaluated once at function definition, so the same list object is reused and mutated across calls, accumulating [1] then [1, 2]."
+  },
+  {
+    "id": "python-d3-02",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What is the output?",
+    "code": "print(bool('False'))\nprint(bool(''))\nprint(bool('0'))",
+    "options": ["True\nFalse\nTrue", "False\nFalse\nFalse", "True\nFalse\nFalse", "False\nTrue\nTrue"],
+    "answer": 0,
+    "explanation": "Any non-empty string is truthy regardless of its contents, so 'False' and '0' are True; only the empty string is falsy."
+  },
+  {
+    "id": "python-d3-03",
+    "language": "python",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What does the `@staticmethod` decorator do to a method?",
+    "options": [
+      "Makes the method receive neither `self` nor `cls` automatically",
+      "Binds the method to the class and passes `cls` as the first argument",
+      "Caches the method's return value after the first call",
+      "Prevents the method from being overridden in subclasses"
+    ],
+    "answer": 0,
+    "explanation": "A staticmethod takes no implicit first argument; it behaves like a plain function namespaced inside the class. Passing `cls` is what `@classmethod` does."
+  },
+  {
+    "id": "python-d3-04",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "a = [1, 2, 3]\nb = a[:]\nb.append(4)\nprint(a == b, a is b)",
+    "options": ["True True", "False False", "True False", "False True"],
+    "answer": 1,
+    "explanation": "a[:] creates a shallow copy, so b is a different object (a is b is False), and after appending 4 the lists differ (a == b is False)."
+  },
+  {
+    "id": "python-d3-05",
+    "language": "python",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the code so it prints index/value pairs starting the count at 1.",
+    "code": "for i, v in ____(['a', 'b'], start=1):\n    print(i, v)",
+    "options": ["enumerate", "zip", "range", "iter"],
+    "answer": 0,
+    "explanation": "enumerate yields (index, value) tuples and accepts a `start` keyword to set the first index."
+  },
+  {
+    "id": "python-d3-06",
+    "language": "python",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This function should count occurrences of each character. What is the bug?",
+    "code": "def char_counts(s):\n    counts = {}\n    for c in s:\n        counts[c] += 1\n    return counts",
+    "options": [
+      "It raises KeyError because keys are not initialized before incrementing",
+      "It counts characters but ignores duplicates",
+      "It returns a list instead of a dict",
+      "There is no bug; it works correctly"
+    ],
+    "answer": 0,
+    "explanation": "counts[c] += 1 reads counts[c] before it exists, raising KeyError on the first occurrence of any character. Use counts.get(c, 0) + 1, defaultdict(int), or collections.Counter instead."
+  },
+  {
+    "id": "python-d3-07",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "print({1, 2, 3} & {2, 3, 4})",
+    "options": ["{2, 3}", "{1, 2, 3, 4}", "{1, 4}", "{2, 3, 4}"],
+    "answer": 0,
+    "explanation": "The & operator on sets returns the intersection, i.e. elements present in both sets: {2, 3}."
+  },
+  {
+    "id": "python-d3-08",
+    "language": "python",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "Which statement about Python's Global Interpreter Lock (GIL) is correct?",
+    "options": [
+      "It prevents multiple native threads from executing Python bytecode simultaneously in CPython",
+      "It allows true parallel execution of Python bytecode across CPU cores",
+      "It only affects asyncio coroutines, not threads",
+      "It is a feature of the multiprocessing module"
+    ],
+    "answer": 0,
+    "explanation": "In CPython the GIL allows only one thread to execute Python bytecode at a time, so CPU-bound threads do not run in true parallel; multiprocessing sidesteps it with separate processes."
+  },
+  {
+    "id": "python-d3-09",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "print(list(range(10, 0, -2)))",
+    "options": ["[10, 8, 6, 4, 2]", "[10, 8, 6, 4, 2, 0]", "[8, 6, 4, 2, 0]", "[10, 9, 8, 7, 6]"],
+    "answer": 0,
+    "explanation": "range(10, 0, -2) starts at 10 and steps down by 2, stopping before the exclusive stop value 0: [10, 8, 6, 4, 2]."
+  },
+  {
+    "id": "python-d3-10",
+    "language": "python",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the code so the file is automatically closed after the block.",
+    "code": "____ open('data.txt') as fh:\n    data = fh.read()",
+    "options": ["with", "using", "for", "open"],
+    "answer": 0,
+    "explanation": "The `with` statement uses the file object as a context manager, guaranteeing the file is closed when the block exits, even on error."
+  },
+  {
+    "id": "python-d3-11",
+    "language": "python",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "In Python, the expression `[] == []` evaluates to True, but `[] is []` evaluates to False.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "== compares values so two empty lists are equal, while `is` compares identity and the two list literals are distinct objects."
+  },
+  {
+    "id": "python-d3-12",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "d = {'a': 1, 'b': 2}\nprint(d.get('c', 0) + d.get('a', 0))",
+    "options": ["1", "0", "3", "KeyError"],
+    "answer": 0,
+    "explanation": "d.get('c', 0) returns the default 0 since 'c' is absent, and d.get('a', 0) returns 1, so the sum is 1. get never raises KeyError."
+  },
+  {
+    "id": "python-d3-13",
+    "language": "python",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This loop should remove all even numbers from the list. What is the bug?",
+    "code": "nums = [1, 2, 3, 4, 5, 6]\nfor n in nums:\n    if n % 2 == 0:\n        nums.remove(n)\nprint(nums)",
+    "options": [
+      "Modifying the list while iterating over it skips elements, leaving some evens behind",
+      "remove() raises ValueError when the element is found",
+      "The modulo operator does not work on the loop variable",
+      "There is no bug; it correctly removes all even numbers"
+    ],
+    "answer": 0,
+    "explanation": "Mutating a list during iteration shifts subsequent indices, so the iterator skips the element right after each removal; with adjacent evens this technique leaves some behind. Iterate over a copy or use a comprehension instead."
+  },
+  {
+    "id": "python-d3-14",
+    "language": "python",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What is the result type of `5 / 2` in Python 3?",
+    "options": ["float (2.5)", "int (2)", "int (3)", "str ('2.5')"],
+    "answer": 0,
+    "explanation": "In Python 3 the / operator always performs true division and returns a float (2.5); use // for integer floor division."
+  },
+  {
+    "id": "python-d3-15",
+    "language": "python",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the comprehension to produce a dict mapping each word to its length.",
+    "code": "words = ['hi', 'bye']\nlengths = {w: ____ for w in words}\nprint(lengths)",
+    "options": ["len(w)", "w.length", "size(w)", "count(w)"],
+    "answer": 0,
+    "explanation": "len(w) returns the number of characters in each string; Python strings have no .length attribute, and size/count are not built-ins for this."
+  },
+  {
+    "id": "python-d3-16",
+    "language": "python",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "Tuples are immutable, so a tuple can always be used as a dictionary key.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "A tuple is only hashable if all its elements are hashable; a tuple containing a list (e.g. (1, [2])) is unhashable and cannot be a dict key."
+  }
+]

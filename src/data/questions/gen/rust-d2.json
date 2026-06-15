@@ -1,0 +1,193 @@
+[
+  {
+    "id": "rust-d2-01",
+    "language": "rust",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "fn main() {\n    let v = vec![1, 2, 3, 4];\n    let sum: i32 = v.iter().sum();\n    println!(\"{}\", sum);\n}",
+    "options": ["10", "1234", "4", "24"],
+    "answer": 0,
+    "explanation": "iter() yields references to each element and sum() adds them: 1 + 2 + 3 + 4 = 10."
+  },
+  {
+    "id": "rust-d2-02",
+    "language": "rust",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the code so it prints the number of elements in the vector.",
+    "code": "fn main() {\n    let v = vec![10, 20, 30];\n    println!(\"{}\", v.____());\n}",
+    "options": ["len", "size", "length", "count"],
+    "answer": 0,
+    "explanation": "Vec exposes its element count via the len() method; size, length, and count are not the method name used here."
+  },
+  {
+    "id": "rust-d2-03",
+    "language": "rust",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "In Rust, variables declared with `let` are immutable by default.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Bindings are immutable unless you write `let mut`, so reassigning a plain `let` binding is a compile error."
+  },
+  {
+    "id": "rust-d2-04",
+    "language": "rust",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "fn main() {\n    let s = \"Hello, World\";\n    let upper = s.to_uppercase();\n    println!(\"{}\", upper);\n}",
+    "options": ["HELLO, WORLD", "Hello, World", "hello, world", "Hello,World"],
+    "answer": 0,
+    "explanation": "to_uppercase() returns a new String with every character converted to uppercase, leaving punctuation and spaces unchanged."
+  },
+  {
+    "id": "rust-d2-05",
+    "language": "rust",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "Which macro is used to print text followed by a newline to standard output?",
+    "options": ["println!", "print_line!", "console.log!", "echo!"],
+    "answer": 0,
+    "explanation": "println! prints its formatted arguments and appends a newline; print! omits the newline, and the others do not exist in Rust."
+  },
+  {
+    "id": "rust-d2-06",
+    "language": "rust",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This code fails to compile. What is the problem?",
+    "code": "fn main() {\n    let x = 5;\n    x = 10;\n    println!(\"{}\", x);\n}",
+    "options": [
+      "x is immutable, so it cannot be reassigned without `mut`",
+      "println! needs a semicolon inside the braces",
+      "5 must be written as 5i32",
+      "x must be declared with `var` instead of `let`"
+    ],
+    "answer": 0,
+    "explanation": "`let x = 5;` creates an immutable binding; reassigning requires `let mut x = 5;`. The other statements are valid Rust."
+  },
+  {
+    "id": "rust-d2-07",
+    "language": "rust",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "fn main() {\n    for i in 1..4 {\n        print!(\"{} \", i);\n    }\n}",
+    "options": ["1 2 3 ", "1 2 3 4 ", "0 1 2 3 ", "1 2 3"],
+    "answer": 0,
+    "explanation": "The range 1..4 is exclusive of its upper bound, so it iterates over 1, 2, 3, each printed with a trailing space."
+  },
+  {
+    "id": "rust-d2-08",
+    "language": "rust",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the code so `n` is converted to a String.",
+    "code": "fn main() {\n    let n = 42;\n    let s: String = n.____();\n    println!(\"{}\", s);\n}",
+    "options": ["to_string", "to_str", "as_string", "into_str"],
+    "answer": 0,
+    "explanation": "to_string() comes from the Display/ToString trait and produces the value's textual form; the other names are not real methods here."
+  },
+  {
+    "id": "rust-d2-09",
+    "language": "rust",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this evaluate to and print?",
+    "code": "fn main() {\n    let x = 7;\n    let result = if x % 2 == 0 { \"even\" } else { \"odd\" };\n    println!(\"{}\", result);\n}",
+    "options": ["odd", "even", "7", "true"],
+    "answer": 0,
+    "explanation": "if is an expression; 7 % 2 is 1, so the condition is false and the else branch value \"odd\" is bound to result."
+  },
+  {
+    "id": "rust-d2-10",
+    "language": "rust",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "What does the `Option<T>` type represent in Rust?",
+    "options": [
+      "A value that may be present (Some) or absent (None)",
+      "A value that is always present",
+      "A recoverable error with a message",
+      "A pointer that can be null at runtime"
+    ],
+    "answer": 0,
+    "explanation": "Option<T> is an enum with variants Some(T) and None, used to express the possible absence of a value without null pointers."
+  },
+  {
+    "id": "rust-d2-11",
+    "language": "rust",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "fn main() {\n    let mut v = vec![1, 2, 3];\n    v.push(4);\n    println!(\"{:?}\", v);\n}",
+    "options": ["[1, 2, 3, 4]", "[4, 1, 2, 3]", "[1, 2, 3]", "1, 2, 3, 4"],
+    "answer": 0,
+    "explanation": "push appends to the end of the vector, and the {:?} debug format prints a Vec as a bracketed, comma-separated list."
+  },
+  {
+    "id": "rust-d2-12",
+    "language": "rust",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "Why does this code fail to compile?",
+    "code": "fn main() {\n    let s = String::from(\"hi\");\n    let t = s;\n    println!(\"{}\", s);\n}",
+    "options": [
+      "s was moved into t, so it can no longer be used",
+      "String::from requires a &str reference like &\"hi\"",
+      "println! cannot print a String value",
+      "let t = s should be let t = &s to copy the string"
+    ],
+    "answer": 0,
+    "explanation": "String does not implement Copy, so `let t = s;` moves ownership out of s; using s afterward is a use-after-move error."
+  },
+  {
+    "id": "rust-d2-13",
+    "language": "rust",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "In Rust, `let s = String::from(\"hi\");` creates a heap-allocated, growable string.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "String is an owned, growable, heap-allocated UTF-8 type, unlike the fixed string slice &str that points to borrowed data."
+  },
+  {
+    "id": "rust-d2-14",
+    "language": "rust",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the match so it handles the absent case.",
+    "code": "fn main() {\n    let maybe: Option<i32> = None;\n    match maybe {\n        Some(n) => println!(\"{}\", n),\n        ____ => println!(\"nothing\"),\n    }\n}",
+    "options": ["None", "Null", "Nil", "Empty"],
+    "answer": 0,
+    "explanation": "Option's two variants are Some and None, so the absent case is matched with the None pattern."
+  },
+  {
+    "id": "rust-d2-15",
+    "language": "rust",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "fn main() {\n    let name = \"Rust\";\n    let count = 3;\n    println!(\"{} x{}\", name, count);\n}",
+    "options": ["Rust x3", "{} x{}", "Rust 3", "x3 Rust"],
+    "answer": 0,
+    "explanation": "Each {} placeholder is filled in order by the trailing arguments, producing \"Rust x3\"."
+  },
+  {
+    "id": "rust-d2-16",
+    "language": "rust",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "What does calling `.iter()` on a `Vec<i32>` produce?",
+    "options": [
+      "An iterator over shared references (&i32) to the elements",
+      "An iterator that takes ownership of each i32",
+      "A new Vec with the same elements",
+      "The number of elements as a usize"
+    ],
+    "answer": 0,
+    "explanation": "iter() borrows the vector and yields &i32 references; into_iter() would take ownership, and len() would give the count."
+  }
+]

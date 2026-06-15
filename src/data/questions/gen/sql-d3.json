@@ -1,0 +1,173 @@
+[
+  {
+    "id": "sql-d3-01",
+    "language": "sql",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What is the key difference between WHERE and HAVING in a query with GROUP BY?",
+    "options": ["WHERE filters rows before grouping; HAVING filters groups after aggregation", "HAVING filters rows before grouping; WHERE filters groups after aggregation", "They are interchangeable and produce identical results", "WHERE can use aggregate functions but HAVING cannot"],
+    "answer": 0,
+    "explanation": "WHERE applies to individual rows before they are grouped, so it cannot reference aggregates; HAVING filters the grouped results and can use aggregate functions like COUNT or SUM."
+  },
+  {
+    "id": "sql-d3-02",
+    "language": "sql",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this query return for the count?",
+    "code": "-- Table t has rows with col values: 1, 2, NULL, 2, NULL\nSELECT COUNT(col) FROM t;",
+    "options": ["3", "5", "2", "NULL"],
+    "answer": 0,
+    "explanation": "COUNT(col) counts only non-NULL values. There are three non-NULL entries (1, 2, 2), so it returns 3. COUNT(*) would have returned 5."
+  },
+  {
+    "id": "sql-d3-03",
+    "language": "sql",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "The expression NULL = NULL evaluates to TRUE in standard SQL.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "Comparing NULL with = yields UNKNOWN, not TRUE. To test for NULL you must use IS NULL; this is why NULL = NULL filters out the row in a WHERE clause."
+  },
+  {
+    "id": "sql-d3-04",
+    "language": "sql",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the query to return employees and their managers, including employees who have no manager.",
+    "code": "SELECT e.name, m.name AS manager\nFROM employees e\n____ JOIN employees m ON e.manager_id = m.id;",
+    "options": ["LEFT", "INNER", "CROSS", "RIGHT"],
+    "answer": 0,
+    "explanation": "A LEFT JOIN keeps every row from the left table (e) even when there is no matching manager, filling manager columns with NULL. An INNER JOIN would drop managerless employees."
+  },
+  {
+    "id": "sql-d3-05",
+    "language": "sql",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this SELECT return?",
+    "code": "SELECT COALESCE(NULL, NULL, 'x', 'y');",
+    "options": ["'x'", "NULL", "'y'", "'xy'"],
+    "answer": 0,
+    "explanation": "COALESCE returns the first non-NULL argument in order. The first two are NULL, so it returns 'x' and never evaluates 'y'."
+  },
+  {
+    "id": "sql-d3-06",
+    "language": "sql",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This query is meant to find products whose price is not 100. Why does it miss rows where price IS NULL?",
+    "code": "SELECT * FROM products\nWHERE price <> 100;",
+    "options": ["price <> 100 is UNKNOWN for NULL, so those rows are excluded", "<> is not a valid SQL operator; use !==", "The query needs GROUP BY price", "NULL is treated as 0, so it equals 100"],
+    "answer": 0,
+    "explanation": "Any comparison with NULL (including <>) yields UNKNOWN, and WHERE only keeps rows that are TRUE. To include them you would add OR price IS NULL."
+  },
+  {
+    "id": "sql-d3-07",
+    "language": "sql",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What does the DISTINCT keyword apply to in: SELECT DISTINCT a, b FROM t;",
+    "options": ["The combination of columns a and b together", "Only column a", "Only column b", "Each column independently, returning a cross product"],
+    "answer": 0,
+    "explanation": "DISTINCT applies to the entire row of selected columns, so it removes duplicate (a, b) pairs. It does not deduplicate each column separately."
+  },
+  {
+    "id": "sql-d3-08",
+    "language": "sql",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "Given the table from the comment, what value is returned?",
+    "code": "-- sales(amount): 10, 20, 30\nSELECT SUM(amount) / COUNT(*) AS avg_val\nFROM sales;",
+    "options": ["20", "60", "30", "10"],
+    "answer": 0,
+    "explanation": "SUM is 60 and COUNT(*) is 3, so 60 / 3 = 20, which equals AVG(amount) for this data."
+  },
+  {
+    "id": "sql-d3-09",
+    "language": "sql",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the query to rank rows by score within each department.",
+    "code": "SELECT name, dept,\n  ROW_NUMBER() ____ (PARTITION BY dept ORDER BY score DESC) AS rn\nFROM employees;",
+    "options": ["OVER", "WITHIN", "USING", "GROUP"],
+    "answer": 0,
+    "explanation": "Window functions such as ROW_NUMBER use the OVER clause to define the window with PARTITION BY and ORDER BY. WITHIN GROUP is only for ordered-set aggregates like PERCENTILE_CONT."
+  },
+  {
+    "id": "sql-d3-10",
+    "language": "sql",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "In a standard SQL query, the WHERE clause is logically evaluated before the SELECT list (and thus before any column aliases defined in SELECT exist).",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Logical processing order is FROM, WHERE, GROUP BY, HAVING, SELECT, then ORDER BY. Because WHERE runs before SELECT, you generally cannot reference a SELECT alias in WHERE."
+  },
+  {
+    "id": "sql-d3-11",
+    "language": "sql",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This query should return one row per customer with their order count, but it errors. What is the bug?",
+    "code": "SELECT customer_id, customer_name, COUNT(*)\nFROM orders\nGROUP BY customer_id;",
+    "options": ["customer_name is in SELECT but not in GROUP BY", "COUNT(*) cannot be used with GROUP BY", "GROUP BY must come before FROM", "You cannot GROUP BY a non-aggregated column"],
+    "answer": 0,
+    "explanation": "Every non-aggregated column in the SELECT list must appear in GROUP BY (per the SQL standard). Adding customer_name to the GROUP BY clause fixes it."
+  },
+  {
+    "id": "sql-d3-12",
+    "language": "sql",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "How many rows does this query return?",
+    "code": "-- a has 3 rows, b has 4 rows, no join condition\nSELECT * FROM a CROSS JOIN b;",
+    "options": ["12", "7", "4", "3"],
+    "answer": 0,
+    "explanation": "A CROSS JOIN produces the Cartesian product, pairing every row of a with every row of b, giving 3 * 4 = 12 rows."
+  },
+  {
+    "id": "sql-d3-13",
+    "language": "sql",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What is the main difference between UNION and UNION ALL?",
+    "options": ["UNION removes duplicate rows; UNION ALL keeps all rows including duplicates", "UNION ALL removes duplicates; UNION keeps duplicates", "UNION ALL requires the same column names; UNION does not", "There is no difference in the result set"],
+    "answer": 0,
+    "explanation": "UNION performs an extra deduplication step on the combined result, while UNION ALL simply concatenates all rows, making it faster when duplicates are acceptable or impossible."
+  },
+  {
+    "id": "sql-d3-14",
+    "language": "sql",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the query to match names that start with 'A' followed by any single character and then 'n'.",
+    "code": "SELECT name FROM people\nWHERE name LIKE 'A_n%';",
+    "options": ["_", "%", "?", "*"],
+    "answer": 0,
+    "explanation": "In SQL LIKE, the underscore _ matches exactly one character while % matches zero or more. To match a single character you must use _."
+  },
+  {
+    "id": "sql-d3-15",
+    "language": "sql",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This subquery is supposed to return customers who placed an order, but it raises an error. What is wrong?",
+    "code": "SELECT * FROM customers\nWHERE id IN (SELECT id, order_date FROM orders);",
+    "options": ["The IN subquery returns two columns but must return exactly one", "IN cannot be used with a subquery", "order_date must be aggregated", "The subquery needs a GROUP BY clause"],
+    "answer": 0,
+    "explanation": "A subquery used with IN (comparing a single column) must project exactly one column. Selecting both id and order_date causes an error; the fix is SELECT customer_id FROM orders."
+  },
+  {
+    "id": "sql-d3-16",
+    "language": "sql",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this query return given the comment data?",
+    "code": "-- t(n): 5, NULL, 3, 8\nSELECT AVG(n) FROM t;",
+    "options": ["5.33...", "4", "5.33 rounded but NULL counted as 0", "NULL"],
+    "answer": 0,
+    "explanation": "AVG ignores NULLs entirely, averaging only the non-NULL values: (5 + 3 + 8) / 3 = 16 / 3 ≈ 5.33. The NULL row is not counted in the denominator."
+  }
+]

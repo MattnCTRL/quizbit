@@ -1,0 +1,187 @@
+[
+  {
+    "id": "bash-d1-01",
+    "language": "bash",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which command prints text to the terminal in Bash?",
+    "options": ["echo", "print", "puts", "say"],
+    "answer": 0,
+    "explanation": "echo writes its arguments followed by a newline to standard output. print, puts, and say are not standard Bash output commands."
+  },
+  {
+    "id": "bash-d1-02",
+    "language": "bash",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "echo \"Hello, World!\"",
+    "options": ["Hello, World!", "\"Hello, World!\"", "Hello,\\nWorld!", "echo Hello, World!"],
+    "answer": 0,
+    "explanation": "echo prints the contents of the double-quoted string without the surrounding quotes, producing Hello, World!"
+  },
+  {
+    "id": "bash-d1-03",
+    "language": "bash",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the line so it stores the value 5 in a variable named count.",
+    "code": "____=5\necho \"$count\"",
+    "options": ["count", "$count", "var count", "let count"],
+    "answer": 0,
+    "explanation": "Variable assignment in Bash uses name=value with no spaces and no leading $. The $ is only used when reading the variable."
+  },
+  {
+    "id": "bash-d1-04",
+    "language": "bash",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "name=\"Sam\"\necho \"Hi $name\"",
+    "options": ["Hi Sam", "Hi $name", "Hi", "$name"],
+    "answer": 0,
+    "explanation": "Inside double quotes, $name is expanded to the variable's value Sam, so the output is Hi Sam."
+  },
+  {
+    "id": "bash-d1-05",
+    "language": "bash",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "In Bash, a line beginning with # is treated as a comment and ignored.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "The # character starts a comment; everything from # to the end of the line is ignored, except for the shebang #! on the first line."
+  },
+  {
+    "id": "bash-d1-06",
+    "language": "bash",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "What is the purpose of the shebang line #!/bin/bash at the top of a script?",
+    "options": [
+      "It tells the system which interpreter should run the script",
+      "It is a required comment that documents the script",
+      "It enables debugging output",
+      "It imports the Bash standard library"
+    ],
+    "answer": 0,
+    "explanation": "The shebang (#!) specifies the interpreter path used to execute the script when it is run directly."
+  },
+  {
+    "id": "bash-d1-07",
+    "language": "bash",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "echo $((3 + 4))",
+    "options": ["7", "3 + 4", "34", "$((3 + 4))"],
+    "answer": 0,
+    "explanation": "$(( ... )) performs arithmetic expansion, evaluating 3 + 4 to 7 before echo prints it."
+  },
+  {
+    "id": "bash-d1-08",
+    "language": "bash",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the command so it lists the files in the current directory.",
+    "code": "____",
+    "options": ["ls", "list", "dir -all", "show"],
+    "answer": 0,
+    "explanation": "ls lists directory contents. list and show are not standard, and dir -all is not valid Bash usage."
+  },
+  {
+    "id": "bash-d1-09",
+    "language": "bash",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This assignment fails to set the variable. What is the bug?",
+    "code": "greeting = \"hello\"",
+    "options": [
+      "There must be no spaces around the = sign",
+      "Variable names must start with $",
+      "Strings must use single quotes",
+      "The keyword set is required before the assignment"
+    ],
+    "answer": 0,
+    "explanation": "Bash assignment requires name=value with no spaces. With spaces, the shell treats greeting as a command and = as an argument."
+  },
+  {
+    "id": "bash-d1-10",
+    "language": "bash",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "echo 'Cost is $5'",
+    "options": ["Cost is $5", "Cost is 5", "Cost is", "$5"],
+    "answer": 0,
+    "explanation": "Single quotes prevent all expansion, so $5 is printed literally rather than being treated as a variable."
+  },
+  {
+    "id": "bash-d1-11",
+    "language": "bash",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which command changes the current working directory?",
+    "options": ["cd", "mv", "go", "chdir"],
+    "answer": 0,
+    "explanation": "cd (change directory) moves the shell to a different directory. mv moves files, and go/chdir are not Bash commands."
+  },
+  {
+    "id": "bash-d1-12",
+    "language": "bash",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the command so it prints the current working directory.",
+    "code": "____",
+    "options": ["pwd", "cwd", "dir", "path"],
+    "answer": 0,
+    "explanation": "pwd stands for 'print working directory' and outputs the absolute path of the current directory."
+  },
+  {
+    "id": "bash-d1-13",
+    "language": "bash",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "Bash variable names are case-sensitive, so $name and $NAME refer to different variables.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Bash treats variable names as case-sensitive, so name and NAME are two distinct variables."
+  },
+  {
+    "id": "bash-d1-14",
+    "language": "bash",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "The author wants to print the value of the variable city, but it prints the literal text instead. What is the bug?",
+    "code": "city=\"Paris\"\necho city",
+    "options": [
+      "echo needs $city to expand the variable",
+      "The variable must be declared with var",
+      "echo cannot print variables",
+      "The assignment needs a space: city = \"Paris\""
+    ],
+    "answer": 0,
+    "explanation": "Without a $, echo city just prints the word 'city'. To read a variable's value you must prefix it with $, e.g. echo \"$city\"."
+  },
+  {
+    "id": "bash-d1-15",
+    "language": "bash",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "echo one two   three",
+    "options": ["one two three", "one two   three", "onetwothree", "one\ntwo\nthree"],
+    "answer": 0,
+    "explanation": "The unquoted arguments undergo word splitting into three words, and echo joins them with a single space, so the extra spaces collapse to one."
+  },
+  {
+    "id": "bash-d1-16",
+    "language": "bash",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "What does the rm command do?",
+    "options": ["Removes (deletes) files", "Renames files", "Reads files", "Restores files"],
+    "answer": 0,
+    "explanation": "rm stands for 'remove' and deletes files (and directories with -r). It does not rename, read, or restore."
+  }
+]

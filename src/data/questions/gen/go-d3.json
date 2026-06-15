@@ -1,0 +1,173 @@
+[
+  {
+    "id": "go-d3-01",
+    "language": "go",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this program print?",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ts := []int{1, 2, 3}\n\ts2 := append(s[:1], 4)\n\tfmt.Println(s, s2)\n}",
+    "options": ["[1 4 3] [1 4]", "[1 2 3] [1 4]", "[1 4] [1 4]", "[1 2 3] [1 4 3]"],
+    "answer": 0,
+    "explanation": "append(s[:1], 4) reuses the underlying array (cap is 3), overwriting index 1 with 4, so s sees [1 4 3]. s2 is a length-2 view [1 4]."
+  },
+  {
+    "id": "go-d3-02",
+    "language": "go",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "In Go, calling a method with a value receiver on a nil pointer always panics.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "A value-receiver method needs a copy of the pointed-to value, so calling it on a nil pointer dereferences the nil pointer and always panics. A pointer-receiver method, by contrast, can run on a nil pointer without panicking as long as it never dereferences the receiver."
+  },
+  {
+    "id": "go-d3-03",
+    "language": "go",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tm := map[string]int{}\n\tv := m[\"missing\"]\n\tfmt.Println(v)\n\t_, ok := m[\"missing\"]\n\tfmt.Println(ok)\n}",
+    "options": ["0\\nfalse", "0\\ntrue", "panic", "nil\\nfalse"],
+    "answer": 0,
+    "explanation": "Reading a missing map key returns the zero value (0 for int) without panicking, and the comma-ok form reports ok=false because the key is absent."
+  },
+  {
+    "id": "go-d3-04",
+    "language": "go",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This code launches goroutines to print each value but has a classic bug in Go versions before 1.22. What is wrong?",
+    "code": "func main() {\n\tvar wg sync.WaitGroup\n\tfor _, v := range []int{1, 2, 3} {\n\t\twg.Add(1)\n\t\tgo func() {\n\t\t\tdefer wg.Done()\n\t\t\tfmt.Println(v)\n\t\t}()\n\t}\n\twg.Wait()\n}",
+    "options": ["The closures all capture the same loop variable v, so they may print the same value", "wg.Add(1) must be called inside the goroutine", "fmt.Println is not goroutine-safe and corrupts output", "wg.Wait() deadlocks because Done is deferred"],
+    "answer": 0,
+    "explanation": "Before Go 1.22, the loop variable v was shared across iterations, so goroutines capturing it by reference could all see the final value. Passing v as an argument or shadowing it per iteration fixes this."
+  },
+  {
+    "id": "go-d3-05",
+    "language": "go",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What is the idiomatic way to check whether an interface value err wraps a specific sentinel error like io.EOF?",
+    "options": ["errors.Is(err, io.EOF)", "err == io.EOF only", "errors.As(err, io.EOF)", "reflect.DeepEqual(err, io.EOF)"],
+    "answer": 0,
+    "explanation": "errors.Is unwraps the error chain and compares against the target, working even when the error is wrapped with %w. errors.As is for extracting a typed error, not matching a sentinel value."
+  },
+  {
+    "id": "go-d3-06",
+    "language": "go",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tdefer fmt.Println(\"A\")\n\tdefer fmt.Println(\"B\")\n\tfmt.Println(\"C\")\n}",
+    "options": ["C\\nB\\nA", "C\\nA\\nB", "A\\nB\\nC", "B\\nA\\nC"],
+    "answer": 0,
+    "explanation": "Deferred calls run in LIFO order when the function returns, so after printing C, B runs before A."
+  },
+  {
+    "id": "go-d3-07",
+    "language": "go",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the code so it reads from the channel until it is closed and drained.",
+    "code": "ch := make(chan int, 3)\nch <- 1; ch <- 2; close(ch)\nfor v := ____ ch {\n\tfmt.Println(v)\n}",
+    "options": ["range", "recv", "<-", "read"],
+    "answer": 0,
+    "explanation": "for v := range ch receives values until the channel is closed and drained, then ends the loop. There is no recv or read keyword for channels."
+  },
+  {
+    "id": "go-d3-08",
+    "language": "go",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "package main\n\nimport \"fmt\"\n\ntype T struct{ X int }\n\nfunc main() {\n\tts := []T{{1}, {2}}\n\tfor _, t := range ts {\n\t\tt.X *= 10\n\t}\n\tfmt.Println(ts)\n}",
+    "options": ["[{1} {2}]", "[{10} {20}]", "[{10} {2}]", "[{0} {0}]"],
+    "answer": 0,
+    "explanation": "range copies each element into t, so modifying t.X changes only the copy. The original slice elements are unchanged. To mutate, index with ts[i].X."
+  },
+  {
+    "id": "go-d3-09",
+    "language": "go",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This function is meant to release the mutex, but it has a bug. What is it?",
+    "code": "func update(mu *sync.Mutex, m map[string]int, k string) {\n\tmu.Lock()\n\tif m[k] > 100 {\n\t\treturn\n\t}\n\tm[k]++\n\tmu.Unlock()\n}",
+    "options": ["The early return leaves the mutex locked; use defer mu.Unlock() after Lock", "mu.Lock() must be called twice for map access", "map writes never require a mutex in Go", "m[k]++ is atomic so the mutex is unnecessary"],
+    "answer": 0,
+    "explanation": "When m[k] > 100, the function returns without calling Unlock, leaving the mutex permanently locked. Using defer mu.Unlock() right after Lock guarantees release on every path."
+  },
+  {
+    "id": "go-d3-10",
+    "language": "go",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar i interface{} = nil\n\tfmt.Println(i == nil)\n\tvar p *int = nil\n\ti = p\n\tfmt.Println(i == nil)\n}",
+    "options": ["true\\nfalse", "true\\ntrue", "false\\nfalse", "false\\ntrue"],
+    "answer": 0,
+    "explanation": "An interface is nil only when both its type and value are nil. After assigning a typed nil pointer, the interface holds a non-nil type (*int) with a nil value, so i == nil is false."
+  },
+  {
+    "id": "go-d3-11",
+    "language": "go",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the type switch so it handles a string case.",
+    "code": "func describe(v interface{}) string {\n\tswitch x := v.(____) {\n\tcase string:\n\t\treturn \"str:\" + x\n\tdefault:\n\t\treturn \"other\"\n\t}\n}",
+    "options": ["type", "string", "interface{}", "any"],
+    "answer": 0,
+    "explanation": "A type switch uses the special form v.(type), only valid inside a switch statement. Each case then matches a concrete type."
+  },
+  {
+    "id": "go-d3-12",
+    "language": "go",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "Given a buffered channel ch := make(chan int, 2), what happens when you send a third value with no receiver running?",
+    "options": ["The send blocks until a receiver frees space", "The send panics with 'buffer full'", "The oldest buffered value is overwritten", "The send is silently dropped"],
+    "answer": 0,
+    "explanation": "A buffered channel only accepts sends up to its capacity. A send beyond capacity blocks (here causing a deadlock if no receiver exists), it does not panic, drop, or overwrite."
+  },
+  {
+    "id": "go-d3-13",
+    "language": "go",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ta := [3]int{1, 2, 3}\n\tb := a\n\tb[0] = 99\n\tfmt.Println(a[0], b[0])\n}",
+    "options": ["1 99", "99 99", "99 1", "1 1"],
+    "answer": 0,
+    "explanation": "Arrays are value types in Go, so b := a copies the entire array. Modifying b[0] does not affect a, which keeps its original value 1."
+  },
+  {
+    "id": "go-d3-14",
+    "language": "go",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "In Go, sending to or closing a nil channel blocks forever rather than panicking.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "Sending to or receiving from a nil channel blocks forever, but closing a nil channel panics with 'close of nil channel'. So the statement is false."
+  },
+  {
+    "id": "go-d3-15",
+    "language": "go",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This code tries to format an integer as a string but produces unexpected output. What is the bug?",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tn := 65\n\ts := string(n)\n\tfmt.Println(s)\n}",
+    "options": ["string(n) converts the rune code point, yielding \"A\", not \"65\"; use strconv.Itoa", "string(n) panics for integers", "fmt.Println cannot print strings", "n must be declared as int64 first"],
+    "answer": 0,
+    "explanation": "Converting an integer with string(n) interprets it as a Unicode code point, so 65 becomes \"A\". To get the decimal text \"65\", use strconv.Itoa or fmt.Sprint."
+  },
+  {
+    "id": "go-d3-16",
+    "language": "go",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What does the comma-ok form val, ok := x.(MyType) do when x does not hold a MyType?",
+    "options": ["Sets ok to false and val to the zero value of MyType, no panic", "Panics with an interface conversion error", "Returns nil for both val and ok", "Sets ok to true and val to nil"],
+    "answer": 0,
+    "explanation": "The two-result type assertion never panics: when x is not a MyType, ok is false and val is MyType's zero value. The single-result form x.(MyType) would panic instead."
+  }
+]

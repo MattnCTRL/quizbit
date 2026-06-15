@@ -1,0 +1,197 @@
+[
+  {
+    "id": "javascript-d3-01",
+    "language": "javascript",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "console.log([1, 2, 3, 4].reduce((a, b) => a + b));",
+    "options": ["10", "0", "1234", "NaN"],
+    "answer": 0,
+    "explanation": "With no initial value, reduce uses the first element as the accumulator and sums the rest: 1+2+3+4 = 10."
+  },
+  {
+    "id": "javascript-d3-02",
+    "language": "javascript",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this log?",
+    "code": "console.log(typeof null);",
+    "options": ["\"object\"", "\"null\"", "\"undefined\"", "\"number\""],
+    "answer": 0,
+    "explanation": "typeof null returns \"object\" — a long-standing quirk of JavaScript that has been kept for backward compatibility."
+  },
+  {
+    "id": "javascript-d3-03",
+    "language": "javascript",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What is logged?",
+    "code": "console.log([10, 1, 2, 20].sort());",
+    "options": ["[1, 10, 2, 20]", "[1, 2, 10, 20]", "[10, 1, 2, 20]", "[20, 10, 2, 1]"],
+    "answer": 0,
+    "explanation": "Without a comparator, sort converts elements to strings and compares lexicographically, so \"10\" comes before \"2\"."
+  },
+  {
+    "id": "javascript-d3-04",
+    "language": "javascript",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "const obj = { a: 1 };\nconst copy = { ...obj };\ncopy.a = 5;\nconsole.log(obj.a, copy.a);",
+    "options": ["1 5", "5 5", "1 1", "undefined 5"],
+    "answer": 0,
+    "explanation": "Spread creates a shallow copy with its own 'a' property, so changing copy.a does not affect the original obj.a."
+  },
+  {
+    "id": "javascript-d3-05",
+    "language": "javascript",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What is the difference between Object.freeze() and a const declaration for an object?",
+    "options": [
+      "const prevents reassigning the binding; Object.freeze prevents mutating the object's properties",
+      "They are identical; both make the object fully immutable",
+      "Object.freeze prevents reassignment; const prevents mutation",
+      "const deep-freezes the object while Object.freeze is shallow"
+    ],
+    "answer": 0,
+    "explanation": "const only stops the variable from being reassigned. Object.freeze stops adding/changing the object's own properties (shallowly)."
+  },
+  {
+    "id": "javascript-d3-06",
+    "language": "javascript",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "Which method returns a new array without mutating the original?",
+    "options": ["slice", "splice", "sort", "reverse"],
+    "answer": 0,
+    "explanation": "slice returns a shallow copy of a portion of the array. splice, sort, and reverse all mutate the array in place."
+  },
+  {
+    "id": "javascript-d3-07",
+    "language": "javascript",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What does the optional chaining operator (?.) do when the left side is null or undefined?",
+    "options": [
+      "Short-circuits and evaluates to undefined instead of throwing",
+      "Throws a TypeError to halt execution",
+      "Returns null in all cases",
+      "Coerces the value to an empty object"
+    ],
+    "answer": 0,
+    "explanation": "If the value before ?. is null or undefined, the whole expression short-circuits to undefined rather than throwing a TypeError."
+  },
+  {
+    "id": "javascript-d3-08",
+    "language": "javascript",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What does Array.from({ length: 3 }, (_, i) => i) produce?",
+    "options": ["[0, 1, 2]", "[1, 2, 3]", "[undefined, undefined, undefined]", "[3]"],
+    "answer": 0,
+    "explanation": "Array.from accepts an array-like with a length and a map function receiving (element, index), producing [0, 1, 2]."
+  },
+  {
+    "id": "javascript-d3-09",
+    "language": "javascript",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the code so it removes duplicate values from the array.",
+    "code": "const nums = [1, 2, 2, 3, 3, 3];\nconst unique = [...new ____(nums)];\nconsole.log(unique);",
+    "options": ["Set", "Map", "Array", "WeakSet"],
+    "answer": 0,
+    "explanation": "A Set stores only unique values; spreading it back into an array yields [1, 2, 3]. WeakSet only holds objects and is not iterable."
+  },
+  {
+    "id": "javascript-d3-10",
+    "language": "javascript",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the code so it logs 'fallback' only when value is null or undefined (not 0 or '').",
+    "code": "const value = 0;\nconsole.log(value ____ 'fallback');",
+    "options": ["??", "||", "&&", "?:"],
+    "answer": 0,
+    "explanation": "The nullish coalescing operator ?? only falls back on null/undefined, so 0 is kept. || would treat 0 as falsy and return 'fallback'."
+  },
+  {
+    "id": "javascript-d3-11",
+    "language": "javascript",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the code so it checks whether the object has its own 'name' property.",
+    "code": "const user = { name: 'Ada' };\nconsole.log(Object.____(user, 'name'));",
+    "options": ["hasOwn", "keys", "getOwnPropertyNames", "is"],
+    "answer": 0,
+    "explanation": "Object.hasOwn(obj, key) returns true if the object has the given own property. keys and getOwnPropertyNames return arrays, not a boolean check for one key."
+  },
+  {
+    "id": "javascript-d3-12",
+    "language": "javascript",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This code should double each number, but it logs [undefined, undefined, undefined]. What is the bug?",
+    "code": "const doubled = [1, 2, 3].map(n => {\n  n * 2;\n});\nconsole.log(doubled);",
+    "options": [
+      "The arrow function uses a block body with no return statement",
+      "map cannot be called on an array literal",
+      "n * 2 should be n ** 2",
+      "map mutates the array so the result is lost"
+    ],
+    "answer": 0,
+    "explanation": "With curly braces the arrow function has a block body and must use 'return'; as written it returns undefined for every element."
+  },
+  {
+    "id": "javascript-d3-13",
+    "language": "javascript",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This code intends to wait for both promises, but it has a bug. What is wrong?",
+    "code": "async function load() {\n  const [a, b] = Promise.all([fetchA(), fetchB()]);\n  return a + b;\n}",
+    "options": [
+      "Promise.all returns a promise that must be awaited before destructuring",
+      "Promise.all takes separate arguments, not an array",
+      "fetchA and fetchB must be awaited individually inside the array",
+      "Destructuring cannot be used on the result of Promise.all"
+    ],
+    "answer": 0,
+    "explanation": "Promise.all returns a promise; you must await it before destructuring. Without await, a and b receive parts of a pending promise, not resolved values."
+  },
+  {
+    "id": "javascript-d3-14",
+    "language": "javascript",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This loop should log 0, 1, 2 after a delay, but it logs 3, 3, 3. What fixes it?",
+    "code": "for (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 100);\n}",
+    "options": [
+      "Declare i with let instead of var so each iteration has its own binding",
+      "Use a longer delay so the loop finishes first",
+      "Replace setTimeout with setInterval",
+      "Move the increment i++ inside the loop body"
+    ],
+    "answer": 0,
+    "explanation": "var has function scope, so all callbacks share one i that ends at 3. let creates a new block-scoped binding per iteration, capturing 0, 1, 2."
+  },
+  {
+    "id": "javascript-d3-15",
+    "language": "javascript",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "In JavaScript, NaN === NaN evaluates to false.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "NaN is the only value not equal to itself; NaN === NaN is false. Use Number.isNaN() to test for NaN reliably."
+  },
+  {
+    "id": "javascript-d3-16",
+    "language": "javascript",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "The expression '5' + 3 evaluates to the number 8.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "With +, a string operand triggers string concatenation, so '5' + 3 produces the string '53', not the number 8."
+  }
+]

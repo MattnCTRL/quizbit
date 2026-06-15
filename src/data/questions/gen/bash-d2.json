@@ -1,0 +1,173 @@
+[
+  {
+    "id": "bash-d2-01",
+    "language": "bash",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this script print?",
+    "code": "name=\"World\"\necho \"Hello, $name!\"",
+    "options": ["Hello, World!", "Hello, $name!", "Hello, !", "$name"],
+    "answer": 0,
+    "explanation": "Inside double quotes, $name is expanded to its value World, so the output is Hello, World!. Single quotes would have suppressed the expansion."
+  },
+  {
+    "id": "bash-d2-02",
+    "language": "bash",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "echo 'Total: $100'",
+    "options": ["Total: $100", "Total: 100", "Total: ", "Total: $1"],
+    "answer": 0,
+    "explanation": "Single quotes preserve the literal value of every character, so $100 is printed verbatim with no variable expansion."
+  },
+  {
+    "id": "bash-d2-03",
+    "language": "bash",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the loop so it prints the numbers 1 through 3.",
+    "code": "for i in ____; do\n  echo \"$i\"\ndone",
+    "options": ["1 2 3", "[1..3]", "range(3)", "1,2,3"],
+    "answer": 0,
+    "explanation": "A for loop iterates over a whitespace-separated word list, so 1 2 3 yields three iterations printing 1, 2, and 3. Bash has no range() function or [1..3] syntax."
+  },
+  {
+    "id": "bash-d2-04",
+    "language": "bash",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "Which command prints the absolute path of the current working directory?",
+    "options": ["pwd", "cwd", "dir", "path"],
+    "answer": 0,
+    "explanation": "pwd (print working directory) outputs the full path of the directory you are currently in. cwd, dir, and path are not standard commands for this."
+  },
+  {
+    "id": "bash-d2-05",
+    "language": "bash",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This assignment fails to set the variable. What is the bug?",
+    "code": "greeting = \"hi\"\necho \"$greeting\"",
+    "options": ["Spaces around = are not allowed in an assignment", "Double quotes cannot hold a string", "echo cannot print a variable", "Variable names must be uppercase"],
+    "answer": 0,
+    "explanation": "In Bash an assignment must have no spaces around the equals sign; greeting=\"hi\" is correct. With spaces, the shell tries to run greeting as a command."
+  },
+  {
+    "id": "bash-d2-06",
+    "language": "bash",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "x=5\ny=3\necho $((x + y))",
+    "options": ["8", "5 + 3", "53", "x + y"],
+    "answer": 0,
+    "explanation": "The $(( )) arithmetic expansion evaluates x + y as 5 + 3, producing 8. Inside it, variable names are used without a $ prefix."
+  },
+  {
+    "id": "bash-d2-07",
+    "language": "bash",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "In a Bash if statement, the test command [ \"$a\" = \"$b\" ] uses a single = to compare two strings for equality.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Inside the [ ] test (the test builtin), string equality is checked with a single =. The double == also works in [[ ]] but the classic single = is correct for [ ]."
+  },
+  {
+    "id": "bash-d2-08",
+    "language": "bash",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the command so output goes into a new file named log.txt (overwriting it).",
+    "code": "echo \"start\" ____ log.txt",
+    "options": [">", "<", "|", "&"],
+    "answer": 0,
+    "explanation": "The > operator redirects standard output to a file, creating or truncating it. < redirects input, | pipes to another command, and & runs in the background."
+  },
+  {
+    "id": "bash-d2-09",
+    "language": "bash",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "What does the command `ls -a` do that plain `ls` does not?",
+    "options": ["Shows hidden files (those starting with a dot)", "Sorts files alphabetically", "Shows file sizes in bytes", "Lists files one per line"],
+    "answer": 0,
+    "explanation": "The -a (all) flag makes ls include hidden entries whose names begin with a dot, such as .bashrc, which are omitted by default."
+  },
+  {
+    "id": "bash-d2-10",
+    "language": "bash",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "fruit=\"apple banana cherry\"\necho \"$fruit\" | wc -w",
+    "options": ["3", "1", "20", "apple"],
+    "answer": 0,
+    "explanation": "wc -w counts words on its input. The string has three whitespace-separated words, so it prints 3."
+  },
+  {
+    "id": "bash-d2-11",
+    "language": "bash",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This if statement errors with 'too many arguments' when $name contains a space. What is the safest fix?",
+    "code": "name=\"John Doe\"\nif [ $name = \"John Doe\" ]; then\n  echo match\nfi",
+    "options": ["Quote the variable: [ \"$name\" = \"John Doe\" ]", "Use a comma: [ $name, = \"John Doe\" ]", "Remove the spaces inside [ ]", "Replace = with =="],
+    "answer": 0,
+    "explanation": "Unquoted $name word-splits into two arguments (John and Doe), breaking the test. Quoting it as \"$name\" keeps it a single argument so the comparison works."
+  },
+  {
+    "id": "bash-d2-12",
+    "language": "bash",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the code so it prints PASS only when the number is at least 60.",
+    "code": "score=75\nif [ \"$score\" ____ 60 ]; then\n  echo PASS\nfi",
+    "options": ["-ge", ">=", "-gt", "=>"],
+    "answer": 0,
+    "explanation": "In the [ ] test, integer comparison uses -ge for 'greater than or equal'. The symbol >= is not a valid test operator, and -gt would exclude exactly 60."
+  },
+  {
+    "id": "bash-d2-13",
+    "language": "bash",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "for i in 1 2 3; do\n  echo -n \"$i\"\ndone\necho",
+    "options": ["123", "1 2 3", "1\\n2\\n3", "i i i"],
+    "answer": 0,
+    "explanation": "echo -n suppresses the trailing newline, so 1, 2, and 3 are printed with no separators, giving 123. The final echo adds one newline."
+  },
+  {
+    "id": "bash-d2-14",
+    "language": "bash",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "What is stored in the special variable $? immediately after a command runs?",
+    "options": ["The exit status of the last command", "The number of arguments passed", "The process ID of the shell", "The name of the last command"],
+    "answer": 0,
+    "explanation": "$? holds the exit status (return code) of the most recently executed command, where 0 means success and non-zero indicates an error."
+  },
+  {
+    "id": "bash-d2-15",
+    "language": "bash",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "The command `mkdir -p a/b/c` creates the directories a, a/b, and a/b/c, making parent directories as needed.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "The -p flag tells mkdir to create any missing parent directories and to not error if a directory already exists, so the full path a/b/c is built."
+  },
+  {
+    "id": "bash-d2-16",
+    "language": "bash",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This snippet is meant to print the variable's value but prints something else. What is wrong?",
+    "code": "count=10\necho \"count\"",
+    "options": ["The $ is missing; it should be echo \"$count\"", "Variables cannot be named count", "echo needs the -e flag", "Quotes prevent any output"],
+    "answer": 0,
+    "explanation": "Without the $ prefix, count is just a literal string, so the script prints the word count instead of 10. Use \"$count\" to expand the variable."
+  }
+]

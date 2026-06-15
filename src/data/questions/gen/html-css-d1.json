@@ -1,0 +1,169 @@
+[
+  {
+    "id": "html-css-d1-01",
+    "language": "html-css",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "What does HTML stand for?",
+    "options": ["HyperText Markup Language", "HighText Machine Language", "Hyperlinks and Text Markup Language", "Home Tool Markup Language"],
+    "answer": 0,
+    "explanation": "HTML stands for HyperText Markup Language, the standard markup language for documents on the web."
+  },
+  {
+    "id": "html-css-d1-02",
+    "language": "html-css",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which HTML element creates the largest top-level heading?",
+    "options": ["<h1>", "<h6>", "<head>", "<header>"],
+    "answer": 0,
+    "explanation": "Heading elements range from <h1> (most important/largest) to <h6> (least important/smallest), so <h1> is the largest."
+  },
+  {
+    "id": "html-css-d1-03",
+    "language": "html-css",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the link so it points to https://example.com.",
+    "code": "<a ____=\"https://example.com\">Visit</a>",
+    "options": ["href", "src", "link", "url"],
+    "answer": 0,
+    "explanation": "The href attribute specifies the destination URL of an anchor (<a>) element. src is used for images and scripts, not links."
+  },
+  {
+    "id": "html-css-d1-04",
+    "language": "html-css",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "What does CSS stand for?",
+    "options": ["Cascading Style Sheets", "Computer Style Sheets", "Creative Style System", "Colorful Style Sheets"],
+    "answer": 0,
+    "explanation": "CSS stands for Cascading Style Sheets, used to describe the presentation of HTML documents."
+  },
+  {
+    "id": "html-css-d1-05",
+    "language": "html-css",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the CSS rule so the text color is red.",
+    "code": "p {\n  ____: red;\n}",
+    "options": ["color", "text-color", "font-color", "foreground"],
+    "answer": 0,
+    "explanation": "The color property sets the foreground (text) color of an element. There is no text-color or font-color property in CSS."
+  },
+  {
+    "id": "html-css-d1-06",
+    "language": "html-css",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "HTML comments are written between <!-- and -->.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "HTML comments use the syntax <!-- comment -->, and their content is not rendered in the browser."
+  },
+  {
+    "id": "html-css-d1-07",
+    "language": "html-css",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which HTML element is used to display an image?",
+    "options": ["<img>", "<image>", "<picture src>", "<src>"],
+    "answer": 0,
+    "explanation": "The <img> element embeds an image, typically using the src attribute for the file path. <image> is not a standard HTML element."
+  },
+  {
+    "id": "html-css-d1-08",
+    "language": "html-css",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the tag so it creates an unordered (bulleted) list.",
+    "code": "<__>\n  <li>Apples</li>\n  <li>Oranges</li>\n</__>",
+    "options": ["ul", "ol", "li", "list"],
+    "answer": 0,
+    "explanation": "<ul> defines an unordered list with bullet points, while <ol> would produce a numbered (ordered) list."
+  },
+  {
+    "id": "html-css-d1-09",
+    "language": "html-css",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This paragraph tag is broken. What is the bug?",
+    "code": "<p>Hello World</P>",
+    "options": ["The closing tag has no real problem; tag names are case-insensitive in HTML", "Paragraphs must use <para> instead of <p>", "The text must be wrapped in quotes", "A <p> element cannot contain plain text"],
+    "answer": 0,
+    "explanation": "HTML tag names are case-insensitive, so </P> validly closes <p>. The other statements are false: <p> is correct and can hold plain text."
+  },
+  {
+    "id": "html-css-d1-10",
+    "language": "html-css",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which CSS property changes the background color of an element?",
+    "options": ["background-color", "bgcolor", "color", "background-image"],
+    "answer": 0,
+    "explanation": "background-color sets an element's background fill. color affects text, and bgcolor is an old HTML attribute, not a CSS property."
+  },
+  {
+    "id": "html-css-d1-11",
+    "language": "html-css",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the line so the document is declared as HTML5.",
+    "code": "<____ html>\n<html>\n</html>",
+    "options": ["!DOCTYPE", "DOCTYPE", "doctype html5", "html version"],
+    "answer": 0,
+    "explanation": "The HTML5 document type declaration is written as <!DOCTYPE html>, including the leading exclamation mark."
+  },
+  {
+    "id": "html-css-d1-12",
+    "language": "html-css",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "In CSS, the selector .menu targets elements that have the class \"menu\".",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "A leading dot (.) is the class selector, so .menu matches any element with class=\"menu\". A leading # would target an id instead."
+  },
+  {
+    "id": "html-css-d1-13",
+    "language": "html-css",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which HTML element makes text appear bold by default?",
+    "options": ["<strong>", "<bold>", "<bld>", "<heavy>"],
+    "answer": 0,
+    "explanation": "The <strong> element marks text as important and is rendered bold by browsers. <bold> is not a valid HTML element."
+  },
+  {
+    "id": "html-css-d1-14",
+    "language": "html-css",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This CSS rule does not work. What is the bug?",
+    "code": "p {\n  color: blue\n  font-size: 16px;\n}",
+    "options": ["The first declaration is missing a semicolon after blue", "color must be written as text-color", "16px must be wrapped in quotes", "The selector p must start with a dot"],
+    "answer": 0,
+    "explanation": "Each CSS declaration must end with a semicolon; without one after 'blue', the rule is malformed and font-size is ignored."
+  },
+  {
+    "id": "html-css-d1-15",
+    "language": "html-css",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the tag that inserts a single line break.",
+    "code": "Line one<____>Line two",
+    "options": ["br", "break", "lb", "newline"],
+    "answer": 0,
+    "explanation": "<br> is the line break element, producing a new line. There is no <break> or <newline> element in HTML."
+  },
+  {
+    "id": "html-css-d1-16",
+    "language": "html-css",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Where is an inline style placed directly on an HTML element?",
+    "options": ["In a style attribute, e.g. <p style=\"color:red\">", "In a <css> tag inside the element", "In the href attribute", "In a separate .html file only"],
+    "answer": 0,
+    "explanation": "Inline styles are written in the element's style attribute, like style=\"color:red\". There is no <css> tag, and href is for links."
+  }
+]

@@ -1,0 +1,173 @@
+[
+  {
+    "id": "php-d3-01",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "<?php\n$a = ['x' => 1, 'y' => 2];\n$b = ['y' => 20, 'z' => 30];\nprint_r($a + $b);",
+    "options": ["Array ( [x] => 1 [y] => 2 [z] => 30 )", "Array ( [x] => 1 [y] => 20 [z] => 30 )", "Array ( [x] => 1 [y] => 22 [z] => 30 )", "Array ( [x] => 1 [y] => 2 )"],
+    "answer": 0,
+    "explanation": "The array + operator keeps values from the left operand for duplicate keys, so 'y' stays 2, and only the new key 'z' is added from the right."
+  },
+  {
+    "id": "php-d3-02",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "<?php\nvar_dump('0' == false);\nvar_dump('0' == null);",
+    "options": ["bool(true)\\nbool(false)", "bool(true)\\nbool(true)", "bool(false)\\nbool(false)", "bool(false)\\nbool(true)"],
+    "answer": 0,
+    "explanation": "'0' == false is true because both convert to false in a boolean context, but '0' == null is false: comparing a string to null casts null to an empty string, and '0' !== ''."
+  },
+  {
+    "id": "php-d3-03",
+    "language": "php",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "In PHP, the === operator compares both value and type, so 0 === '0' evaluates to false.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "The identity operator === requires the same type and value; an int 0 and a string '0' differ in type, so the comparison is false."
+  },
+  {
+    "id": "php-d3-04",
+    "language": "php",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What is the difference between include and require when the target file is missing?",
+    "options": ["require emits a fatal error and halts; include emits only a warning and continues", "include emits a fatal error; require emits only a warning", "Both emit a fatal error and halt", "Both emit only a warning and continue"],
+    "answer": 0,
+    "explanation": "A missing file with require triggers a fatal E_COMPILE_ERROR/E_ERROR stopping execution, while include only produces an E_WARNING and the script keeps running."
+  },
+  {
+    "id": "php-d3-05",
+    "language": "php",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the code so $r becomes [2, 4, 6].",
+    "code": "<?php\n$nums = [1, 2, 3];\n$r = ____($nums, fn($n) => $n * 2);",
+    "options": ["array_map", "array_filter", "array_walk", "array_reduce"],
+    "answer": 0,
+    "explanation": "array_map applies the callback to every element and returns a new array of results; array_filter selects elements and array_reduce collapses to a single value."
+  },
+  {
+    "id": "php-d3-06",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "<?php\n$s = 'Hello';\necho $s[1] . substr($s, -2);",
+    "options": ["elo", "elloo", "ello", "Hlo"],
+    "answer": 0,
+    "explanation": "$s[1] is the character 'e', and substr($s, -2) takes the last two characters 'lo', so the concatenation prints 'elo'."
+  },
+  {
+    "id": "php-d3-07",
+    "language": "php",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This function should sum an array but the result is wrong. What is the bug?",
+    "code": "<?php\nfunction addAll($arr) {\n  $total = 0;\n  foreach ($arr as $v) {\n    $total += $v;\n  }\n}\n$x = addAll([1, 2, 3]);\nvar_dump($x);",
+    "options": ["The function never returns $total, so it returns null", "foreach cannot iterate a literal array", "$total should be initialized to null", "+= does not work on integers"],
+    "answer": 0,
+    "explanation": "There is no return statement, so the function implicitly returns null regardless of the computed total; adding `return $total;` fixes it."
+  },
+  {
+    "id": "php-d3-08",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "<?php\n$x = null;\necho $x ?? 'a';\necho ($x ?: 'b');\necho '' ?? 'c';",
+    "options": ["ab", "abc", "aab", "a c"],
+    "answer": 0,
+    "explanation": "$x ?? 'a' yields 'a' (null), $x ?: 'b' yields 'b' (falsy), and '' ?? 'c' yields '' because '' is not null, so the output is 'ab'."
+  },
+  {
+    "id": "php-d3-09",
+    "language": "php",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "Which statement about PHP's spaceship operator <=> is correct?",
+    "options": ["It returns -1, 0, or 1 depending on whether the left operand is less than, equal to, or greater than the right", "It returns only true or false", "It returns the difference between the two numeric operands", "It is identical to === and compares type as well"],
+    "answer": 0,
+    "explanation": "The spaceship operator returns an int less than, equal to, or greater than zero (commonly -1, 0, 1), which is ideal for usort comparison callbacks."
+  },
+  {
+    "id": "php-d3-10",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "<?php\n$arr = [3, 1, 2];\nusort($arr, fn($a, $b) => $b <=> $a);\necho implode(',', $arr);",
+    "options": ["3,2,1", "1,2,3", "2,1,3", "3,1,2"],
+    "answer": 0,
+    "explanation": "Returning $b <=> $a reverses the comparison, so usort sorts in descending order, producing 3,2,1."
+  },
+  {
+    "id": "php-d3-11",
+    "language": "php",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This loop should print 0,1,2 but prints something else. What is the bug?",
+    "code": "<?php\n$fns = [];\nfor ($i = 0; $i < 3; $i++) {\n  $fns[] = function() use ($i) { return $i; };\n}\nforeach ($fns as $f) echo $f();",
+    "options": ["This code is correct and prints 012", "use ($i) captures by reference so all closures print 3", "Closures cannot be stored in arrays", "$i is undefined inside the closure"],
+    "answer": 0,
+    "explanation": "use ($i) captures by value at the moment each closure is created, so each closure keeps its own snapshot 0, 1, 2; capturing by reference with use (&$i) would instead print 333."
+  },
+  {
+    "id": "php-d3-12",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "<?php\nvar_dump((int) '12abc');\nvar_dump((int) 'abc12');\nvar_dump(intdiv(7, 2));",
+    "options": ["int(12)\\nint(0)\\nint(3)", "int(12)\\nint(12)\\nint(3)", "int(0)\\nint(0)\\nint(3)", "int(12)\\nint(0)\\nint(4)"],
+    "answer": 0,
+    "explanation": "Casting reads leading numeric characters: '12abc' becomes 12, 'abc12' has no leading digits so becomes 0, and intdiv(7,2) truncates toward zero giving 3."
+  },
+  {
+    "id": "php-d3-13",
+    "language": "php",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the code so it checks whether the key 'name' exists in the array (even if its value is null).",
+    "code": "<?php\n$data = ['name' => null];\nif (____('name', $data)) {\n  echo 'present';\n}",
+    "options": ["array_key_exists", "isset", "in_array", "array_search"],
+    "answer": 0,
+    "explanation": "array_key_exists returns true when the key exists regardless of value; isset would return false here because the value is null."
+  },
+  {
+    "id": "php-d3-14",
+    "language": "php",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "In PHP, strings inside single quotes interpolate variables, so '$name' produces the variable's value.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "Single-quoted strings do not interpolate variables or most escape sequences; only double-quoted strings (and heredocs) perform variable interpolation, so '$name' is the literal text $name."
+  },
+  {
+    "id": "php-d3-15",
+    "language": "php",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What does the static keyword do when used on a local variable inside a function?",
+    "options": ["It preserves the variable's value between calls to that function", "It makes the variable accessible from outside the function", "It makes the variable a class property", "It prevents the variable from being modified"],
+    "answer": 0,
+    "explanation": "A static local variable is initialized once and retains its value across subsequent calls of the same function, rather than being reset each time."
+  },
+  {
+    "id": "php-d3-16",
+    "language": "php",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This code intends to multiply each element of $arr by 10, but $arr is unchanged after the loop. What is the bug?",
+    "code": "<?php\n$arr = [1, 2, 3];\nforeach ($arr as $v) {\n  $v = $v * 10;\n}\nprint_r($arr);",
+    "options": ["$v is a copy by default, so modifying it does not change $arr; use foreach ($arr as &$v)", "print_r cannot display modified arrays", "foreach resets the array to empty after iterating", "Multiplication on array elements is not allowed"],
+    "answer": 0,
+    "explanation": "By default foreach assigns each element to $v by value, so reassigning $v leaves the original array unchanged; iterating with a reference (&$v) is required to modify elements in place."
+  }
+]

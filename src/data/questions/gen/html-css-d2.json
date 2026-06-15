@@ -1,0 +1,172 @@
+[
+  {
+    "id": "html-css-d2-01",
+    "language": "html-css",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "Which CSS property controls the space INSIDE an element, between its content and its border?",
+    "options": ["padding", "margin", "border-spacing", "gap"],
+    "answer": 0,
+    "explanation": "Padding is the inner spacing between content and the border; margin is the outer spacing between an element and its neighbors."
+  },
+  {
+    "id": "html-css-d2-02",
+    "language": "html-css",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the rule so it selects an element with id=\"logo\".",
+    "code": "____logo {\n  width: 120px;\n}",
+    "options": ["#", ".", "*", "@"],
+    "answer": 0,
+    "explanation": "The # prefix selects by id. A dot (.) selects by class, and * is the universal selector."
+  },
+  {
+    "id": "html-css-d2-03",
+    "language": "html-css",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "The <br> element creates a line break and does not require a closing tag.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "<br> is a void (empty) element that inserts a line break; it has no content and no closing tag."
+  },
+  {
+    "id": "html-css-d2-04",
+    "language": "html-css",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "Which HTML attribute provides alternative text for an image when it cannot be displayed?",
+    "options": ["alt", "title", "src", "label"],
+    "answer": 0,
+    "explanation": "The alt attribute supplies alternative text used by screen readers and shown when the image fails to load."
+  },
+  {
+    "id": "html-css-d2-05",
+    "language": "html-css",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "Given this CSS, what is the rendered text color of the paragraph?",
+    "code": "p {\n  color: blue;\n}\np {\n  color: green;\n}",
+    "options": ["green", "blue", "black", "Both colors mixed"],
+    "answer": 0,
+    "explanation": "When two rules have equal specificity, the later one wins. The second declaration sets the color to green."
+  },
+  {
+    "id": "html-css-d2-06",
+    "language": "html-css",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the property that makes the flex items lay out in a column.",
+    "code": ".box {\n  display: flex;\n  ____: column;\n}",
+    "options": ["flex-direction", "flex-flow", "align-items", "justify-content"],
+    "answer": 0,
+    "explanation": "flex-direction sets the main axis; the value column stacks items vertically."
+  },
+  {
+    "id": "html-css-d2-07",
+    "language": "html-css",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This link should open in a new browser tab but doesn't. What is the bug?",
+    "code": "<a href=\"https://example.com\" target=\"_new\">Visit</a>",
+    "options": ["target should be \"_blank\"", "href should be \"link\"", "target should be \"_self\"", "<a> needs a rel attribute to work"],
+    "answer": 0,
+    "explanation": "The keyword to open a link in a new tab is target=\"_blank\". \"_new\" is not a standard target keyword."
+  },
+  {
+    "id": "html-css-d2-08",
+    "language": "html-css",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "Which CSS unit is relative to the font size of the root (<html>) element?",
+    "options": ["rem", "em", "px", "vh"],
+    "answer": 0,
+    "explanation": "rem is relative to the root element's font size, while em is relative to the current element's font size."
+  },
+  {
+    "id": "html-css-d2-09",
+    "language": "html-css",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "With the default box model, what is the total rendered width of this element?",
+    "code": ".card {\n  width: 200px;\n  padding: 20px;\n  border: 5px solid black;\n}",
+    "options": ["250px", "200px", "225px", "245px"],
+    "answer": 0,
+    "explanation": "With the default content-box model, width + left/right padding (40) + left/right border (10) = 200 + 40 + 10 = 250px."
+  },
+  {
+    "id": "html-css-d2-10",
+    "language": "html-css",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the selector so it targets every <li> that is a direct child of <ul>.",
+    "code": "ul ____ li {\n  color: red;\n}",
+    "options": [">", "+", "~", " "],
+    "answer": 0,
+    "explanation": "The > combinator selects direct children. A descendant combinator (space) would also match deeper li elements."
+  },
+  {
+    "id": "html-css-d2-11",
+    "language": "html-css",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This rule is meant to select elements with class=\"btn\" but selects nothing matching the class. What is the bug?",
+    "code": "btn {\n  background: teal;\n}",
+    "options": ["A class selector needs a leading dot: .btn", "It needs a leading #: #btn", "background should be bg-color", "teal is not a valid color name"],
+    "answer": 0,
+    "explanation": "Without a dot, btn is treated as a type/element selector. Class selectors must be written as .btn."
+  },
+  {
+    "id": "html-css-d2-12",
+    "language": "html-css",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "Which element is the correct semantic choice for the main navigation links of a page?",
+    "options": ["<nav>", "<section>", "<div>", "<aside>"],
+    "answer": 0,
+    "explanation": "<nav> is the semantic element for major navigation blocks; <aside> is for tangential content and <div> carries no semantics."
+  },
+  {
+    "id": "html-css-d2-13",
+    "language": "html-css",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "Which paragraph(s) become red given this CSS and HTML?",
+    "code": "<p class=\"note\">A</p>\n<p>B</p>\n<p class=\"note\">C</p>\n\n.note { color: red; }",
+    "options": ["A and C", "Only A", "All three", "Only B"],
+    "answer": 0,
+    "explanation": "The class selector .note matches both paragraphs that carry class=\"note\", which are A and C."
+  },
+  {
+    "id": "html-css-d2-14",
+    "language": "html-css",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "An inline element like <span> ignores explicit width and height properties by default.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Inline elements do not respect width and height; you must change display (e.g., to inline-block or block) for those to apply."
+  },
+  {
+    "id": "html-css-d2-15",
+    "language": "html-css",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This input has no clickable label association. What fixes it?",
+    "code": "<label>Email</label>\n<input id=\"email\" type=\"email\">",
+    "options": ["Add for=\"email\" to the <label>", "Add name=\"email\" to the <label>", "Change <input> to <text>", "Wrap the input in a <div>"],
+    "answer": 0,
+    "explanation": "A <label>'s for attribute must match the input's id to link them, making the label clickable and accessible."
+  },
+  {
+    "id": "html-css-d2-16",
+    "language": "html-css",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the property so the element is removed from the page and takes up no space.",
+    "code": ".hidden {\n  display: ____;\n}",
+    "options": ["none", "hidden", "invisible", "collapse"],
+    "answer": 0,
+    "explanation": "display: none removes the element from the layout entirely. Note that visibility: hidden would hide it but still reserve space."
+  }
+]

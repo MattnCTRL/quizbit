@@ -1,0 +1,199 @@
+[
+  {
+    "id": "java-d5-01",
+    "language": "java",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "Integer a = 127, b = 127;\nInteger c = 128, d = 128;\nSystem.out.println((a == b) + \" \" + (c == d));",
+    "options": ["true false", "true true", "false false", "false true"],
+    "answer": 0,
+    "explanation": "Integer autoboxing caches values in [-128,127], so a and b share one cached object (==true), but 128 boxes to distinct objects, making c==d false."
+  },
+  {
+    "id": "java-d5-02",
+    "language": "java",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What is printed?",
+    "code": "public static int f() {\n    try {\n        return 1;\n    } finally {\n        return 2;\n    }\n}\nSystem.out.println(f());",
+    "options": ["2", "1", "1 then 2", "Compile error"],
+    "answer": 0,
+    "explanation": "A return in a finally block overrides the return from the try block, so the method returns 2 and discards the original value of 1."
+  },
+  {
+    "id": "java-d5-03",
+    "language": "java",
+    "type": "true-false",
+    "difficulty": 5,
+    "prompt": "In Java, 0.1 + 0.2 == 0.3 evaluates to false because the literals are IEEE 754 doubles.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Java doubles use binary IEEE 754; 0.1+0.2 yields 0.30000000000000004, which is not equal to the double nearest 0.3, so the comparison is false."
+  },
+  {
+    "id": "java-d5-04",
+    "language": "java",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "System.out.println(0.0 == -0.0);\nSystem.out.println(Double.valueOf(0.0).equals(Double.valueOf(-0.0)));",
+    "options": ["true\\nfalse", "true\\ntrue", "false\\nfalse", "false\\ntrue"],
+    "answer": 0,
+    "explanation": "Primitive == treats +0.0 and -0.0 as equal, but Double.equals compares the raw bit patterns (via doubleToLongBits), which differ for +0.0 and -0.0, giving false."
+  },
+  {
+    "id": "java-d5-05",
+    "language": "java",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What is the output?",
+    "code": "System.out.println(Integer.MIN_VALUE);\nSystem.out.println(Math.abs(Integer.MIN_VALUE));",
+    "options": ["-2147483648\\n-2147483648", "-2147483648\\n2147483648", "-2147483648\\n2147483647", "-2147483648\\n0"],
+    "answer": 0,
+    "explanation": "Math.abs(Integer.MIN_VALUE) overflows because 2147483648 cannot be represented as a positive int, so it returns Integer.MIN_VALUE itself (-2147483648)."
+  },
+  {
+    "id": "java-d5-06",
+    "language": "java",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "What is the key memory-model guarantee provided by declaring a field 'volatile'?",
+    "options": [
+      "Reads/writes are atomic and establish a happens-before edge, but compound operations like i++ are NOT atomic",
+      "It makes all operations on the field, including i++, fully atomic",
+      "It is identical to wrapping every access in a synchronized block on the field",
+      "It guarantees the field is cached only in one thread's local memory"
+    ],
+    "answer": 0,
+    "explanation": "Volatile guarantees visibility and ordering (happens-before between a write and subsequent read) and atomic single reads/writes, but read-modify-write sequences such as i++ are still not atomic."
+  },
+  {
+    "id": "java-d5-07",
+    "language": "java",
+    "type": "find-bug",
+    "difficulty": 5,
+    "prompt": "This double-checked locking singleton is subtly broken. What is the defect?",
+    "code": "class S {\n  private static S instance;\n  static S get() {\n    if (instance == null) {\n      synchronized (S.class) {\n        if (instance == null) instance = new S();\n      }\n    }\n    return instance;\n  }\n}",
+    "options": [
+      "'instance' must be declared volatile or a partially constructed object may be visible to another thread",
+      "The outer null check must also be inside the synchronized block",
+      "synchronized should lock on 'instance' rather than S.class",
+      "get() must itself be declared synchronized"
+    ],
+    "answer": 0,
+    "explanation": "Without volatile, instruction reordering can publish the reference before the constructor finishes, so another thread may see a non-null but partially constructed object. Marking instance volatile fixes the happens-before requirement."
+  },
+  {
+    "id": "java-d5-08",
+    "language": "java",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "String a = \"a\" + \"b\";\nString b = \"ab\";\nString c = new String(\"ab\").intern();\nSystem.out.println((a == b) + \" \" + (a == c));",
+    "options": ["true true", "false false", "true false", "false true"],
+    "answer": 0,
+    "explanation": "Concatenation of compile-time constants folds to the interned literal \"ab\", so a==b. intern() also returns the canonical pooled \"ab\", so a==c is true as well."
+  },
+  {
+    "id": "java-d5-09",
+    "language": "java",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Complete the line so the loop reliably terminates when another thread sets stop=true, without using synchronized.",
+    "code": "class Worker {\n  private ____ boolean stop = false;\n  void run() { while (!stop) { /* work */ } }\n  void halt() { stop = true; }\n}",
+    "options": ["volatile", "transient", "static", "final"],
+    "answer": 0,
+    "explanation": "Without volatile, the JIT may hoist the non-volatile read out of the loop and never observe the update, causing an infinite loop. volatile guarantees the writing thread's change is visible."
+  },
+  {
+    "id": "java-d5-10",
+    "language": "java",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What is printed?",
+    "code": "List<Integer> list = new ArrayList<>(List.of(1, 2, 3, 4));\nfor (Integer x : list) {\n  if (x == 2) list.remove(x);\n}\nSystem.out.println(\"done\");",
+    "options": [
+      "ConcurrentModificationException is thrown",
+      "done",
+      "IndexOutOfBoundsException is thrown",
+      "It removes 2 and prints done"
+    ],
+    "answer": 0,
+    "explanation": "Mutating an ArrayList during enhanced-for iteration invalidates the iterator's modCount check, and the next call to next() throws ConcurrentModificationException."
+  },
+  {
+    "id": "java-d5-11",
+    "language": "java",
+    "type": "find-bug",
+    "difficulty": 5,
+    "prompt": "Why might this hash-based lookup fail to find an entry that was inserted?",
+    "code": "class Point {\n  int x, y;\n  Point(int x, int y) { this.x = x; this.y = y; }\n  public boolean equals(Object o) {\n    return o instanceof Point p && p.x == x && p.y == y;\n  }\n}\nMap<Point,String> m = new HashMap<>();\nm.put(new Point(1,2), \"a\");\nString r = m.get(new Point(1,2));",
+    "options": [
+      "equals is overridden but hashCode is not, so equal points may land in different buckets and r is null",
+      "Point must implement Comparable for HashMap to work",
+      "The equals signature is wrong and is never invoked",
+      "HashMap requires keys to be immutable or it throws"
+    ],
+    "answer": 0,
+    "explanation": "Overriding equals without hashCode breaks the contract: two equal Points can have different default identity hash codes, so get() probes the wrong bucket and returns null."
+  },
+  {
+    "id": "java-d5-12",
+    "language": "java",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "System.out.println(1 + 2 + \"3\" + 1 + 2);\nSystem.out.println('A' + 1);\nSystem.out.println(\"\" + 'A' + 1);",
+    "options": ["3312\\n66\\nA1", "33312\\nB\\nA1", "3312\\n65\\nA1", "123312\\n66\\nB"],
+    "answer": 0,
+    "explanation": "Left-to-right: 1+2=3 then +\"3\" gives \"33\", then +1+2 appends to make \"3312\". 'A'+1 promotes char to int 65+1=66. \"\"+'A' is a String, so +1 appends to give \"A1\"."
+  },
+  {
+    "id": "java-d5-13",
+    "language": "java",
+    "type": "true-false",
+    "difficulty": 5,
+    "prompt": "Generic type information such as List<String> is fully available at runtime via reflection on a local variable's instance, because Java retains it on the object.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "Java generics use type erasure; the runtime class is just ArrayList, and the String parameter is erased, so List<String> and List<Integer> share the same Class object at runtime."
+  },
+  {
+    "id": "java-d5-14",
+    "language": "java",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "An object becomes finalizable, its finalize() resurrects it by storing 'this' in a static field, then later becomes unreachable again. What does the JVM guarantee about finalize()?",
+    "options": [
+      "finalize() will NOT be called a second time on that same object",
+      "finalize() is guaranteed to run again before the second collection",
+      "The object can never be garbage collected after resurrection",
+      "Resurrection throws an IllegalStateException at GC time"
+    ],
+    "answer": 0,
+    "explanation": "The JVM runs finalize() at most once per object. After resurrection and a later unreachability, the object can be collected, but finalize() is never invoked again."
+  },
+  {
+    "id": "java-d5-15",
+    "language": "java",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Fill the blank so the stream correctly sums the squares of even numbers as a long, avoiding overflow.",
+    "code": "long total = IntStream.rangeClosed(1, 1_000_000)\n    .filter(n -> n % 2 == 0)\n    .____(n -> (long) n * n)\n    .sum();",
+    "options": ["mapToLong", "mapToObj", "map", "mapToInt"],
+    "answer": 0,
+    "explanation": "mapToLong converts the IntStream into a LongStream whose sum() returns a long; using map (IntStream) would overflow int during the multiplication and sum."
+  },
+  {
+    "id": "java-d5-16",
+    "language": "java",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What is printed?",
+    "code": "Object o = new int[]{1, 2, 3};\nSystem.out.println(o instanceof Object);\nSystem.out.println(o.getClass().getName());\nSystem.out.println(((int[]) o).length);",
+    "options": ["true\\n[I\\n3", "true\\nint[]\\n3", "true\\n[Ljava.lang.Integer;\\n3", "false\\n[I\\n3"],
+    "answer": 0,
+    "explanation": "Arrays are Objects, so instanceof Object is true. An int[]'s runtime class name is the JVM descriptor \"[I\", and its length is 3."
+  }
+]

@@ -1,0 +1,193 @@
+[
+  {
+    "id": "rust-d4-01",
+    "language": "rust",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "fn main() {\n    let v = vec![1, 2, 3];\n    let s: i32 = v.iter().map(|x| x * 2).filter(|x| x % 3 == 0).sum();\n    println!(\"{}\", s);\n}",
+    "options": ["6", "12", "0", "18"],
+    "answer": 0,
+    "explanation": "map doubles to [2,4,6]; filter keeps multiples of 3, only 6 qualifies; the sum is 6."
+  },
+  {
+    "id": "rust-d4-02",
+    "language": "rust",
+    "type": "true-false",
+    "difficulty": 4,
+    "prompt": "In Rust, calling `mem::swap(&mut a, &mut b)` requires `a` and `b` to implement `Copy`.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "mem::swap exchanges the bytes behind two mutable references for any sized type; it works on non-Copy types like String without moving ownership."
+  },
+  {
+    "id": "rust-d4-03",
+    "language": "rust",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What is printed?",
+    "code": "fn main() {\n    let mut x = 5;\n    let r = &mut x;\n    *r += 1;\n    let y = x;\n    println!(\"{}\", y);\n}",
+    "options": ["6", "5", "compile error: x borrowed", "11"],
+    "answer": 0,
+    "explanation": "NLL ends the mutable borrow `r` after its last use (*r += 1), so reading x into y is legal; x is 6."
+  },
+  {
+    "id": "rust-d4-04",
+    "language": "rust",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "What is the key semantic difference between `Rc<T>` and `Arc<T>`?",
+    "options": [
+      "Arc uses atomic reference counting and is Send/Sync; Rc is not thread-safe",
+      "Rc allows mutation while Arc forbids it",
+      "Arc can hold trait objects but Rc cannot",
+      "Rc performs deep clones while Arc shares the pointer"
+    ],
+    "answer": 0,
+    "explanation": "Arc updates its reference count atomically so it can be shared across threads (Send/Sync), whereas Rc uses non-atomic counts and is single-threaded only."
+  },
+  {
+    "id": "rust-d4-05",
+    "language": "rust",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "fn main() {\n    let a = [1, 2, 3, 4, 5];\n    let s = &a[1..4];\n    println!(\"{} {}\", s.len(), s[2]);\n}",
+    "options": ["3 4", "3 3", "4 4", "2 3"],
+    "answer": 0,
+    "explanation": "The slice a[1..4] covers indices 1,2,3 -> values 2,3,4, so len is 3 and s[2] (the third element) is 4."
+  },
+  {
+    "id": "rust-d4-06",
+    "language": "rust",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This function should return the longer of two string slices. What is the bug?",
+    "code": "fn longest(x: &str, y: &str) -> &str {\n    if x.len() > y.len() { x } else { y }\n}",
+    "options": [
+      "Missing lifetime parameter; the return type's lifetime is ambiguous",
+      "len() returns usize, so the comparison fails to compile",
+      "It should return String, not &str",
+      "The else branch must also use a length comparison"
+    ],
+    "answer": 0,
+    "explanation": "With two input references, the compiler cannot infer the output lifetime; you must write `fn longest<'a>(x: &'a str, y: &'a str) -> &'a str`."
+  },
+  {
+    "id": "rust-d4-07",
+    "language": "rust",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Complete the code so it compiles and mutates the value inside the RefCell.",
+    "code": "use std::cell::RefCell;\nfn main() {\n    let c = RefCell::new(10);\n    *c.____() += 5;\n    println!(\"{}\", c.borrow());\n}",
+    "options": ["borrow_mut", "borrow", "get_mut", "as_mut"],
+    "answer": 0,
+    "explanation": "borrow_mut() returns a RefMut that derefs to a mutable reference, enabling interior mutation; borrow() is read-only."
+  },
+  {
+    "id": "rust-d4-08",
+    "language": "rust",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What is printed?",
+    "code": "fn main() {\n    let v = vec![10, 20, 30];\n    let r: Vec<_> = v.iter().enumerate()\n        .filter(|(i, _)| i % 2 == 0)\n        .map(|(_, x)| *x)\n        .collect();\n    println!(\"{:?}\", r);\n}",
+    "options": ["[10, 30]", "[20]", "[10, 20, 30]", "[0, 2]"],
+    "answer": 0,
+    "explanation": "enumerate yields (0,10),(1,20),(2,30); keeping even indices 0 and 2 selects values 10 and 30."
+  },
+  {
+    "id": "rust-d4-09",
+    "language": "rust",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "What does the `?` operator do when applied to a `Result<T, E>` inside a function returning `Result<U, F>` where `E: Into<F>`?",
+    "options": [
+      "Returns the Ok value, or returns early converting the error via From/Into",
+      "Panics if the Result is Err",
+      "Unwraps and discards any error silently",
+      "Only works when E and F are identical types"
+    ],
+    "answer": 0,
+    "explanation": "`?` evaluates to the Ok value on success, or on Err it returns early, applying From::from to convert the error, so E only needs to implement Into<F> (via From<E> for F)."
+  },
+  {
+    "id": "rust-d4-10",
+    "language": "rust",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "fn main() {\n    let x = Some(5);\n    let y = match x {\n        Some(n) if n > 3 => n * 10,\n        Some(n) => n,\n        None => -1,\n    };\n    println!(\"{}\", y);\n}",
+    "options": ["50", "5", "-1", "15"],
+    "answer": 0,
+    "explanation": "The first arm's match guard `n > 3` is satisfied (5 > 3), so it matches and computes 5 * 10 = 50."
+  },
+  {
+    "id": "rust-d4-11",
+    "language": "rust",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This code tries to iterate and remove items. What is wrong?",
+    "code": "fn main() {\n    let mut v = vec![1, 2, 3];\n    for x in &v {\n        if *x == 2 { v.remove(1); }\n    }\n    println!(\"{:?}\", v);\n}",
+    "options": [
+      "Cannot mutably borrow v (remove) while it is immutably borrowed by the loop",
+      "remove takes a value, not an index",
+      "The loop should use &mut v to read elements",
+      "*x is invalid because x is already an i32"
+    ],
+    "answer": 0,
+    "explanation": "`for x in &v` holds a shared borrow of v for the loop's duration, so calling v.remove (which needs a mutable borrow) violates the borrow checker."
+  },
+  {
+    "id": "rust-d4-12",
+    "language": "rust",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "fn main() {\n    let s = String::from(\"héllo\");\n    println!(\"{} {}\", s.len(), s.chars().count());\n}",
+    "options": ["6 5", "5 5", "5 6", "6 6"],
+    "answer": 0,
+    "explanation": "len() counts UTF-8 bytes: 'é' is 2 bytes so the string is 6 bytes, while chars().count() counts 5 Unicode scalar values."
+  },
+  {
+    "id": "rust-d4-13",
+    "language": "rust",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Complete the trait bound so the function accepts any type printable with {}.",
+    "code": "use std::fmt::Display;\nfn show<T: ____>(x: T) {\n    println!(\"{}\", x);\n}\nfn main() { show(42); }",
+    "options": ["Display", "Debug", "ToString", "Print"],
+    "answer": 0,
+    "explanation": "The {} formatter uses the Display trait; Debug corresponds to {:?} and ToString is implemented automatically for Display types but does not enable {}."
+  },
+  {
+    "id": "rust-d4-14",
+    "language": "rust",
+    "type": "true-false",
+    "difficulty": 4,
+    "prompt": "A closure that captures a variable by moving it (via the `move` keyword) and only reads it implements `Fn`.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "The Fn/FnMut/FnOnce hierarchy depends on how captured values are used in the body, not how they are captured; a move closure that only reads its captures can still implement Fn."
+  },
+  {
+    "id": "rust-d4-15",
+    "language": "rust",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "fn main() {\n    let r = (1..=5).fold(0, |acc, x| acc + x);\n    let p = (1..=4).rev().take(2).sum::<i32>();\n    println!(\"{} {}\", r, p);\n}",
+    "options": ["15 7", "15 3", "10 7", "15 9"],
+    "answer": 0,
+    "explanation": "fold sums 1..=5 to 15; rev() yields 4,3,2,1 and take(2) keeps 4 and 3, summing to 7."
+  },
+  {
+    "id": "rust-d4-16",
+    "language": "rust",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "Given `let x: u8 = 250;`, what does `x.wrapping_add(10)` evaluate to?",
+    "options": ["4", "260", "255", "panic (overflow)"],
+    "answer": 0,
+    "explanation": "wrapping_add performs modular arithmetic for u8 (mod 256): 250 + 10 = 260, and 260 - 256 = 4, so it returns 4 without panicking."
+  }
+]

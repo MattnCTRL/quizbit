@@ -1,0 +1,194 @@
+[
+  {
+    "id": "kotlin-d4-01",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "val list = listOf(1, 2, 3)\nval result = list.fold(StringBuilder()) { acc, n ->\n    acc.append(n)\n}\nprintln(result.toString())",
+    "options": ["123", "6", "[1, 2, 3]", "321"],
+    "answer": 0,
+    "explanation": "fold starts with an empty StringBuilder and appends each element in order, producing the string \"123\". The same StringBuilder is returned each iteration."
+  },
+  {
+    "id": "kotlin-d4-02",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "val seq = sequenceOf(1, 2, 3, 4)\n    .map { print(\"m$it \"); it * 2 }\n    .filter { it > 4 }\nprintln(seq.first())",
+    "options": ["m1 m2 m3 6", "m1 m2 m3 m4 6", "m1 m2 6", "6 m1 m2 m3"],
+    "answer": 0,
+    "explanation": "Sequences are lazy and process element-by-element. 1 and 2 map but fail the filter; 3 maps to 6 which passes, so first() returns it. Element 4 is never touched. Output: 'm1 m2 m3 6'."
+  },
+  {
+    "id": "kotlin-d4-03",
+    "language": "kotlin",
+    "type": "true-false",
+    "difficulty": 4,
+    "prompt": "In Kotlin, a data class's generated copy() function does NOT take part in destructuring, but its componentN() functions are generated only for properties declared in the primary constructor.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "componentN() functions (used by destructuring) are generated only for primary-constructor properties, not for properties declared in the class body. copy() is a separate generated function unrelated to destructuring."
+  },
+  {
+    "id": "kotlin-d4-04",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "fun foo(): Int {\n    val x = try {\n        throw RuntimeException()\n    } catch (e: Exception) {\n        10\n    } finally {\n        20\n    }\n    return x\n}\nprintln(foo())",
+    "options": ["10", "20", "0", "Throws RuntimeException"],
+    "answer": 0,
+    "explanation": "In Kotlin a try is an expression whose value comes from the try or catch block, never the finally block. The catch yields 10; finally runs but its value is discarded."
+  },
+  {
+    "id": "kotlin-d4-05",
+    "language": "kotlin",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "Given an inline function with a `crossinline` lambda parameter, which statement is true?",
+    "options": [
+      "The lambda may not use non-local returns but is still inlined",
+      "The lambda is not inlined and is passed as an object",
+      "The lambda may use non-local returns into the calling function",
+      "crossinline forces the lambda to run on a background thread"
+    ],
+    "answer": 0,
+    "explanation": "crossinline keeps a lambda inlined but forbids non-local returns, which is needed when the lambda is invoked from another execution context (e.g. inside a nested object/closure) where a non-local return would be unsafe."
+  },
+  {
+    "id": "kotlin-d4-06",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "val map = mutableMapOf<String, Int>()\nval count = map.getOrPut(\"a\") { 1 }\nmap.getOrPut(\"a\") { 99 }\nprintln(\"$count ${map[\"a\"]}\")",
+    "options": ["1 1", "1 99", "99 99", "1 100"],
+    "answer": 0,
+    "explanation": "getOrPut returns and stores the computed default only if the key is absent. The first call stores 1; the second call finds the existing 1 and never invokes its lambda, so the map still holds 1."
+  },
+  {
+    "id": "kotlin-d4-07",
+    "language": "kotlin",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Complete the code so the property is computed once on first access and cached.",
+    "code": "val config: String by ____ {\n    println(\"loading\")\n    \"value\"\n}",
+    "options": ["lazy", "lazyOf", "Delegates.notNull()", "observable"],
+    "answer": 0,
+    "explanation": "lazy { ... } returns a Lazy delegate that computes the value on first access and caches it. lazyOf takes a precomputed value, and Delegates.notNull/observable serve other purposes."
+  },
+  {
+    "id": "kotlin-d4-08",
+    "language": "kotlin",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This extension is meant to print the runtime type's greeting but always prints 'Animal'. What is the cause?",
+    "code": "open class Animal\nclass Dog : Animal()\nfun Animal.greet() = \"Animal\"\nfun Dog.greet() = \"Dog\"\nval a: Animal = Dog()\nprintln(a.greet())",
+    "options": [
+      "Extension functions are resolved statically by the declared type, not dynamically",
+      "Dog does not override greet correctly",
+      "The val should be a var to allow polymorphism",
+      "greet() must be marked open to be overridden"
+    ],
+    "answer": 0,
+    "explanation": "Extension functions are dispatched statically based on the compile-time (declared) type of the receiver. Since 'a' is declared as Animal, Animal.greet() is chosen regardless of the runtime Dog instance."
+  },
+  {
+    "id": "kotlin-d4-09",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "val nums = listOf(1, 2, 3, 4, 5)\nval r = nums.asSequence()\n    .runningReduce { acc, n -> acc + n }\n    .last()\nprintln(r)",
+    "options": ["15", "5", "[1, 3, 6, 10, 15]", "1"],
+    "answer": 0,
+    "explanation": "runningReduce emits cumulative sums 1, 3, 6, 10, 15. last() returns the final accumulated value, 15."
+  },
+  {
+    "id": "kotlin-d4-10",
+    "language": "kotlin",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "A `var` property cannot be smart-cast directly because it might change after the null check. Complete the standard-library scope function that runs its block only when the value is non-null, smart-casting it inside.",
+    "code": "class Box { var s: String? = \"hi\" }\nfun render(b: Box) {\n    b.s?.____ { println(it.length) }\n}",
+    "options": ["let", "also", "run", "apply"],
+    "answer": 0,
+    "explanation": "b.s?.let { } only executes the block when b.s is non-null and passes the now non-null value as `it`, sidestepping the smart-cast limitation on mutable properties. run/apply do not bind the receiver to `it`, and also returns the receiver but is used for side effects, not for the non-null binding idiom; let is the idiomatic choice here."
+  },
+  {
+    "id": "kotlin-d4-11",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "var counter = 0\nval value: Int\n    get() = ++counter\nprintln(value + value)",
+    "options": ["3", "2", "0", "1"],
+    "answer": 0,
+    "explanation": "value is a property with a custom getter that increments counter each access. The first read yields 1, the second yields 2, so 1 + 2 = 3."
+  },
+  {
+    "id": "kotlin-d4-12",
+    "language": "kotlin",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This code intends to safely iterate and modify, but it throws at runtime. What is the bug?",
+    "code": "val list = mutableListOf(1, 2, 3, 4)\nfor (n in list) {\n    if (n % 2 == 0) list.remove(n)\n}\nprintln(list)",
+    "options": [
+      "Modifying the list during iteration causes ConcurrentModificationException",
+      "remove(n) removes by index, not by value",
+      "The loop variable n is immutable so remove fails",
+      "mutableListOf cannot be iterated with a for loop"
+    ],
+    "answer": 0,
+    "explanation": "The for loop uses the list's iterator; structurally modifying the backing list during iteration throws ConcurrentModificationException. Use removeAll/removeIf or iterate over a copy instead."
+  },
+  {
+    "id": "kotlin-d4-13",
+    "language": "kotlin",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "What is the key semantic difference between `Nothing` and `Unit` in Kotlin?",
+    "options": [
+      "Nothing has no instances and marks code that never returns; Unit has exactly one instance",
+      "Both are singletons returned by void functions",
+      "Unit has no instances; Nothing has exactly one instance",
+      "Nothing is a Java alias for void; Unit is its boxed form"
+    ],
+    "answer": 0,
+    "explanation": "Unit is a type with a single instance, returned by functions that 'return nothing meaningful'. Nothing has no instances and is the return type of functions that never return normally (e.g. throw or infinite loop); it's a subtype of every type."
+  },
+  {
+    "id": "kotlin-d4-14",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "val a: Int? = 1000\nval b: Int? = 1000\nval c: Int? = 100\nval d: Int? = 100\nprintln(\"${a === b} ${c === d}\")",
+    "options": ["false true", "true true", "false false", "true false"],
+    "answer": 0,
+    "explanation": "Nullable Int? values are boxed to java.lang.Integer. The JVM Integer cache reuses identical objects for values in [-128, 127], so c and d are the same instance (true), while 1000 is outside the cache, giving distinct objects (false)."
+  },
+  {
+    "id": "kotlin-d4-15",
+    "language": "kotlin",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Complete the code so values are grouped into a Map<Boolean, List<Int>> by even/odd in one call.",
+    "code": "val nums = listOf(1, 2, 3, 4, 5)\nval grouped = nums.____ { it % 2 == 0 }\nprintln(grouped[true])",
+    "options": ["groupBy", "partition", "associateBy", "filter"],
+    "answer": 0,
+    "explanation": "groupBy returns a Map keyed by the lambda's result, so grouped[true] is the list of even numbers. partition returns a Pair of lists (not a Map indexable by Boolean), and associateBy would overwrite keys."
+  },
+  {
+    "id": "kotlin-d4-16",
+    "language": "kotlin",
+    "type": "true-false",
+    "difficulty": 4,
+    "prompt": "In Kotlin, calling a suspend function requires either another suspend function or a coroutine builder; you cannot invoke it directly from ordinary non-suspending code.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "suspend functions can only be called from a coroutine or another suspend function, because the compiler needs a Continuation. Ordinary code must use a builder like launch/runBlocking to enter a coroutine first."
+  }
+]

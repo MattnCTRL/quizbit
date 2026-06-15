@@ -1,0 +1,250 @@
+[
+  {
+    "id": "typescript-d3-01",
+    "language": "typescript",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What is the key difference between `unknown` and `any` in TypeScript?",
+    "options": [
+      "`unknown` requires a type check or assertion before you can use the value, while `any` allows any operation with no checks",
+      "`unknown` and `any` are identical aliases",
+      "`any` is checked at runtime, while `unknown` is checked only at compile time",
+      "`unknown` can only hold primitive types, while `any` can hold objects"
+    ],
+    "answer": 0,
+    "explanation": "`unknown` is the type-safe counterpart of `any`: you must narrow it (via a check or assertion) before performing operations, whereas `any` disables all type checking."
+  },
+  {
+    "id": "typescript-d3-02",
+    "language": "typescript",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "enum Color { Red, Green = 5, Blue }\nconsole.log(Color.Red, Color.Green, Color.Blue);",
+    "options": [
+      "0 5 6",
+      "0 1 2",
+      "0 5 2",
+      "1 5 6"
+    ],
+    "answer": 0,
+    "explanation": "Numeric enums auto-increment. Red defaults to 0; Green is explicitly 5; Blue continues from Green at 6."
+  },
+  {
+    "id": "typescript-d3-03",
+    "language": "typescript",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the utility type so `T` has all properties of `User` made optional.",
+    "code": "interface User { id: number; name: string; }\ntype Draft = ____<User>;",
+    "options": [
+      "Partial",
+      "Required",
+      "Readonly",
+      "Pick"
+    ],
+    "answer": 0,
+    "explanation": "`Partial<T>` maps every property of T to be optional. `Required` does the opposite, and `Readonly`/`Pick` serve different purposes."
+  },
+  {
+    "id": "typescript-d3-04",
+    "language": "typescript",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What is logged?",
+    "code": "const arr = [3, 1, 10, 2];\narr.sort();\nconsole.log(arr.join(','));",
+    "options": [
+      "1,10,2,3",
+      "1,2,3,10",
+      "10,3,2,1",
+      "3,1,10,2"
+    ],
+    "answer": 0,
+    "explanation": "Array.prototype.sort with no comparator converts elements to strings and sorts lexicographically, so \"10\" comes before \"2\". TypeScript does not change this runtime behavior."
+  },
+  {
+    "id": "typescript-d3-05",
+    "language": "typescript",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "TypeScript interfaces and type information are erased at compile time and do not exist at runtime.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "TypeScript performs type erasure: interfaces and type aliases produce no JavaScript output and cannot be inspected at runtime."
+  },
+  {
+    "id": "typescript-d3-06",
+    "language": "typescript",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "function len(x: string | null) {\n  if (typeof x === 'object') {\n    return 0;\n  }\n  return x.length;\n}\nconsole.log(len(null));",
+    "options": [
+      "0",
+      "TypeError: cannot read length of null",
+      "null",
+      "undefined"
+    ],
+    "answer": 0,
+    "explanation": "A historic JavaScript quirk makes `typeof null === 'object'`, so the guard catches null and returns 0. TypeScript also uses this to narrow x to string in the final return."
+  },
+  {
+    "id": "typescript-d3-07",
+    "language": "typescript",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What does the `as const` assertion do to `const point = { x: 1, y: 2 } as const`?",
+    "options": [
+      "Makes all properties deeply readonly and infers literal types (x: 1, y: 2) instead of number",
+      "Freezes the object at runtime via Object.freeze",
+      "Converts the object into a tuple",
+      "Has no effect on objects, only on arrays"
+    ],
+    "answer": 0,
+    "explanation": "`as const` produces a readonly type with literal property types; it is purely a compile-time assertion and does not call Object.freeze at runtime."
+  },
+  {
+    "id": "typescript-d3-08",
+    "language": "typescript",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "type A = { a: number };\ntype B = { b: string };\nconst x: A & B = { a: 1, b: 'hi' };\nconsole.log(Object.keys(x).length);",
+    "options": [
+      "2",
+      "1",
+      "0",
+      "Compile error: A & B is never"
+    ],
+    "answer": 0,
+    "explanation": "An intersection of two object types requires both sets of properties, so x has keys a and b, giving length 2."
+  },
+  {
+    "id": "typescript-d3-09",
+    "language": "typescript",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the type guard so it narrows `value` to `string`.",
+    "code": "function isString(value: unknown): value ____ string {\n  return typeof value === 'string';\n}",
+    "options": [
+      "is",
+      "as",
+      "extends",
+      "===",
+      "keyof"
+    ],
+    "answer": 0,
+    "explanation": "A user-defined type guard uses the `value is Type` predicate syntax in the return type so callers get narrowing."
+  },
+  {
+    "id": "typescript-d3-10",
+    "language": "typescript",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "The interface merge here causes a compile error. What is the problem?",
+    "code": "interface Box { value: number; }\ninterface Box { value: string; }\nconst b: Box = { value: 1 };",
+    "options": [
+      "Declaration merging requires identical types for shared properties; `value` is declared as both number and string, which conflicts",
+      "You cannot declare two interfaces with the same name at all",
+      "Interfaces cannot have a property named `value`",
+      "The object literal must use `new Box()`"
+    ],
+    "answer": 0,
+    "explanation": "TypeScript merges same-named interfaces, but a shared property declared with conflicting types (number vs string) produces a compile error."
+  },
+  {
+    "id": "typescript-d3-11",
+    "language": "typescript",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "function f(a: number, b?: number) {\n  return a + (b ?? 10);\n}\nconsole.log(f(5), f(5, 0));",
+    "options": [
+      "15 5",
+      "15 15",
+      "5 5",
+      "NaN 5"
+    ],
+    "answer": 0,
+    "explanation": "When b is omitted it is undefined so `b ?? 10` yields 10 (5+10=15). When b is 0, nullish coalescing keeps 0 (5+0=5) because ?? only replaces null/undefined."
+  },
+  {
+    "id": "typescript-d3-12",
+    "language": "typescript",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "Given `type T = keyof { a: 1; b: 2 }`, what is the type of T?",
+    "options": [
+      "\"a\" | \"b\"",
+      "1 | 2",
+      "string",
+      "{ a: 1; b: 2 }"
+    ],
+    "answer": 0,
+    "explanation": "The `keyof` operator produces a union of the object's property names as literal string types, here \"a\" | \"b\", not the values."
+  },
+  {
+    "id": "typescript-d3-13",
+    "language": "typescript",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "const tuple: [number, ...string[]] = [1, 'a', 'b'];\nconsole.log(tuple.length, tuple[1]);",
+    "options": [
+      "3 a",
+      "2 a",
+      "3 b",
+      "1 a"
+    ],
+    "answer": 0,
+    "explanation": "This is a tuple with a leading number followed by a rest of strings. At runtime it is just the array [1,'a','b'], so length is 3 and index 1 is 'a'."
+  },
+  {
+    "id": "typescript-d3-14",
+    "language": "typescript",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "The non-null assertion operator `!` (e.g. `value!`) removes null/undefined from a type at compile time but performs no runtime check.",
+    "options": [
+      "True",
+      "False"
+    ],
+    "answer": 0,
+    "explanation": "`!` is a compile-time assertion that tells the type checker a value is not null/undefined; it emits no runtime guard, so it can still be null at runtime."
+  },
+  {
+    "id": "typescript-d3-15",
+    "language": "typescript",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the mapped type so every property of T becomes a getter-style readonly property.",
+    "code": "type Frozen<T> = {\n  ____ [K in keyof T]: T[K];\n};",
+    "options": [
+      "readonly",
+      "const",
+      "static",
+      "final"
+    ],
+    "answer": 0,
+    "explanation": "Mapped types use the `readonly` modifier before the index signature to make each mapped property readonly. JavaScript/TypeScript has no `const`/`final` property modifier here."
+  },
+  {
+    "id": "typescript-d3-16",
+    "language": "typescript",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This generic function fails to compile. What is the fix?",
+    "code": "function longest<T>(a: T, b: T): T {\n  return a.length >= b.length ? a : b;\n}",
+    "options": [
+      "Constrain the type parameter with `<T extends { length: number }>` so `.length` is known to exist",
+      "Change the return type to `number`",
+      "Replace `>=` with `>` because lengths cannot be equal",
+      "Remove the generic and use `any` for both parameters"
+    ],
+    "answer": 0,
+    "explanation": "Without a constraint, T has no known members, so accessing `.length` is an error. Adding `T extends { length: number }` tells TypeScript every T has a numeric length."
+  }
+]

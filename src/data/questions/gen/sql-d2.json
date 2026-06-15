@@ -1,0 +1,172 @@
+[
+  {
+    "id": "sql-d2-01",
+    "language": "sql",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "Which clause is used to filter rows BEFORE any grouping or aggregation occurs?",
+    "options": ["WHERE", "HAVING", "GROUP BY", "ORDER BY"],
+    "answer": 0,
+    "explanation": "WHERE filters individual rows before grouping. HAVING filters groups after aggregation, so it cannot replace WHERE for pre-grouping row filtering."
+  },
+  {
+    "id": "sql-d2-02",
+    "language": "sql",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What value does this query return?",
+    "code": "SELECT COUNT(*)\nFROM (VALUES (1), (2), (NULL), (4)) AS t(n);",
+    "options": ["4", "3", "1", "NULL"],
+    "answer": 0,
+    "explanation": "COUNT(*) counts every row regardless of NULLs, so all 4 rows are counted. COUNT(n) would return 3 because it skips NULLs."
+  },
+  {
+    "id": "sql-d2-03",
+    "language": "sql",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the query so it returns only customers whose city is not specified.",
+    "code": "SELECT name\nFROM customers\nWHERE city ____;",
+    "options": ["IS NULL", "= NULL", "== NULL", "IS NOT NULL"],
+    "answer": 0,
+    "explanation": "NULL comparisons must use IS NULL; = NULL always yields unknown and matches no rows. IS NOT NULL would return the opposite set."
+  },
+  {
+    "id": "sql-d2-04",
+    "language": "sql",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "The ORDER BY clause sorts results in ascending order by default when no direction is specified.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "ORDER BY defaults to ASC (ascending). You must write DESC explicitly to sort in descending order."
+  },
+  {
+    "id": "sql-d2-05",
+    "language": "sql",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What string does this query return?",
+    "code": "SELECT UPPER('quiz') || '-' || LOWER('BIT');",
+    "options": ["QUIZ-bit", "quiz-BIT", "QUIZ-BIT", "Quiz-Bit"],
+    "answer": 0,
+    "explanation": "UPPER('quiz') gives 'QUIZ', LOWER('BIT') gives 'bit', and || concatenates them with '-' between, producing 'QUIZ-bit'."
+  },
+  {
+    "id": "sql-d2-06",
+    "language": "sql",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "Which keyword removes duplicate rows from a SELECT result set?",
+    "options": ["DISTINCT", "UNIQUE", "DEDUPE", "ONLY"],
+    "answer": 0,
+    "explanation": "SELECT DISTINCT eliminates duplicate rows. UNIQUE is a column constraint, not a SELECT modifier."
+  },
+  {
+    "id": "sql-d2-07",
+    "language": "sql",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This query should count orders per customer, but it errors. What is the problem?",
+    "code": "SELECT customer_id, name, COUNT(*)\nFROM orders\nGROUP BY customer_id;",
+    "options": ["name appears in SELECT but is not in GROUP BY or an aggregate", "COUNT(*) cannot be used with GROUP BY", "GROUP BY must come before FROM", "customer_id cannot be grouped"],
+    "answer": 0,
+    "explanation": "Every non-aggregated column in the SELECT list must appear in GROUP BY. Since name is neither grouped nor aggregated, the query is invalid in standard SQL."
+  },
+  {
+    "id": "sql-d2-08",
+    "language": "sql",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the query to return rows where price is between 10 and 20 inclusive.",
+    "code": "SELECT *\nFROM products\nWHERE price ____ 10 AND 20;",
+    "options": ["BETWEEN", "IN", "LIKE", "WITHIN"],
+    "answer": 0,
+    "explanation": "BETWEEN 10 AND 20 matches values from 10 to 20 inclusive. IN expects a list of discrete values, not a range."
+  },
+  {
+    "id": "sql-d2-09",
+    "language": "sql",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "How many rows does this query return?",
+    "code": "SELECT n\nFROM (VALUES (5), (5), (7), (7), (7)) AS t(n)\nGROUP BY n;",
+    "options": ["2", "5", "3", "1"],
+    "answer": 0,
+    "explanation": "GROUP BY n collapses rows into one row per distinct value. There are two distinct values (5 and 7), so 2 rows are returned."
+  },
+  {
+    "id": "sql-d2-10",
+    "language": "sql",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "What does an INNER JOIN return?",
+    "options": ["Only rows with matching values in both tables", "All rows from the left table plus matches", "All rows from both tables", "Only rows that have no match"],
+    "answer": 0,
+    "explanation": "An INNER JOIN returns only rows where the join condition matches in both tables. Returning all left rows describes a LEFT JOIN."
+  },
+  {
+    "id": "sql-d2-11",
+    "language": "sql",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the pattern match to find names starting with 'A'.",
+    "code": "SELECT name\nFROM users\nWHERE name LIKE '____';",
+    "options": ["A%", "%A", "A_", "*A"],
+    "answer": 0,
+    "explanation": "In LIKE, % matches any sequence of characters, so 'A%' matches any name beginning with A. '%A' would match names ending in A instead."
+  },
+  {
+    "id": "sql-d2-12",
+    "language": "sql",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this query return?",
+    "code": "SELECT COALESCE(NULL, NULL, 'fallback', 'extra');",
+    "options": ["fallback", "NULL", "extra", "fallback,extra"],
+    "answer": 0,
+    "explanation": "COALESCE returns the first non-NULL argument from left to right. The first two are NULL, so it returns 'fallback'."
+  },
+  {
+    "id": "sql-d2-13",
+    "language": "sql",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "The HAVING clause can reference aggregate functions like COUNT(*), but the WHERE clause cannot.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "WHERE is evaluated before aggregation, so it cannot use aggregate functions. HAVING runs after grouping and is specifically designed to filter on aggregates."
+  },
+  {
+    "id": "sql-d2-14",
+    "language": "sql",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This statement is meant to update only employee 7's salary but updates every row. What is the bug?",
+    "code": "UPDATE employees\nSET salary = 50000;",
+    "options": ["The WHERE clause is missing, so every row is updated", "SET cannot assign a numeric literal", "UPDATE requires a JOIN to filter rows", "salary must be wrapped in quotes"],
+    "answer": 0,
+    "explanation": "Without a WHERE clause, UPDATE modifies every row in the table. Adding 'WHERE id = 7' restricts the change to the intended employee."
+  },
+  {
+    "id": "sql-d2-15",
+    "language": "sql",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "Which aggregate function returns the total sum of a numeric column?",
+    "options": ["SUM", "TOTAL", "ADD", "COUNT"],
+    "answer": 0,
+    "explanation": "SUM adds all non-NULL values in a column. COUNT returns the number of rows, not their total."
+  },
+  {
+    "id": "sql-d2-16",
+    "language": "sql",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this query return?",
+    "code": "SELECT 10 / 4;",
+    "options": ["2", "2.5", "3", "2.50"],
+    "answer": 0,
+    "explanation": "Dividing two integers performs integer division in standard SQL, truncating the result to 2. To get 2.5 you would need a decimal operand like 10.0 / 4."
+  }
+]

@@ -1,0 +1,183 @@
+[
+  {
+    "id": "php-d2-01",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "<?php\necho strtoupper(\"hello\") . \" \" . strlen(\"world\");",
+    "options": ["hello 5", "HELLO 5", "HELLO WORLD", "HELLO 4"],
+    "answer": 1,
+    "explanation": "strtoupper(\"hello\") yields \"HELLO\" and strlen(\"world\") is 5, concatenated with a space to give \"HELLO 5\"."
+  },
+  {
+    "id": "php-d2-02",
+    "language": "php",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the code so it prints the number of elements in the array.",
+    "code": "<?php\n$a = [10, 20, 30];\necho ____($a);",
+    "options": ["count", "size", "length", "len"],
+    "answer": 0,
+    "explanation": "count() returns the number of elements in an array; PHP has no size(), length(), or len() function for arrays."
+  },
+  {
+    "id": "php-d2-03",
+    "language": "php",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "In PHP, the == operator considers the string \"0\" and the integer 0 to be equal.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "The loose equality operator == performs type juggling, so \"0\" == 0 is true; the strict === operator would return false."
+  },
+  {
+    "id": "php-d2-04",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "<?php\n$x = 5;\n$y = 2;\necho $x % $y;",
+    "options": ["2.5", "2", "1", "0"],
+    "answer": 2,
+    "explanation": "The % operator returns the integer remainder of 5 divided by 2, which is 1."
+  },
+  {
+    "id": "php-d2-05",
+    "language": "php",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "Which function joins array elements into a single string with a separator?",
+    "options": ["explode()", "implode()", "split()", "join_array()"],
+    "answer": 1,
+    "explanation": "implode() glues array elements into a string using a separator; explode() does the reverse, splitting a string into an array."
+  },
+  {
+    "id": "php-d2-06",
+    "language": "php",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This code should print \"Hi Sam\" but does not. What is the bug?",
+    "code": "<?php\n$name = \"Sam\";\necho 'Hi $name';",
+    "options": [
+      "echo cannot output strings",
+      "The variable must be written as {name}",
+      "Single quotes do not interpolate variables, so it prints \"Hi $name\" literally",
+      "Concatenation requires the + operator"
+    ],
+    "answer": 2,
+    "explanation": "Single-quoted strings in PHP do not parse variables; using double quotes (\"Hi $name\") would interpolate $name to produce \"Hi Sam\"."
+  },
+  {
+    "id": "php-d2-07",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "<?php\n$nums = [3, 1, 2];\nsort($nums);\necho implode(\",\", $nums);",
+    "options": ["3,1,2", "1,2,3", "3,2,1", "1,3,2"],
+    "answer": 1,
+    "explanation": "sort() reorders the array in ascending order in place, so $nums becomes [1, 2, 3] and implode joins it as \"1,2,3\"."
+  },
+  {
+    "id": "php-d2-08",
+    "language": "php",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the loop so it prints 0 1 2 3 4.",
+    "code": "<?php\nfor ($i = 0; $i ____ 5; $i++) {\n  echo $i;\n}",
+    "options": ["<=", "<", "==", "!="],
+    "answer": 1,
+    "explanation": "Using $i < 5 runs the loop for i = 0 through 4; <= 5 would also include 5, and == or != would not iterate as intended."
+  },
+  {
+    "id": "php-d2-09",
+    "language": "php",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "What is the correct way to start a single-line comment in PHP?",
+    "options": ["<!-- comment -->", "** comment", "// comment", "/* only multi-line */"],
+    "answer": 2,
+    "explanation": "PHP supports // for single-line comments (and also #). <!-- --> is HTML, ** is not a PHP comment, and /* */ is a multi-line comment."
+  },
+  {
+    "id": "php-d2-10",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "<?php\n$s = \"PHP is fun\";\necho str_replace(\"fun\", \"great\", $s);",
+    "options": ["PHP is fun", "PHP is great", "great is fun", "PHP great fun"],
+    "answer": 1,
+    "explanation": "str_replace replaces every occurrence of \"fun\" with \"great\", producing \"PHP is great\"."
+  },
+  {
+    "id": "php-d2-11",
+    "language": "php",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This snippet should append 4 to the array, but it is wrong. What is the bug?",
+    "code": "<?php\n$arr = [1, 2, 3];\n$arr->push(4);\nprint_r($arr);",
+    "options": [
+      "print_r cannot display arrays",
+      "Arrays must be declared with array() keyword",
+      "PHP arrays are not objects; use $arr[] = 4; instead",
+      "The value 4 must be a string"
+    ],
+    "answer": 2,
+    "explanation": "PHP arrays have no push() method via ->; you append with $arr[] = 4; or array_push($arr, 4)."
+  },
+  {
+    "id": "php-d2-12",
+    "language": "php",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "Which operator is used for string concatenation in PHP?",
+    "options": ["+", ".", "&", "++"],
+    "answer": 1,
+    "explanation": "PHP uses the dot (.) for concatenation; + is numeric addition and would attempt to add the values rather than join them."
+  },
+  {
+    "id": "php-d2-13",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "<?php\n$age = 20;\nif ($age >= 18) {\n  echo \"adult\";\n} else {\n  echo \"minor\";\n}",
+    "options": ["minor", "adult", "20", "true"],
+    "answer": 1,
+    "explanation": "Since 20 >= 18 is true, the if branch runs and prints \"adult\"."
+  },
+  {
+    "id": "php-d2-14",
+    "language": "php",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the code so it splits the string on commas into an array.",
+    "code": "<?php\n$parts = ____(\",\", \"a,b,c\");\necho implode(\"\", $parts);",
+    "options": ["implode", "explode", "join", "str_split"],
+    "answer": 1,
+    "explanation": "explode(\",\", \"a,b,c\") splits the string into [\"a\",\"b\",\"c\"], which implode then joins as \"abc\"."
+  },
+  {
+    "id": "php-d2-15",
+    "language": "php",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "In PHP, variable names are case-sensitive, so $Name and $name refer to different variables.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "PHP variable names are case-sensitive, so $Name and $name are two distinct variables (note that function names are not case-sensitive)."
+  },
+  {
+    "id": "php-d2-16",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "<?php\n$fruit = [\"a\" => \"apple\", \"b\" => \"banana\"];\necho $fruit[\"b\"];",
+    "options": ["apple", "banana", "b", "1"],
+    "answer": 1,
+    "explanation": "Accessing the associative array with key \"b\" returns its value \"banana\"."
+  }
+]

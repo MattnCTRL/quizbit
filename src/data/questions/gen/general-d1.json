@@ -1,0 +1,168 @@
+[
+  {
+    "id": "general-d1-01",
+    "language": "general",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "What does an algorithm refer to in computer science?",
+    "options": ["A step-by-step procedure for solving a problem", "A type of computer hardware", "A programming language", "A unit of memory"],
+    "answer": 0,
+    "explanation": "An algorithm is a finite, well-defined sequence of steps that solves a problem or performs a computation; it is independent of any particular hardware or language."
+  },
+  {
+    "id": "general-d1-02",
+    "language": "general",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which data structure follows Last-In, First-Out (LIFO) ordering?",
+    "options": ["Stack", "Queue", "Array", "Tree"],
+    "answer": 0,
+    "explanation": "A stack adds and removes elements from the same end, so the last item pushed is the first one popped. A queue, by contrast, is First-In, First-Out."
+  },
+  {
+    "id": "general-d1-03",
+    "language": "general",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "A bit can hold only one of two values: 0 or 1.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "A bit is the smallest unit of digital information and is binary, holding exactly one of two states, 0 or 1."
+  },
+  {
+    "id": "general-d1-04",
+    "language": "general",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "How many bits are in one byte?",
+    "options": ["8", "4", "16", "1024"],
+    "answer": 0,
+    "explanation": "By standard convention, one byte consists of 8 bits, which can represent 256 distinct values."
+  },
+  {
+    "id": "general-d1-05",
+    "language": "general",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "What is the binary number 101 equal to in decimal?",
+    "options": ["5", "3", "101", "7"],
+    "answer": 0,
+    "explanation": "Binary 101 = 1x4 + 0x2 + 1x1 = 5 in decimal."
+  },
+  {
+    "id": "general-d1-06",
+    "language": "general",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "In most programming languages, array indexing starts at 0.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Zero-based indexing is the norm in languages like C, Java, Python, and JavaScript, so the first element is at index 0."
+  },
+  {
+    "id": "general-d1-07",
+    "language": "general",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "What does CPU stand for?",
+    "options": ["Central Processing Unit", "Computer Personal Unit", "Central Program Utility", "Core Processing Underway"],
+    "answer": 0,
+    "explanation": "CPU stands for Central Processing Unit, the component that executes instructions and performs the bulk of a computer's calculations."
+  },
+  {
+    "id": "general-d1-08",
+    "language": "general",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the pseudocode so the loop runs while the condition holds.",
+    "code": "____ count < 10:\n    print(count)\n    count = count + 1",
+    "options": ["while", "until", "repeat", "foreach"],
+    "answer": 0,
+    "explanation": "A while loop repeats its body as long as the given condition is true, which matches looping while count is less than 10."
+  },
+  {
+    "id": "general-d1-09",
+    "language": "general",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the statement about a function that calls itself.",
+    "code": "A function that calls ____ is called recursive.",
+    "options": ["itself", "another function", "the main program", "a loop"],
+    "answer": 0,
+    "explanation": "Recursion is defined by a function invoking itself, typically with a smaller input until a base case is reached."
+  },
+  {
+    "id": "general-d1-10",
+    "language": "general",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the Big-O notation describing constant time.",
+    "code": "An operation that always takes the same time regardless of input size is O(____).",
+    "options": ["1", "n", "log n", "n^2"],
+    "answer": 0,
+    "explanation": "O(1) denotes constant time: the running time does not grow with input size. O(n) would mean it grows linearly."
+  },
+  {
+    "id": "general-d1-11",
+    "language": "general",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "In object-oriented programming, what is an object?",
+    "options": ["An instance of a class", "A reserved keyword", "A type of loop", "A network protocol"],
+    "answer": 0,
+    "explanation": "A class defines a blueprint, and an object is a concrete instance of that class holding its own data."
+  },
+  {
+    "id": "general-d1-12",
+    "language": "general",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "RAM (main memory) typically loses its contents when the computer is powered off.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "RAM is volatile memory, so its contents are lost when power is removed; persistent data must be saved to storage like a disk or SSD."
+  },
+  {
+    "id": "general-d1-13",
+    "language": "general",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This pseudocode should count from 1 to 5, but it loops forever. What is the bug?",
+    "code": "i = 1\nwhile i <= 5:\n    print(i)",
+    "options": ["i is never incremented inside the loop", "The loop should start at 0", "print cannot be inside a loop", "The condition should use < instead of <="],
+    "answer": 0,
+    "explanation": "Because i is never increased, the condition i <= 5 stays true forever; adding i = i + 1 inside the loop fixes it."
+  },
+  {
+    "id": "general-d1-14",
+    "language": "general",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "An if statement should print 'positive' only when x is greater than 0. What is wrong here?",
+    "code": "if x > 0:\nprint('positive')",
+    "options": ["The print line is not indented inside the if block", "The comparison should be x >= 0", "Strings must use double quotes", "if statements cannot use >"],
+    "answer": 0,
+    "explanation": "In block-indented pseudocode the body of the if must be indented; an unindented print is not part of the conditional and breaks the structure."
+  },
+  {
+    "id": "general-d1-15",
+    "language": "general",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This code swaps two variables but ends with both equal. What is the bug?",
+    "code": "a = 3\nb = 7\na = b\nb = a",
+    "options": ["The original value of a is overwritten before it is saved", "b should be assigned first", "You cannot assign variables twice", "The values should be strings"],
+    "answer": 0,
+    "explanation": "After a = b, the original a (3) is lost, so b = a just copies 7 back; a correct swap needs a temporary variable to preserve the old value."
+  },
+  {
+    "id": "general-d1-16",
+    "language": "general",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "What is the primary purpose of a compiler?",
+    "options": ["To translate source code into machine code", "To connect to the internet", "To store files permanently", "To draw graphics on screen"],
+    "answer": 0,
+    "explanation": "A compiler translates human-readable source code into machine code (or another lower-level form) that the computer can execute."
+  }
+]

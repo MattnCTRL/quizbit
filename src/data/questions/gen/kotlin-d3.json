@@ -1,0 +1,198 @@
+[
+  {
+    "id": "kotlin-d3-01",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "val list = listOf(1, 2, 3, 4)\nval result = list.fold(0) { acc, n -> acc + n * 2 }\nprintln(result)",
+    "options": ["20", "10", "16", "0"],
+    "answer": 0,
+    "explanation": "fold starts at 0 and adds each element doubled: 2+4+6+8 = 20."
+  },
+  {
+    "id": "kotlin-d3-02",
+    "language": "kotlin",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What is the difference between the `?.let` and `?:` operators in Kotlin?",
+    "options": [
+      "`?.let` runs a block only on a non-null value; `?:` provides a fallback when the value is null",
+      "Both do the same thing and are interchangeable",
+      "`?.let` provides a default value; `?:` runs a block on null",
+      "`?.let` throws if the value is null; `?:` ignores nulls"
+    ],
+    "answer": 0,
+    "explanation": "Safe-call let executes its lambda only when the receiver is non-null, while the Elvis operator `?:` supplies a value for the null case."
+  },
+  {
+    "id": "kotlin-d3-03",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "val s = \"hello\"\nval r = s.map { it.uppercaseChar() }.joinToString(\"\")\nprintln(r)",
+    "options": ["HELLO", "[H, E, L, L, O]", "hello", "Hello"],
+    "answer": 0,
+    "explanation": "map produces a List<Char> of uppercase chars and joinToString(\"\") concatenates them without separators, giving \"HELLO\"."
+  },
+  {
+    "id": "kotlin-d3-04",
+    "language": "kotlin",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the code so it returns null instead of throwing when the string is not a number.",
+    "code": "val n: Int? = \"abc\".____()\nprintln(n)",
+    "options": ["toIntOrNull", "toInt", "parseInt", "toIntSafe"],
+    "answer": 0,
+    "explanation": "toIntOrNull() returns null on a non-numeric string, whereas toInt() throws NumberFormatException."
+  },
+  {
+    "id": "kotlin-d3-05",
+    "language": "kotlin",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "In Kotlin, a `data class` automatically generates equals(), hashCode(), toString(), and copy() based on the properties declared in the primary constructor.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "A data class derives these members from the primary-constructor properties; properties declared in the body are excluded from them."
+  },
+  {
+    "id": "kotlin-d3-06",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "val seq = sequenceOf(1, 2, 3, 4, 5)\n    .filter { it % 2 == 1 }\n    .map { it * it }\n    .first()\nprintln(seq)",
+    "options": ["1", "9", "25", "[1, 9, 25]"],
+    "answer": 0,
+    "explanation": "Sequences are lazy: only the first odd number (1) flows through filter and map (1*1) before first() short-circuits, yielding 1."
+  },
+  {
+    "id": "kotlin-d3-07",
+    "language": "kotlin",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This code should print each element, but it has a bug. What is wrong?",
+    "code": "val nums = listOf(1, 2, 3)\nval doubled = nums.map { it * 2 }\n    .forEach { println(it) }\nprintln(doubled.size)",
+    "options": [
+      "forEach returns Unit, so doubled is Unit and has no `size` property",
+      "map cannot be chained with forEach",
+      "println(it) inside forEach is invalid syntax",
+      "listOf creates an immutable list so map fails"
+    ],
+    "answer": 0,
+    "explanation": "forEach returns Unit, so `doubled` is Unit and accessing `.size` does not compile; you would call .size on the map result instead."
+  },
+  {
+    "id": "kotlin-d3-08",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "val map = mapOf(\"a\" to 1, \"b\" to 2)\nval v = map.getOrDefault(\"c\", 0)\nprintln(v)",
+    "options": ["0", "null", "Exception", "2"],
+    "answer": 0,
+    "explanation": "Key \"c\" is absent, so getOrDefault returns the supplied default of 0."
+  },
+  {
+    "id": "kotlin-d3-09",
+    "language": "kotlin",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the code so `square` is computed only once and only when first accessed.",
+    "code": "val square: Int by ____ {\n    println(\"computing\")\n    4 * 4\n}\nprintln(square)\nprintln(square)",
+    "options": ["lazy", "lateinit", "Delegates.observable", "by lazy"],
+    "answer": 0,
+    "explanation": "The `by lazy { }` delegate computes the value on first access and caches it; \"computing\" prints once even though square is read twice."
+  },
+  {
+    "id": "kotlin-d3-10",
+    "language": "kotlin",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What does the `apply` scope function return?",
+    "options": [
+      "The receiver object itself",
+      "The result of the lambda's last expression",
+      "Unit always",
+      "A nullable copy of the receiver"
+    ],
+    "answer": 0,
+    "explanation": "apply runs the block with the object as `this` and returns that same object, which is why it is commonly used for configuration."
+  },
+  {
+    "id": "kotlin-d3-11",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "val a = listOf(1, 2, 3)\nval b = listOf(3, 4, 5)\nprintln((a + b).distinct())",
+    "options": ["[1, 2, 3, 4, 5]", "[1, 2, 3, 3, 4, 5]", "[3]", "[1, 2, 4, 5]"],
+    "answer": 0,
+    "explanation": "+ concatenates the lists to [1,2,3,3,4,5], then distinct() removes duplicates while preserving first-seen order, giving [1, 2, 3, 4, 5]."
+  },
+  {
+    "id": "kotlin-d3-12",
+    "language": "kotlin",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This `when` is meant to be exhaustive over the sealed class but the compiler reports an error. What is the actual problem?",
+    "code": "sealed class Shape\nclass Circle : Shape()\nclass Square : Shape()\n\nfun area(s: Shape): String = when (s) {\n    is Circle -> \"circle\"\n}",
+    "options": [
+      "The when is not exhaustive: the Square branch is missing",
+      "Sealed classes cannot be used in when expressions",
+      "`is Circle` should be `s is Circle`",
+      "area must return Unit, not String"
+    ],
+    "answer": 0,
+    "explanation": "A `when` used as an expression over a sealed type must cover all subtypes; without a Square branch (or else) it fails to compile."
+  },
+  {
+    "id": "kotlin-d3-13",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "val x: Int = 10\nval y = x.takeIf { it > 5 } ?: -1\nval z = x.takeIf { it > 50 } ?: -1\nprintln(\"$y $z\")",
+    "options": ["10 -1", "-1 10", "10 10", "-1 -1"],
+    "answer": 0,
+    "explanation": "takeIf returns the value when the predicate is true, else null; x>5 yields 10, x>50 yields null so the Elvis fallback gives -1."
+  },
+  {
+    "id": "kotlin-d3-14",
+    "language": "kotlin",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "In Kotlin, the expression `0.1 + 0.2 == 0.3` using Double values evaluates to true.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "Like other IEEE-754 doubles, 0.1 + 0.2 yields 0.30000000000000004, so the equality is false."
+  },
+  {
+    "id": "kotlin-d3-15",
+    "language": "kotlin",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the code so it groups the words by their length.",
+    "code": "val words = listOf(\"hi\", \"by\", \"cat\", \"dog\")\nval g = words.____ { it.length }\nprintln(g)",
+    "options": ["groupBy", "associateBy", "partition", "sortedBy"],
+    "answer": 0,
+    "explanation": "groupBy builds a Map<Int, List<String>> keyed by length, collecting all matching words; associateBy would keep only one value per key."
+  },
+  {
+    "id": "kotlin-d3-16",
+    "language": "kotlin",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What is the result type of `listOf(1, 2, 3).flatMap { listOf(it, it) }`?",
+    "options": [
+      "List<Int> equal to [1, 1, 2, 2, 3, 3]",
+      "List<List<Int>> equal to [[1,1],[2,2],[3,3]]",
+      "List<Int> equal to [1, 2, 3]",
+      "Set<Int> equal to {1, 2, 3}"
+    ],
+    "answer": 0,
+    "explanation": "flatMap maps each element to a list and then flattens the results into a single List<Int>: [1, 1, 2, 2, 3, 3]."
+  }
+]

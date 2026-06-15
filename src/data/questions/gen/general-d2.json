@@ -1,0 +1,172 @@
+[
+  {
+    "id": "general-d2-01",
+    "language": "general",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "Which data structure follows the Last-In, First-Out (LIFO) principle?",
+    "options": ["Stack", "Queue", "Linked list", "Binary tree"],
+    "answer": 0,
+    "explanation": "A stack removes the most recently added element first (LIFO). A queue, by contrast, is First-In, First-Out (FIFO)."
+  },
+  {
+    "id": "general-d2-02",
+    "language": "general",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "What is the time complexity of accessing an element by index in an array?",
+    "options": ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+    "answer": 0,
+    "explanation": "Arrays store elements in contiguous memory, so an index maps directly to an address, giving constant-time O(1) access."
+  },
+  {
+    "id": "general-d2-03",
+    "language": "general",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "In object-oriented programming, what does 'encapsulation' primarily refer to?",
+    "options": ["Bundling data and the methods that operate on it, hiding internal state", "Creating a new class from an existing one", "Allowing one method name to behave differently for different types", "Splitting a program into separate files"],
+    "answer": 0,
+    "explanation": "Encapsulation groups data with its behavior and restricts direct external access to internal state. Inheritance and polymorphism are the other concepts described by the distractors."
+  },
+  {
+    "id": "general-d2-04",
+    "language": "general",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "What does the binary number 1010 equal in decimal?",
+    "options": ["10", "8", "12", "20"],
+    "answer": 0,
+    "explanation": "1010 in binary is 1*8 + 0*4 + 1*2 + 0*1 = 8 + 2 = 10."
+  },
+  {
+    "id": "general-d2-05",
+    "language": "general",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "Using integer division and modulo, what does this evaluate to?",
+    "code": "result = 17 % 5\nprint(result)",
+    "options": ["2", "3", "5", "0"],
+    "answer": 0,
+    "explanation": "The modulo operator returns the remainder. 17 divided by 5 is 3 with a remainder of 2, so 17 % 5 is 2."
+  },
+  {
+    "id": "general-d2-06",
+    "language": "general",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "This pseudocode loop runs. What is the final value printed for total?",
+    "code": "total = 0\nfor i from 1 to 4:\n    total = total + i\nprint(total)",
+    "options": ["10", "4", "6", "24"],
+    "answer": 0,
+    "explanation": "The loop adds 1 + 2 + 3 + 4, which sums to 10."
+  },
+  {
+    "id": "general-d2-07",
+    "language": "general",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "Given a stack, what is printed after these operations?",
+    "code": "push(3)\npush(7)\npush(9)\npop()\nprint(peek())",
+    "options": ["7", "9", "3", "empty"],
+    "answer": 0,
+    "explanation": "After pushing 3, 7, 9 the top is 9. pop() removes 9, leaving 7 on top, so peek() returns 7."
+  },
+  {
+    "id": "general-d2-08",
+    "language": "general",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "Evaluate this boolean expression. What is the result?",
+    "code": "a = true\nb = false\nresult = a AND (NOT b)\nprint(result)",
+    "options": ["true", "false", "null", "error"],
+    "answer": 0,
+    "explanation": "NOT b is true (since b is false), and a AND true is true because a is also true."
+  },
+  {
+    "id": "general-d2-09",
+    "language": "general",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the Git command that saves staged changes to the repository history.",
+    "code": "git ____ -m \"Add login feature\"",
+    "options": ["commit", "push", "add", "stage"],
+    "answer": 0,
+    "explanation": "git commit records staged changes to history with a message. git push uploads commits to a remote, and git add stages changes."
+  },
+  {
+    "id": "general-d2-10",
+    "language": "general",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the SQL clause used to keep only rows matching a condition.",
+    "code": "SELECT name FROM users ____ age > 18;",
+    "options": ["WHERE", "HAVING", "FILTER", "WHEN"],
+    "answer": 0,
+    "explanation": "WHERE filters rows before grouping. HAVING filters after aggregation/grouping and is not correct for this simple row condition."
+  },
+  {
+    "id": "general-d2-11",
+    "language": "general",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the recursive base case so the factorial function terminates.",
+    "code": "function factorial(n):\n    if n ____ 0:\n        return 1\n    return n * factorial(n - 1)",
+    "options": ["==", ">", "!=", "<"],
+    "answer": 0,
+    "explanation": "The base case must stop recursion when n reaches 0, so it checks if n == 0 and returns 1. Other operators would loop incorrectly or never terminate."
+  },
+  {
+    "id": "general-d2-12",
+    "language": "general",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This loop is meant to print numbers 1 through 5, but it has a bug. What is wrong?",
+    "code": "i = 1\nwhile i < 5:\n    print(i)\n    i = i + 1",
+    "options": ["The condition should be i <= 5; it stops at 4 and never prints 5", "The variable i should start at 0", "print(i) should come after i = i + 1", "while should be replaced with if"],
+    "answer": 0,
+    "explanation": "With i < 5, the loop exits when i becomes 5, so 5 is never printed. Using i <= 5 includes 5 in the output."
+  },
+  {
+    "id": "general-d2-13",
+    "language": "general",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This function should return the larger of two numbers, but it is incorrect. What is the bug?",
+    "code": "function maxOf(a, b):\n    if a > b:\n        return b\n    else:\n        return a",
+    "options": ["The return values are swapped; it returns the smaller number", "It should use >= instead of >", "The parameters a and b are in the wrong order", "It is missing a return statement"],
+    "answer": 0,
+    "explanation": "When a > b it should return a, but the code returns b, so it actually returns the smaller value. The returns are reversed."
+  },
+  {
+    "id": "general-d2-14",
+    "language": "general",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This code reads from an array of length 4. What problem will it cause?",
+    "code": "arr = [10, 20, 30, 40]\nfor i from 0 to 4:\n    print(arr[i])",
+    "options": ["An out-of-bounds access at index 4, since valid indices are 0 to 3", "It prints the array in reverse order", "It skips the first element", "It prints each element twice"],
+    "answer": 0,
+    "explanation": "A 4-element array has indices 0 through 3. Looping to 4 inclusive accesses arr[4], which is out of bounds."
+  },
+  {
+    "id": "general-d2-15",
+    "language": "general",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "In a FIFO queue, the element added first is the element removed first.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "FIFO stands for First-In, First-Out, so the earliest-added element is removed first, like people waiting in a line."
+  },
+  {
+    "id": "general-d2-16",
+    "language": "general",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "Binary search requires the input array to be sorted to work correctly.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Binary search repeatedly halves the search range by comparing against the middle element, which only works if the data is sorted."
+  }
+]

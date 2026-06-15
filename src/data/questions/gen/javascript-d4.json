@@ -1,0 +1,199 @@
+[
+  {
+    "id": "javascript-d4-01",
+    "language": "javascript",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "console.log([1, 2, 3, 4].reduce((a, b) => a + b));",
+    "options": ["10", "0", "NaN", "TypeError"],
+    "answer": 0,
+    "explanation": "With no initial value, reduce uses the first element as the accumulator and iterates over the rest, summing 1+2+3+4 = 10."
+  },
+  {
+    "id": "javascript-d4-02",
+    "language": "javascript",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What is logged?",
+    "code": "console.log(typeof NaN, NaN === NaN, [NaN].includes(NaN));",
+    "options": ["number false true", "NaN false false", "number true true", "number false false"],
+    "answer": 0,
+    "explanation": "typeof NaN is 'number', NaN === NaN is false per IEEE-754, but Array.includes uses SameValueZero which treats NaN as equal to itself, so it returns true."
+  },
+  {
+    "id": "javascript-d4-03",
+    "language": "javascript",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "const obj = { a: 1 };\nconst p = new Proxy(obj, {\n  get: (t, k) => k in t ? t[k] : 42\n});\nconsole.log(p.a, p.b);",
+    "options": ["1 42", "1 undefined", "undefined 42", "TypeError"],
+    "answer": 0,
+    "explanation": "The Proxy get trap returns the target value when the key exists (p.a is 1) and the fallback 42 when it does not (p.b is 42)."
+  },
+  {
+    "id": "javascript-d4-04",
+    "language": "javascript",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What is the output order?",
+    "code": "console.log('A');\nsetTimeout(() => console.log('B'), 0);\nPromise.resolve().then(() => console.log('C'));\nconsole.log('D');",
+    "options": ["A D C B", "A D B C", "A B C D", "A C D B"],
+    "answer": 0,
+    "explanation": "Synchronous code logs A and D first. Microtasks (the resolved promise) run before macrotasks (setTimeout), so C comes before B."
+  },
+  {
+    "id": "javascript-d4-05",
+    "language": "javascript",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "console.log(0.1 + 0.2 === 0.3);\nconsole.log((0.1 + 0.2).toFixed(2) === '0.30');",
+    "options": ["false true", "true true", "false false", "true false"],
+    "answer": 0,
+    "explanation": "Floating-point rounding makes 0.1+0.2 equal 0.30000000000000004, so the strict comparison is false, but toFixed(2) rounds to '0.30', making the second comparison true."
+  },
+  {
+    "id": "javascript-d4-06",
+    "language": "javascript",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "What is the key difference between Object.freeze() and Object.seal()?",
+    "options": [
+      "freeze prevents adding, removing, AND changing properties; seal prevents adding/removing but allows changing existing values",
+      "seal prevents all changes; freeze only blocks new properties",
+      "They are identical aliases for the same operation",
+      "freeze works on arrays only; seal works on plain objects only"
+    ],
+    "answer": 0,
+    "explanation": "Object.freeze makes existing properties non-writable and non-configurable, so values cannot change. Object.seal only marks properties non-configurable, so existing writable values can still be reassigned."
+  },
+  {
+    "id": "javascript-d4-07",
+    "language": "javascript",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "const a = [1, 2, 3];\nconst b = a;\nb.push(4);\nconsole.log(a.length, a === b);",
+    "options": ["4 true", "3 true", "4 false", "3 false"],
+    "answer": 0,
+    "explanation": "b is a reference to the same array as a, not a copy. Pushing through b mutates the shared array, so a.length is 4 and a === b is true."
+  },
+  {
+    "id": "javascript-d4-08",
+    "language": "javascript",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Complete the code so it removes duplicate values from the array.",
+    "code": "const nums = [1, 1, 2, 3, 3];\nconst unique = [...new ____(nums)];\nconsole.log(unique); // [1, 2, 3]",
+    "options": ["Set", "Map", "Array", "WeakSet"],
+    "answer": 0,
+    "explanation": "A Set stores only unique values; spreading it back into an array yields deduplicated elements. WeakSet only accepts objects and is not iterable for spreading."
+  },
+  {
+    "id": "javascript-d4-09",
+    "language": "javascript",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Complete the code so an async function pauses for a resolved promise's value.",
+    "code": "async function getValue() {\n  const v = ____ Promise.resolve(7);\n  return v * 2;\n}",
+    "options": ["await", "yield", "async", "return"],
+    "answer": 0,
+    "explanation": "Inside an async function, await unwraps the resolved promise to its value (7) so v * 2 is 14. yield is for generators, not async unwrapping."
+  },
+  {
+    "id": "javascript-d4-10",
+    "language": "javascript",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Complete the code to safely read a deeply nested property, returning undefined if any link is missing.",
+    "code": "const config = { db: null };\nconst host = config.db____host;\nconsole.log(host); // undefined",
+    "options": ["?.", "&&.", "??.", "!."],
+    "answer": 0,
+    "explanation": "Optional chaining (?.) short-circuits to undefined when the left side is null or undefined, avoiding a TypeError when reading .host of null."
+  },
+  {
+    "id": "javascript-d4-11",
+    "language": "javascript",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This code intends to log 0, 1, 2 after one second. What is the bug?",
+    "code": "for (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 1000);\n}",
+    "options": [
+      "var is function-scoped, so all callbacks share one i and log 3, 3, 3; use let instead",
+      "setTimeout cannot take an arrow function as its first argument",
+      "The delay must be 0 for the callbacks to fire",
+      "console.log inside setTimeout never executes"
+    ],
+    "answer": 0,
+    "explanation": "var creates a single function-scoped binding shared by every callback. By the time the timers fire, i is 3, so it logs 3, 3, 3. Using let gives each iteration its own block-scoped i."
+  },
+  {
+    "id": "javascript-d4-12",
+    "language": "javascript",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This method loses its 'this' when used as a callback. What fix makes it work?",
+    "code": "class Counter {\n  count = 0;\n  increment() { this.count++; }\n}\nconst c = new Counter();\n[1].forEach(c.increment);",
+    "options": [
+      "Define increment as an arrow function field, or pass c.increment.bind(c)",
+      "Replace forEach with a for-of loop on the class",
+      "Make count a static property",
+      "Call c.increment() with parentheses inside forEach's first argument"
+    ],
+    "answer": 0,
+    "explanation": "Passing c.increment detaches it from the instance, so this is undefined (strict mode in class bodies) when called. Binding it or using an arrow-function class field preserves this."
+  },
+  {
+    "id": "javascript-d4-13",
+    "language": "javascript",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This comparison sort produces wrong numeric order. What is the bug?",
+    "code": "const arr = [10, 1, 2, 21];\nconsole.log(arr.sort());\n// expected: [1, 2, 10, 21]",
+    "options": [
+      "sort converts elements to strings and compares lexicographically; pass (a, b) => a - b",
+      "sort does not mutate the array, so the result is empty",
+      "Numbers cannot be sorted without first calling map",
+      "sort throws on arrays with more than three elements"
+    ],
+    "answer": 0,
+    "explanation": "With no comparator, sort coerces elements to strings and orders them lexicographically, yielding [1, 10, 2, 21]. Supplying (a, b) => a - b gives correct numeric order."
+  },
+  {
+    "id": "javascript-d4-14",
+    "language": "javascript",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "What does the spread of generators and the for...of protocol both rely on?",
+    "options": [
+      "The object implementing Symbol.iterator returning an iterator with a next() method",
+      "The object having a numeric length property",
+      "The object being an instance of Array",
+      "The object defining a toString method"
+    ],
+    "answer": 0,
+    "explanation": "Spread and for...of use the iterable protocol: they call the object's Symbol.iterator method to obtain an iterator whose next() yields {value, done}. Array-likes need length but are not iterable without this."
+  },
+  {
+    "id": "javascript-d4-15",
+    "language": "javascript",
+    "type": "true-false",
+    "difficulty": 4,
+    "prompt": "In JavaScript, the expression typeof null === 'object' evaluates to true.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Due to a long-standing bug preserved for backward compatibility, typeof null returns 'object', so the comparison is true."
+  },
+  {
+    "id": "javascript-d4-16",
+    "language": "javascript",
+    "type": "true-false",
+    "difficulty": 4,
+    "prompt": "A WeakMap holds weak references to its keys, so a key with no other references can be garbage-collected.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "WeakMap holds weak references to its keys, so a key becomes eligible for garbage collection once it is otherwise unreachable. Keys must be objects or non-registered symbols; primitives like strings are not allowed."
+  }
+]

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "swift-d1-01",
+    "language": "swift",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which keyword declares a constant whose value cannot be changed in Swift?",
+    "options": ["let", "var", "const", "final"],
+    "answer": 0,
+    "explanation": "let declares an immutable constant; var declares a variable. Swift has no const keyword, and final applies to classes/methods, not value bindings."
+  },
+  {
+    "id": "swift-d1-02",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "let name = \"Swift\"\nprint(\"Hello, \\(name)!\")",
+    "options": ["Hello, Swift!", "Hello, \\(name)!", "Hello, name!", "Hello, !"],
+    "answer": 0,
+    "explanation": "\\(name) is string interpolation, which inserts the value of name, producing \"Hello, Swift!\"."
+  },
+  {
+    "id": "swift-d1-03",
+    "language": "swift",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the code to declare a variable that can be reassigned.",
+    "code": "____ score = 10\nscore = 20",
+    "options": ["var", "let", "mutable", "def"],
+    "answer": 0,
+    "explanation": "var declares a mutable variable. A let constant could not be reassigned, and Swift has no mutable or def keyword."
+  },
+  {
+    "id": "swift-d1-04",
+    "language": "swift",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "In Swift, statements do not require a semicolon at the end of a line.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Swift does not require terminating semicolons; they are only needed to separate multiple statements on one line."
+  },
+  {
+    "id": "swift-d1-05",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "let a = 7\nlet b = 2\nprint(a / b)",
+    "options": ["3", "3.5", "4", "3.0"],
+    "answer": 0,
+    "explanation": "Both operands are integers, so / performs integer division, discarding the fractional part to give 3."
+  },
+  {
+    "id": "swift-d1-06",
+    "language": "swift",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "What type is inferred for the constant in: let x = 3.14?",
+    "options": ["Double", "Float", "Int", "Decimal"],
+    "answer": 0,
+    "explanation": "Swift infers Double for floating-point literals by default, not Float."
+  },
+  {
+    "id": "swift-d1-07",
+    "language": "swift",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the code to define a function named greet.",
+    "code": "____ greet() {\n    print(\"Hi\")\n}",
+    "options": ["func", "function", "def", "fun"],
+    "answer": 0,
+    "explanation": "Swift uses the func keyword to define functions. function, def, and fun are not valid Swift keywords."
+  },
+  {
+    "id": "swift-d1-08",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "let nums = [1, 2, 3]\nprint(nums.count)",
+    "options": ["3", "2", "[1, 2, 3]", "6"],
+    "answer": 0,
+    "explanation": "The count property returns the number of elements in the array, which is 3."
+  },
+  {
+    "id": "swift-d1-09",
+    "language": "swift",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This code fails to compile. What is the bug?",
+    "code": "let total = 5\ntotal = total + 1\nprint(total)",
+    "options": [
+      "total is a let constant and cannot be reassigned",
+      "print cannot take an Int",
+      "Integers cannot be added in Swift",
+      "total must be declared with the Int keyword"
+    ],
+    "answer": 0,
+    "explanation": "total is declared with let, making it immutable, so reassigning it is a compile error. Using var would fix it."
+  },
+  {
+    "id": "swift-d1-10",
+    "language": "swift",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which symbol is used to mark a type as optional in Swift?",
+    "options": ["?", "!", "*", "&"],
+    "answer": 0,
+    "explanation": "A trailing ? (e.g. Int?) declares an optional that may hold a value or nil. The ! is used for force-unwrapping, not declaration."
+  },
+  {
+    "id": "swift-d1-11",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "let flag = true\nprint(!flag)",
+    "options": ["false", "true", "0", "nil"],
+    "answer": 0,
+    "explanation": "The ! operator logically negates the Bool, so !true is false."
+  },
+  {
+    "id": "swift-d1-12",
+    "language": "swift",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the loop so it runs for i equal to 1, 2, and 3.",
+    "code": "for i in 1____3 {\n    print(i)\n}",
+    "options": ["...", "..<", "to", ".."],
+    "answer": 0,
+    "explanation": "The closed range operator ... includes both endpoints, giving 1, 2, 3. The half-open ..< would stop at 2."
+  },
+  {
+    "id": "swift-d1-13",
+    "language": "swift",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This code does not compile. What is wrong?",
+    "code": "var message = \"Hi\"\nmessage = 5",
+    "options": [
+      "message is inferred as String, so assigning an Int is a type error",
+      "var cannot hold a String",
+      "Strings must use single quotes",
+      "5 must be written as \"5\""
+    ],
+    "answer": 0,
+    "explanation": "message is inferred to be of type String from its initial value, and Swift is strongly typed, so assigning an Int is a compile error."
+  },
+  {
+    "id": "swift-d1-14",
+    "language": "swift",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "In Swift, // begins a single-line comment.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Swift uses // for single-line comments and /* ... */ for block comments, like C-family languages."
+  },
+  {
+    "id": "swift-d1-15",
+    "language": "swift",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "What is the result type of the expression 4 > 2 in Swift?",
+    "options": ["Bool", "Int", "String", "Optional"],
+    "answer": 0,
+    "explanation": "Comparison operators like > produce a Bool (true or false), not a numeric value."
+  },
+  {
+    "id": "swift-d1-16",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "let greeting = \"Hello\"\nprint(greeting.count)",
+    "options": ["5", "4", "6", "\"Hello\""],
+    "answer": 0,
+    "explanation": "The count property of a String returns the number of characters, and \"Hello\" has 5 characters."
+  }
+]

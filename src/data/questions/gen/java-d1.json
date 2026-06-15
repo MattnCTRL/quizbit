@@ -1,0 +1,172 @@
+[
+  {
+    "id": "java-d1-01",
+    "language": "java",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which keyword is used to define a constant whose value cannot change after assignment?",
+    "options": ["final", "const", "static", "let"],
+    "answer": 0,
+    "explanation": "In Java, final marks a variable as unchangeable once assigned. const is a reserved word but unused, and let does not exist in Java."
+  },
+  {
+    "id": "java-d1-02",
+    "language": "java",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    System.out.println(3 + 4 + \"5\");\n  }\n}",
+    "options": ["75", "345", "12", "3 + 4 + 5"],
+    "answer": 0,
+    "explanation": "Left to right, 3 + 4 are added as ints to make 7, then concatenated with the String \"5\" to produce \"75\"."
+  },
+  {
+    "id": "java-d1-03",
+    "language": "java",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the line so it declares a whole number variable holding 10.",
+    "code": "____ count = 10;",
+    "options": ["int", "string", "number", "var10"],
+    "answer": 0,
+    "explanation": "int is the primitive type for whole numbers in Java. There is no string (lowercase) or number type."
+  },
+  {
+    "id": "java-d1-04",
+    "language": "java",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "In Java, the boolean type can hold only the values true or false.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Java's boolean primitive has exactly two possible values, true and false. Unlike some languages, numbers like 0 or 1 are not valid boolean values in Java."
+  },
+  {
+    "id": "java-d1-05",
+    "language": "java",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    System.out.println(7 / 2);\n  }\n}",
+    "options": ["3", "3.5", "4", "2"],
+    "answer": 0,
+    "explanation": "Dividing two ints performs integer division, discarding the fractional part, so 7 / 2 evaluates to 3."
+  },
+  {
+    "id": "java-d1-06",
+    "language": "java",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which method is the standard entry point of a Java application?",
+    "options": ["public static void main(String[] args)", "public void start()", "static int main()", "public main(String args)"],
+    "answer": 0,
+    "explanation": "The JVM looks for public static void main(String[] args) as the program's starting point."
+  },
+  {
+    "id": "java-d1-07",
+    "language": "java",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This code fails to compile. What is the problem?",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    System.out.println(\"Hello\")\n  }\n}",
+    "options": ["Missing semicolon after the println call", "println should be capitalized", "main must return an int", "String[] args is invalid"],
+    "answer": 0,
+    "explanation": "The println statement is missing its terminating semicolon, which is required to end an expression statement in Java."
+  },
+  {
+    "id": "java-d1-08",
+    "language": "java",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the line so it prints a value followed by a newline.",
+    "code": "System.out.____(\"Hi\");",
+    "options": ["println", "printline", "writeln", "echo"],
+    "answer": 0,
+    "explanation": "println is the standard method that prints text and then moves to a new line. The others are not real PrintStream methods."
+  },
+  {
+    "id": "java-d1-09",
+    "language": "java",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    boolean b = (5 > 3);\n    System.out.println(b);\n  }\n}",
+    "options": ["true", "false", "1", "5 > 3"],
+    "answer": 0,
+    "explanation": "5 is greater than 3, so the comparison evaluates to the boolean value true, which prints as the lowercase text true."
+  },
+  {
+    "id": "java-d1-10",
+    "language": "java",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which primitive type holds a single character such as 'A'?",
+    "options": ["char", "string", "character", "byte"],
+    "answer": 0,
+    "explanation": "char is the primitive type for a single 16-bit Unicode character, written with single quotes. String holds text but is not a single-character primitive."
+  },
+  {
+    "id": "java-d1-11",
+    "language": "java",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    String s = \"java\";\n    System.out.println(s.length());\n  }\n}",
+    "options": ["4", "3", "5", "java"],
+    "answer": 0,
+    "explanation": "The string \"java\" contains 4 characters, so length() returns 4."
+  },
+  {
+    "id": "java-d1-12",
+    "language": "java",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This code does not compile. What is wrong?",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int x = \"5\";\n    System.out.println(x);\n  }\n}",
+    "options": ["A String cannot be assigned to an int variable", "println cannot print an int", "x must be declared final", "int should be Int"],
+    "answer": 0,
+    "explanation": "\"5\" is a String literal and cannot be assigned to an int without conversion, causing a type-mismatch compile error."
+  },
+  {
+    "id": "java-d1-13",
+    "language": "java",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the loop so it runs while i is less than 3.",
+    "code": "for (int i = 0; ____; i++) {\n  System.out.println(i);\n}",
+    "options": ["i < 3", "i <= 3 stop", "i in 3", "while i < 3"],
+    "answer": 0,
+    "explanation": "The middle part of a for loop is a boolean condition; i < 3 keeps the loop running while i is 0, 1, and 2."
+  },
+  {
+    "id": "java-d1-14",
+    "language": "java",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "In Java, the == operator compares two object references for identity, not their contents.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "For objects, == checks whether two references point to the same object; content equality is done with the equals method."
+  },
+  {
+    "id": "java-d1-15",
+    "language": "java",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "What is the correct way to write a single-line comment in Java?",
+    "options": ["// this is a comment", "# this is a comment", "<!-- this is a comment -->", "** this is a comment"],
+    "answer": 0,
+    "explanation": "Java uses // for single-line comments. # and <!-- --> belong to other languages, and ** is not a comment syntax."
+  },
+  {
+    "id": "java-d1-16",
+    "language": "java",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "public class Main {\n  public static void main(String[] args) {\n    int x = 5;\n    x += 3;\n    System.out.println(x);\n  }\n}",
+    "options": ["8", "53", "5", "3"],
+    "answer": 0,
+    "explanation": "x += 3 is shorthand for x = x + 3, so x becomes 5 + 3, which is 8."
+  }
+]

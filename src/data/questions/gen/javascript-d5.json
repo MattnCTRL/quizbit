@@ -1,0 +1,204 @@
+[
+  {
+    "id": "javascript-d5-01",
+    "language": "javascript",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "console.log(typeof NaN, NaN === NaN, [NaN].includes(NaN), [NaN].indexOf(NaN));",
+    "options": ["number false true -1", "NaN false false -1", "number true true 0", "number false false 0"],
+    "answer": 0,
+    "explanation": "typeof NaN is \"number\"; NaN === NaN is false; Array.includes uses SameValueZero so it finds NaN (true), but indexOf uses strict equality and returns -1."
+  },
+  {
+    "id": "javascript-d5-02",
+    "language": "javascript",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What is logged?",
+    "code": "const obj = { a: 1 };\nObject.defineProperty(obj, 'b', { value: 2, enumerable: false });\nconsole.log(Object.keys(obj).length, JSON.stringify(obj), 'b' in obj);",
+    "options": ["1 {\"a\":1} true", "2 {\"a\":1,\"b\":2} true", "1 {\"a\":1,\"b\":2} false", "2 {\"a\":1} true"],
+    "answer": 0,
+    "explanation": "A non-enumerable property is skipped by Object.keys and JSON.stringify, but the in operator still finds it, so the result is 1, {\"a\":1}, and true."
+  },
+  {
+    "id": "javascript-d5-03",
+    "language": "javascript",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this output?",
+    "code": "console.log(0.1 + 0.2 === 0.3);\nconsole.log((9007199254740992 + 1) === 9007199254740992);\nconsole.log(0 === -0, Object.is(0, -0));",
+    "options": ["false true true false", "false false true false", "true true false true", "false true true true"],
+    "answer": 0,
+    "explanation": "0.1+0.2 has rounding error so it is not 0.3; 2^53+1 cannot be represented so it equals 2^53; 0 === -0 is true but Object.is(0,-0) is false because Object.is distinguishes signed zeros."
+  },
+  {
+    "id": "javascript-d5-04",
+    "language": "javascript",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "In what order are the numbers logged?",
+    "code": "console.log(1);\nsetTimeout(() => console.log(2), 0);\nPromise.resolve().then(() => console.log(3));\nqueueMicrotask(() => console.log(4));\nconsole.log(5);",
+    "options": ["1 5 3 4 2", "1 5 2 3 4", "1 5 4 3 2", "1 2 3 4 5"],
+    "answer": 0,
+    "explanation": "Synchronous code (1, 5) runs first, then all microtasks in FIFO order (3 then 4), and finally the macrotask from setTimeout (2)."
+  },
+  {
+    "id": "javascript-d5-05",
+    "language": "javascript",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What is printed?",
+    "code": "for (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}",
+    "options": ["3 3 3", "0 1 2", "0 0 0", "2 2 2"],
+    "answer": 0,
+    "explanation": "var has function scope, so all three closures share one i. By the time the callbacks run, the loop has finished and i is 3, so it logs 3 three times. (let would log 0 1 2.)"
+  },
+  {
+    "id": "javascript-d5-06",
+    "language": "javascript",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this evaluate and log?",
+    "code": "console.log([] + []);\nconsole.log([] + {});\nconsole.log(typeof (1 / 'x'));",
+    "options": ["(empty), [object Object], number", "0, [object Object], NaN", "(empty), undefined, string", "NaN, [object Object], number"],
+    "answer": 0,
+    "explanation": "[] coerces to the empty string so []+[] is \"\"; []+{} is \"\"+\"[object Object]\"; 1/'x' is NaN whose typeof is still \"number\"."
+  },
+  {
+    "id": "javascript-d5-07",
+    "language": "javascript",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "Which statement about the temporal dead zone (TDZ) is correct?",
+    "options": [
+      "A let/const binding exists but cannot be accessed from the start of its scope until its declaration is evaluated, throwing a ReferenceError if touched.",
+      "The TDZ only applies to const, not let, since const must be initialized at declaration.",
+      "Variables in the TDZ are hoisted and initialized to undefined like var.",
+      "typeof on a TDZ variable safely returns 'undefined' rather than throwing."
+    ],
+    "answer": 0,
+    "explanation": "let and const are hoisted but remain uninitialized in the TDZ; any access (including typeof) before the declaration throws a ReferenceError. var, by contrast, is initialized to undefined."
+  },
+  {
+    "id": "javascript-d5-08",
+    "language": "javascript",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "What is the key difference between WeakMap and Map regarding garbage collection?",
+    "options": [
+      "WeakMap holds keys weakly, so if an object key has no other references it can be garbage-collected and the entry removed; WeakMap is not enumerable.",
+      "WeakMap holds values weakly while keys are strong, so values are collected first.",
+      "WeakMap stores entries in a weak hash so iteration is slower but keys are strongly held.",
+      "There is no GC difference; WeakMap merely lacks a size property for performance."
+    ],
+    "answer": 0,
+    "explanation": "WeakMap keys must be objects and are referenced weakly, allowing collection when no other reference exists; because entries can vanish, WeakMap is non-enumerable and has no size."
+  },
+  {
+    "id": "javascript-d5-09",
+    "language": "javascript",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "What does Object.getPrototypeOf(async function(){}) return?",
+    "options": [
+      "The AsyncFunction prototype object, distinct from Function.prototype",
+      "Function.prototype, identical to a normal function's prototype",
+      "null, since async functions have no prototype chain",
+      "Object.prototype directly"
+    ],
+    "answer": 0,
+    "explanation": "Async functions are instances of the hidden AsyncFunction constructor, so their [[Prototype]] is %AsyncFunction.prototype%, which in turn inherits from Function.prototype but is not equal to it."
+  },
+  {
+    "id": "javascript-d5-10",
+    "language": "javascript",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Complete the code so the proxy intercepts and logs every property read.",
+    "code": "const p = new Proxy({}, {\n  ____(target, prop, receiver) {\n    console.log('read', prop);\n    return Reflect.get(target, prop, receiver);\n  }\n});",
+    "options": ["get", "read", "getProperty", "access"],
+    "answer": 0,
+    "explanation": "The Proxy trap for property reads is named get; it receives (target, property, receiver) and typically forwards to Reflect.get."
+  },
+  {
+    "id": "javascript-d5-11",
+    "language": "javascript",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Complete the generator delegation so that flatten yields 1, 2, 3.",
+    "code": "function* inner() { yield 2; yield 3; }\nfunction* flatten() {\n  yield 1;\n  ____ inner();\n}\nconsole.log([...flatten()]);",
+    "options": ["yield*", "yield", "await", "return"],
+    "answer": 0,
+    "explanation": "yield* delegates to another iterable/iterator, yielding each of its values in turn, so flatten produces 1, 2, 3. A plain yield would yield the generator object itself."
+  },
+  {
+    "id": "javascript-d5-12",
+    "language": "javascript",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Complete the expression so it reliably produces the string tag of value v (e.g. '[object Array]').",
+    "code": "const v = [1, 2];\nconsole.log(Object.prototype.toString.____(v));",
+    "options": ["call", "apply", "bind", "valueOf"],
+    "answer": 0,
+    "explanation": "Object.prototype.toString.call(v) invokes the generic toString with v as this, returning its internal [[Class]]-style tag like '[object Array]'. apply would need an args array; bind returns a function without calling it."
+  },
+  {
+    "id": "javascript-d5-13",
+    "language": "javascript",
+    "type": "find-bug",
+    "difficulty": 5,
+    "prompt": "This helper should return a shallow clone with the same prototype. What is the bug?",
+    "code": "function cloneShallow(obj) {\n  const copy = {};\n  for (const k in obj) {\n    copy[k] = obj[k];\n  }\n  return copy;\n}",
+    "options": [
+      "for...in copies inherited enumerable keys and drops the prototype/non-enumerable props; it does not preserve obj's prototype",
+      "for...in throws a TypeError when obj has a Symbol key",
+      "copy[k] = obj[k] mutates the original obj",
+      "The function returns undefined because copy is block-scoped"
+    ],
+    "answer": 0,
+    "explanation": "for...in walks the prototype chain copying inherited enumerable keys, ignores non-enumerable and Symbol keys, and copy starts from plain {}, so the original prototype is lost. Object.assign(Object.create(Object.getPrototypeOf(obj)), obj) is safer."
+  },
+  {
+    "id": "javascript-d5-14",
+    "language": "javascript",
+    "type": "find-bug",
+    "difficulty": 5,
+    "prompt": "This code intends to compare two arrays for equality. Why does it always log false here?",
+    "code": "const a = [1, 2, 3];\nconst b = [1, 2, 3];\nif (a == b) {\n  console.log('equal');\n} else {\n  console.log(false);\n}",
+    "options": [
+      "== compares object references, not contents; a and b are distinct objects so they are never equal",
+      "Arrays cannot be compared with ==, which throws a TypeError",
+      "== coerces both arrays to '1,2,3' strings, so it should log 'equal' (the code is correct)",
+      "The arrays differ because array literals are frozen and get unique identities"
+    ],
+    "answer": 0,
+    "explanation": "For two objects, == (like ===) checks reference identity, not structural equality. a and b are different array objects, so the comparison is false regardless of contents."
+  },
+  {
+    "id": "javascript-d5-15",
+    "language": "javascript",
+    "type": "find-bug",
+    "difficulty": 5,
+    "prompt": "This async function should run two fetches in parallel and return both results. What is the performance bug?",
+    "code": "async function loadBoth(u1, u2) {\n  const r1 = await fetch(u1);\n  const r2 = await fetch(u2);\n  return [await r1.json(), await r2.json()];\n}",
+    "options": [
+      "The awaits serialize the requests: u2 only starts after u1 resolves, instead of running concurrently",
+      "await r1.json() must come before fetch(u2) or r1 is garbage collected",
+      "fetch cannot be awaited twice, so r2 is always undefined",
+      "Returning an array of promises means the caller receives unresolved promises"
+    ],
+    "answer": 0,
+    "explanation": "Awaiting the first fetch before starting the second makes the requests sequential. Using Promise.all([fetch(u1), fetch(u2)]) (or starting both before awaiting) runs them concurrently."
+  },
+  {
+    "id": "javascript-d5-16",
+    "language": "javascript",
+    "type": "true-false",
+    "difficulty": 5,
+    "prompt": "Calling an arrow function with the new operator throws a TypeError because arrow functions lack a [[Construct]] internal method.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Arrow functions have no [[Construct]] method (and no prototype property), so `new (() => {})()` throws 'TypeError: ... is not a constructor'."
+  }
+]

@@ -1,0 +1,172 @@
+[
+  {
+    "id": "php-d1-01",
+    "language": "php",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which character must every PHP variable name begin with?",
+    "options": ["$", "@", "#", "&"],
+    "answer": 0,
+    "explanation": "In PHP all variables start with a dollar sign, e.g. $name. The other symbols have unrelated or no meaning as variable prefixes."
+  },
+  {
+    "id": "php-d1-02",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "<?php\necho \"Hello, \" . \"World!\";",
+    "options": ["Hello, World!", "Hello,  . World!", "Hello, . World!", "\"Hello, World!\""],
+    "answer": 0,
+    "explanation": "The dot (.) is PHP's string concatenation operator, joining the two strings into \"Hello, World!\"."
+  },
+  {
+    "id": "php-d1-03",
+    "language": "php",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "How does a single-line comment begin in PHP?",
+    "options": ["//", "<!--", "**", "/* only"],
+    "answer": 0,
+    "explanation": "PHP supports // and # for single-line comments. <!-- is HTML, and /* ... */ is a block comment (must be closed)."
+  },
+  {
+    "id": "php-d1-04",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "<?php\n$x = 5;\n$y = 3;\necho $x + $y;",
+    "options": ["8", "53", "$x + $y", "15"],
+    "answer": 0,
+    "explanation": "The + operator adds the two integers, so 5 + 3 outputs 8. Concatenation (53) would require the dot operator instead."
+  },
+  {
+    "id": "php-d1-05",
+    "language": "php",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the code so it outputs text to the page.",
+    "code": "<?php\n____ \"Quizbit\";",
+    "options": ["echo", "print()", "console.log", "write"],
+    "answer": 0,
+    "explanation": "echo is the standard PHP construct for outputting text. console.log is JavaScript, and write is not a PHP output keyword."
+  },
+  {
+    "id": "php-d1-06",
+    "language": "php",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "In PHP, every statement must end with a semicolon (;).",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "PHP requires a semicolon to terminate each statement (the closing ?> can omit the final one), making this true."
+  },
+  {
+    "id": "php-d1-07",
+    "language": "php",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This code fails to output anything. What is the bug?",
+    "code": "<?php\nname = \"PHP\";\necho name;",
+    "options": ["Variables need a $ prefix, e.g. $name", "echo should be print", "Strings need single quotes", "The semicolons are wrong"],
+    "answer": 0,
+    "explanation": "PHP variables must start with $, so it should be $name = \"PHP\"; and echo $name;. Without the $, it is a parse error."
+  },
+  {
+    "id": "php-d1-08",
+    "language": "php",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the tag that opens a block of PHP code.",
+    "code": "____ php\necho \"Hi\";\n?>",
+    "options": ["<?", "<%", "{{", "<php>"],
+    "answer": 0,
+    "explanation": "PHP code blocks open with <?php (here <? followed by php) and close with ?>. The other delimiters belong to other languages or templating systems."
+  },
+  {
+    "id": "php-d1-09",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "<?php\n$name = \"Sam\";\necho \"Hi $name\";",
+    "options": ["Hi Sam", "Hi $name", "Hi", "$name"],
+    "answer": 0,
+    "explanation": "Double-quoted strings interpolate variables, so $name is replaced with its value Sam, printing \"Hi Sam\"."
+  },
+  {
+    "id": "php-d1-10",
+    "language": "php",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which keyword defines a function in PHP?",
+    "options": ["function", "func", "def", "fn"],
+    "answer": 0,
+    "explanation": "Named functions are declared with the function keyword. fn defines arrow functions only, while func and def are not PHP keywords."
+  },
+  {
+    "id": "php-d1-11",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "<?php\necho 10 % 3;",
+    "options": ["1", "3", "0", "3.33"],
+    "answer": 0,
+    "explanation": "The % operator returns the remainder of division. 10 divided by 3 leaves a remainder of 1."
+  },
+  {
+    "id": "php-d1-12",
+    "language": "php",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the line so it stores a list of three colors.",
+    "code": "<?php\n$colors = ____(\"red\", \"green\", \"blue\");",
+    "options": ["array", "list", "vector", "set"],
+    "answer": 0,
+    "explanation": "array() creates an array in PHP (the short syntax [] also works). list, vector, and set are not array constructors here."
+  },
+  {
+    "id": "php-d1-13",
+    "language": "php",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "PHP variable names are case-sensitive, so $age and $Age refer to different variables.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Variable names in PHP are case-sensitive, so $age and $Age are two distinct variables."
+  },
+  {
+    "id": "php-d1-14",
+    "language": "php",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This code produces a parse error. What is wrong?",
+    "code": "<?php\necho \"Total: \" 42;",
+    "options": ["Missing . concatenation operator before 42", "echo is misspelled", "42 must be quoted", "Missing semicolon"],
+    "answer": 0,
+    "explanation": "To join a string and a value you need the concatenation operator: echo \"Total: \" . 42;. Without the dot it is a syntax error."
+  },
+  {
+    "id": "php-d1-15",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "<?php\n$a = 4;\n$a += 6;\necho $a;",
+    "options": ["10", "46", "4", "6"],
+    "answer": 0,
+    "explanation": "The += operator adds 6 to $a (4) and reassigns it, so $a becomes 10."
+  },
+  {
+    "id": "php-d1-16",
+    "language": "php",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which is the boolean true literal in PHP?",
+    "options": ["true", "yes", "\"true\"", "on"],
+    "answer": 0,
+    "explanation": "The boolean literal is the keyword true (case-insensitive, so TRUE works too). yes and on are not PHP keywords, and \"true\" is a string, not a boolean."
+  }
+]

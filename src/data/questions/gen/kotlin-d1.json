@@ -1,0 +1,181 @@
+[
+  {
+    "id": "kotlin-d1-01",
+    "language": "kotlin",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which keyword declares a read-only (immutable) variable in Kotlin?",
+    "options": ["val", "var", "let", "const"],
+    "answer": 0,
+    "explanation": "val declares a read-only variable that cannot be reassigned. var declares a mutable variable, and const is a modifier used only with compile-time constants."
+  },
+  {
+    "id": "kotlin-d1-02",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "fun main() {\n    val name = \"Kotlin\"\n    println(\"Hello, $name!\")\n}",
+    "options": ["Hello, Kotlin!", "Hello, $name!", "Hello, name!", "Hello, !"],
+    "answer": 0,
+    "explanation": "String templates substitute the value of name using $name, producing \"Hello, Kotlin!\"."
+  },
+  {
+    "id": "kotlin-d1-03",
+    "language": "kotlin",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the function declaration so it returns an Int.",
+    "code": "fun add(a: Int, b: Int): ____ {\n    return a + b\n}",
+    "options": ["Int", "int", "Integer", "Number"],
+    "answer": 0,
+    "explanation": "Kotlin's integer type is written Int (capitalized). There is no lowercase int type as in Java."
+  },
+  {
+    "id": "kotlin-d1-04",
+    "language": "kotlin",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "In Kotlin, every line of code must end with a semicolon.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "Semicolons are optional in Kotlin; line breaks terminate statements, so trailing semicolons are not required."
+  },
+  {
+    "id": "kotlin-d1-05",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "fun main() {\n    val x = 5\n    val y = 3\n    println(x + y)\n}",
+    "options": ["8", "53", "5 + 3", "x + y"],
+    "answer": 0,
+    "explanation": "Both x and y are integers, so x + y evaluates to 8 and println prints the number."
+  },
+  {
+    "id": "kotlin-d1-06",
+    "language": "kotlin",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "What is the entry point function of a Kotlin program?",
+    "options": ["main", "start", "run", "init"],
+    "answer": 0,
+    "explanation": "A Kotlin application begins execution in the function named main. start, run, and init are not entry points."
+  },
+  {
+    "id": "kotlin-d1-07",
+    "language": "kotlin",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This code fails to compile. What is the problem?",
+    "code": "fun main() {\n    val count = 10\n    count = 20\n    println(count)\n}",
+    "options": [
+      "count is a val and cannot be reassigned",
+      "println cannot print an Int",
+      "main must take a parameter",
+      "10 and 20 must be wrapped in quotes"
+    ],
+    "answer": 0,
+    "explanation": "val declares a read-only variable, so reassigning count = 20 is a compile error. Using var instead would fix it."
+  },
+  {
+    "id": "kotlin-d1-08",
+    "language": "kotlin",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the line so it prints text to standard output.",
+    "code": "fun main() {\n    ____(\"Quizbit\")\n}",
+    "options": ["println", "console.log", "echo", "printf"],
+    "answer": 0,
+    "explanation": "println is Kotlin's standard function for printing a line to the console. console.log is JavaScript, and echo/printf are not Kotlin's standard output calls."
+  },
+  {
+    "id": "kotlin-d1-09",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "fun main() {\n    val text = \"Kotlin\"\n    println(text.length)\n}",
+    "options": ["6", "5", "\"Kotlin\"", "Kotlin"],
+    "answer": 0,
+    "explanation": "The string \"Kotlin\" has 6 characters, and the length property returns that count."
+  },
+  {
+    "id": "kotlin-d1-10",
+    "language": "kotlin",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which type would Kotlin infer for `val pi = 3.14`?",
+    "options": ["Double", "Int", "Float", "String"],
+    "answer": 0,
+    "explanation": "A floating-point literal like 3.14 defaults to Double in Kotlin. A Float would require an f suffix, such as 3.14f."
+  },
+  {
+    "id": "kotlin-d1-11",
+    "language": "kotlin",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "In Kotlin, you must explicitly write the type of every variable; type inference is not allowed.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "Kotlin supports type inference, so the compiler can deduce a variable's type from its initializer, as in val n = 5."
+  },
+  {
+    "id": "kotlin-d1-12",
+    "language": "kotlin",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the keyword used to declare a mutable variable.",
+    "code": "fun main() {\n    ____ score = 0\n    score = score + 10\n    println(score)\n}",
+    "options": ["var", "val", "let", "mut"],
+    "answer": 0,
+    "explanation": "var declares a mutable variable that can be reassigned. val would make score read-only and reassignment would fail."
+  },
+  {
+    "id": "kotlin-d1-13",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "fun main() {\n    val a = \"Quiz\"\n    val b = \"bit\"\n    println(a + b)\n}",
+    "options": ["Quizbit", "Quiz bit", "Quiz+bit", "ab"],
+    "answer": 0,
+    "explanation": "The + operator concatenates the two strings directly with no space, producing \"Quizbit\"."
+  },
+  {
+    "id": "kotlin-d1-14",
+    "language": "kotlin",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which symbol is used for single-line comments in Kotlin?",
+    "options": ["//", "#", "<!--", "--"],
+    "answer": 0,
+    "explanation": "Kotlin uses // for single-line comments, the same as Java and C. # and <!-- are used in other languages."
+  },
+  {
+    "id": "kotlin-d1-15",
+    "language": "kotlin",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This function declaration has a syntax error. What is wrong?",
+    "code": "function greet() {\n    println(\"Hi\")\n}",
+    "options": [
+      "Kotlin uses 'fun', not 'function', to declare a function",
+      "println should be print",
+      "The function body needs a return statement",
+      "greet must take an argument"
+    ],
+    "answer": 0,
+    "explanation": "Kotlin declares functions with the keyword fun, not function. The correct form is fun greet() { ... }."
+  },
+  {
+    "id": "kotlin-d1-16",
+    "language": "kotlin",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "A variable declared with val cannot be reassigned to a different value after initialization.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "A val is read-only: once initialized, the reference cannot be reassigned. Attempting to assign it a new value is a compile error, unlike a var."
+  }
+]

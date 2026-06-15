@@ -1,0 +1,199 @@
+[
+  {
+    "id": "ruby-d5-01",
+    "language": "ruby",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "a = [1, 2, 3]\nb = a\nb += [4]\np a",
+    "options": ["[1, 2, 3]", "[1, 2, 3, 4]", "[4]", "[[1, 2, 3], 4]"],
+    "answer": 0,
+    "explanation": "`b += [4]` is `b = b + [4]`, which builds a new array and rebinds `b`; it never mutates the object `a` references, so `a` stays [1, 2, 3]. Using `b << 4` or `b.concat` would have mutated it."
+  },
+  {
+    "id": "ruby-d5-02",
+    "language": "ruby",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "def m\n  return 1 ensure return 2\nend\np m",
+    "options": ["2", "1", "nil", "raises LocalJumpError"],
+    "answer": 0,
+    "explanation": "A `return` inside an `ensure` clause overrides any pending return (or exception) from the body, so the method returns 2. Returning from `ensure` is generally discouraged precisely because it silently swallows the original result."
+  },
+  {
+    "id": "ruby-d5-03",
+    "language": "ruby",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "h = Hash.new([])\nh[:a] << 1\nh[:b] << 2\np h",
+    "options": ["{}", "{:a=>[1], :b=>[2]}", "{:a=>[1, 2], :b=>[1, 2]}", "{:a=>[1, 2]}"],
+    "answer": 0,
+    "explanation": "The default value is a single shared array object returned for missing keys, but `<<` mutates that default in place without ever storing a key. No key is assigned, so the hash stays empty (while the shared default now holds [1, 2]). `Hash.new { |h,k| h[k] = [] }` would assign keys."
+  },
+  {
+    "id": "ruby-d5-04",
+    "language": "ruby",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Complete the chain so it returns [2, 4, 6] without hanging on the infinite range.",
+    "code": "p (1..Float::INFINITY).____.select(&:even?).first(3)",
+    "options": ["lazy", "to_a", "each", "force"],
+    "answer": 0,
+    "explanation": "`lazy` returns a lazy enumerator so `select` produces values on demand and `first(3)` pulls only enough to yield [2, 4, 6]. Calling `to_a` or `each` on the infinite range would hang trying to materialize it."
+  },
+  {
+    "id": "ruby-d5-05",
+    "language": "ruby",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "In Ruby's method lookup, when a class includes a module and also prepends another module, what is the ancestor search order for an instance method call?",
+    "options": [
+      "prepended module, then the class, then included module, then superclass",
+      "the class, then prepended module, then included module, then superclass",
+      "included module, then prepended module, then the class, then superclass",
+      "the class, then included module, then prepended module, then superclass"
+    ],
+    "answer": 0,
+    "explanation": "Prepended modules are inserted before the class in the ancestor chain, while included modules go after the class but before its superclass. So the order is: prepended, class, included, superclass."
+  },
+  {
+    "id": "ruby-d5-06",
+    "language": "ruby",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "x = \"hello\".freeze\ny = \"hello\".freeze\np x.equal?(y)",
+    "options": ["true", "false", "raises FrozenError", "nil"],
+    "answer": 0,
+    "explanation": "Since Ruby 2.1, identical frozen string literals are deduplicated (interned) so that `\"hello\".freeze` returns the same shared object, making `equal?` (identity comparison) return true."
+  },
+  {
+    "id": "ruby-d5-07",
+    "language": "ruby",
+    "type": "true-false",
+    "difficulty": 5,
+    "prompt": "In Ruby, `Comparable` mixin methods like `<` and `between?` are implemented in terms of the `<=>` (spaceship) operator, so defining only `<=>` gives a class all comparison operators.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Including `Comparable` and defining `<=>` provides `<`, `<=`, `==`, `>`, `>=`, `between?`, and `clamp`, all derived from the sign of the spaceship result."
+  },
+  {
+    "id": "ruby-d5-08",
+    "language": "ruby",
+    "type": "find-bug",
+    "difficulty": 5,
+    "prompt": "This memoization is meant to cache an expensive lookup, but it recomputes every time for some values. What is the bug?",
+    "code": "def flag\n  @flag ||= compute_flag\nend\n\ndef compute_flag\n  false\nend",
+    "options": [
+      "When compute_flag returns false or nil, ||= keeps re-evaluating it because the cached value is falsey",
+      "@flag must be declared in initialize or it raises NameError",
+      "||= cannot be used with instance variables",
+      "compute_flag is called before it is defined, causing a NoMethodError"
+    ],
+    "answer": 0,
+    "explanation": "`@flag ||= compute_flag` only caches truthy results; because `false`/`nil` are falsey, the right side runs on every call. The fix is `@flag = compute_flag unless defined?(@flag)` or to use a sentinel."
+  },
+  {
+    "id": "ruby-d5-09",
+    "language": "ruby",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "def gen\n  yield 1\n  yield 2\nend\nr = gen { |x| x * 10 }\np r",
+    "options": ["20", "nil", "[10, 20]", "10"],
+    "answer": 0,
+    "explanation": "Each `yield` evaluates to the block's return value, and a method returns its last expression. The last statement is `yield 2`, which runs the block as `2 * 10` = 20, so `gen` returns 20."
+  },
+  {
+    "id": "ruby-d5-10",
+    "language": "ruby",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Complete the call so that `define_method` can capture `i` correctly for each generated method.",
+    "code": "class Foo\n  (1..3).each do |i|\n    define_method(\"m#{i}\") ____\n  end\nend\np Foo.new.m2",
+    "options": ["{ i }", "{ |i| i }", "do; i; end rescue", "(i)"],
+    "answer": 0,
+    "explanation": "`define_method` takes a block that becomes the method body and closes over `i` from the surrounding `each`, so `{ i }` captures the per-iteration value (2 for m2). A block parameter `|i|` would instead shadow it with the method's own argument."
+  },
+  {
+    "id": "ruby-d5-11",
+    "language": "ruby",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "Why does this expression return 0 instead of 6?",
+    "code": "[1, 2, 3].each_with_object(0) { |n, acc| acc + n }",
+    "options": [
+      "each_with_object returns the original memo object and integers are immutable, so acc + n is discarded",
+      "each_with_object only iterates the first element",
+      "the block arguments are swapped, so n is always 0",
+      "each_with_object requires an explicit return inside the block"
+    ],
+    "answer": 0,
+    "explanation": "`each_with_object` always returns the same memo object you passed in; since integers are immutable, `acc + n` makes a new integer that is thrown away each iteration, leaving the original 0. `inject(0, :+)` (which uses the block's return value) would give 6."
+  },
+  {
+    "id": "ruby-d5-12",
+    "language": "ruby",
+    "type": "find-bug",
+    "difficulty": 5,
+    "prompt": "This method is supposed to return a copy with one element changed, leaving the caller's array untouched, but it mutates the caller's array. Which line is the bug?",
+    "code": "def replace_first(arr, val)\n  copy = arr.dup\n  copy[0][0] = val\n  copy\nend\n\nreplace_first([[9], [8]], 1)",
+    "options": [
+      "dup is a shallow copy, so copy[0] is the same inner array as arr[0] and gets mutated",
+      "dup raises on nested arrays and should be clone",
+      "copy[0][0] = val is a syntax error",
+      "arr.dup returns nil for arrays of arrays"
+    ],
+    "answer": 0,
+    "explanation": "`dup` (and `clone`) make only a shallow copy; the outer array is new but its elements are the same object references, so mutating `copy[0]` mutates `arr[0]` too. A deep copy (e.g. `Marshal.load(Marshal.dump(arr))`) avoids this."
+  },
+  {
+    "id": "ruby-d5-13",
+    "language": "ruby",
+    "type": "true-false",
+    "difficulty": 5,
+    "prompt": "In Ruby, `proc { return }` called from inside a method body will return from that enclosing method, whereas `lambda { return }` only returns from the lambda itself.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Procs use non-local return tied to their defining method, so a `return` propagates out of the enclosing method (raising LocalJumpError if that method has already returned). Lambdas treat `return` as a local method-like return, exiting only the lambda."
+  },
+  {
+    "id": "ruby-d5-14",
+    "language": "ruby",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Complete the line so the singleton method is defined only on this specific object, not on all Strings.",
+    "code": "s = \"hi\"\n____\n  def shout\n    upcase + \"!\"\n  end\nend\np s.shout",
+    "options": ["def s.singleton_methods_block; end; class << s", "class << s", "def s.class", "module s"],
+    "answer": 1,
+    "explanation": "`class << s` opens the singleton (eigenclass) of object `s`, so methods defined there exist only on `s`. Defining them on `String` directly would add the method to every string."
+  },
+  {
+    "id": "ruby-d5-15",
+    "language": "ruby",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "p 0.1 + 0.2 == 0.3\np (0.1 + 0.2).round(2) == 0.3",
+    "options": ["false then true", "true then true", "false then false", "true then false"],
+    "answer": 0,
+    "explanation": "IEEE-754 double rounding makes 0.1 + 0.2 equal 0.30000000000000004, so the first comparison is false; rounding to 2 decimals yields exactly the float nearest 0.3, matching the literal 0.3, so the second is true."
+  },
+  {
+    "id": "ruby-d5-16",
+    "language": "ruby",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "What is the key semantic difference between `Object#dup` and `Object#clone` in Ruby?",
+    "options": [
+      "clone copies the frozen state and the singleton class, while dup does not copy frozen state or singleton methods",
+      "dup performs a deep copy while clone performs a shallow copy",
+      "clone is for arrays only, dup is for all objects",
+      "dup copies instance variables but clone does not"
+    ],
+    "answer": 0,
+    "explanation": "`clone` preserves the original's frozen status and copies its singleton class (singleton methods), whereas `dup` produces an unfrozen copy and drops singleton methods. Both make a shallow copy of instance variables."
+  }
+]

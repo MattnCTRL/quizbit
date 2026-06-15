@@ -1,0 +1,171 @@
+[
+  {
+    "id": "go-d1-01",
+    "language": "go",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which keyword declares a new variable in Go?",
+    "options": ["var", "let", "dim", "def"],
+    "answer": 0,
+    "explanation": "Go uses the var keyword to declare variables. let, dim, and def are not Go keywords."
+  },
+  {
+    "id": "go-d1-02",
+    "language": "go",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    fmt.Println(\"Hello, World!\")\n}",
+    "options": ["Hello, World!", "\"Hello, World!\"", "Hello, World", "fmt.Println"],
+    "answer": 0,
+    "explanation": "fmt.Println prints its argument followed by a newline. The surrounding quotes are string delimiters and are not part of the output."
+  },
+  {
+    "id": "go-d1-03",
+    "language": "go",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the line so the program imports the formatting package.",
+    "code": "import ____",
+    "options": ["\"fmt\"", "fmt", "<fmt>", "'fmt'"],
+    "answer": 0,
+    "explanation": "Go import paths are written as double-quoted strings, so the package is imported as \"fmt\"."
+  },
+  {
+    "id": "go-d1-04",
+    "language": "go",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "Every executable Go program must contain a function named main inside the package main.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "The entry point of an executable Go program is the main function in package main; without it the program will not build into a runnable binary."
+  },
+  {
+    "id": "go-d1-05",
+    "language": "go",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    x := 5 + 3\n    fmt.Println(x)\n}",
+    "options": ["8", "53", "5 + 3", "x"],
+    "answer": 0,
+    "explanation": "The expression 5 + 3 evaluates to the integer 8, which is assigned to x and printed."
+  },
+  {
+    "id": "go-d1-06",
+    "language": "go",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the short variable declaration that assigns 10 to count.",
+    "code": "count ____ 10",
+    "options": [":=", "=", "==", "<-"],
+    "answer": 0,
+    "explanation": "The := operator both declares and initializes a new variable with inferred type. A plain = only assigns to an existing variable."
+  },
+  {
+    "id": "go-d1-07",
+    "language": "go",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "What is the default value (zero value) of an int variable that is declared but not assigned?",
+    "options": ["0", "nil", "undefined", "-1"],
+    "answer": 0,
+    "explanation": "Go automatically initializes numeric types to their zero value, which is 0 for int. nil applies to pointers, slices, maps, and similar types, not int."
+  },
+  {
+    "id": "go-d1-08",
+    "language": "go",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This program does not compile. What is the problem?",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    Fmt.Println(\"Hi\")\n}",
+    "options": ["Fmt should be lowercase fmt", "Println needs parentheses", "main must return a value", "The import path is wrong"],
+    "answer": 0,
+    "explanation": "Go is case-sensitive and the package is named fmt (lowercase). Fmt.Println refers to an undefined identifier, so it fails to compile."
+  },
+  {
+    "id": "go-d1-09",
+    "language": "go",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    fmt.Println(10 / 3)\n}",
+    "options": ["3", "3.3333333", "3.33", "4"],
+    "answer": 0,
+    "explanation": "Both operands are untyped integer constants, so this is integer division: 10 / 3 truncates toward zero to give 3."
+  },
+  {
+    "id": "go-d1-10",
+    "language": "go",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which keyword is used to define a function in Go?",
+    "options": ["func", "function", "def", "fn"],
+    "answer": 0,
+    "explanation": "Go declares functions with the func keyword. function, def, and fn are used in other languages, not Go."
+  },
+  {
+    "id": "go-d1-11",
+    "language": "go",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "In Go, statements do not require a semicolon at the end of each line in normal source code.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Go's lexer automatically inserts semicolons, so developers normally omit them at line ends. Explicit semicolons are only needed to put multiple statements on one line."
+  },
+  {
+    "id": "go-d1-12",
+    "language": "go",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This snippet fails to compile. What is wrong?",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    name := \"Go\"\n}",
+    "options": ["name is declared but never used", "Strings cannot use :=", "main is missing a return", "import must be in main"],
+    "answer": 0,
+    "explanation": "Go treats unused local variables as a compile error. Since name is declared but never used, the program will not build."
+  },
+  {
+    "id": "go-d1-13",
+    "language": "go",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the boolean declaration so done holds a true value.",
+    "code": "var done bool = ____",
+    "options": ["true", "True", "1", "yes"],
+    "answer": 0,
+    "explanation": "Go boolean literals are the lowercase keywords true and false. True, 1, and yes are not valid boolean values in Go."
+  },
+  {
+    "id": "go-d1-14",
+    "language": "go",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    fmt.Print(\"a\")\n    fmt.Print(\"b\")\n}",
+    "options": ["ab", "a b", "a\nb", "ba"],
+    "answer": 0,
+    "explanation": "fmt.Print writes its arguments without adding a newline or space between separate calls, so the two letters appear together as ab."
+  },
+  {
+    "id": "go-d1-15",
+    "language": "go",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "How do you write a single-line comment in Go?",
+    "options": ["// comment", "# comment", "-- comment", "<!-- comment -->"],
+    "answer": 0,
+    "explanation": "Go single-line comments start with //. The # syntax is used in shells and Python, -- in SQL, and <!-- --> in HTML."
+  },
+  {
+    "id": "go-d1-16",
+    "language": "go",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "In Go, the string type is declared with the keyword 'string' (e.g., var s string).",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Go's built-in textual type is named string, so a string variable is declared as var s string. There is no separate 'String' or 'str' type."
+  }
+]

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "sql-d5-01",
+    "language": "sql",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "In standard SQL, what does this query return?",
+    "code": "SELECT COUNT(*), COUNT(c)\nFROM (VALUES (1), (NULL), (3)) AS t(c);",
+    "options": ["3, 2", "3, 3", "2, 2", "3, 1"],
+    "answer": 0,
+    "explanation": "COUNT(*) counts all rows (3), while COUNT(c) counts only non-NULL values of c, ignoring the NULL, giving 2."
+  },
+  {
+    "id": "sql-d5-02",
+    "language": "sql",
+    "type": "true-false",
+    "difficulty": 5,
+    "prompt": "In standard SQL, the predicate NULL = NULL evaluates to TRUE.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "Comparing NULL with = yields UNKNOWN, not TRUE; rows with UNKNOWN in a WHERE clause are excluded. Use IS NOT DISTINCT FROM for NULL-safe equality."
+  },
+  {
+    "id": "sql-d5-03",
+    "language": "sql",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "What is the key semantic difference between a CROSS APPLY (or LATERAL join) and an ordinary inner join?",
+    "options": [
+      "The right-side expression can reference columns from the left-side table",
+      "It always produces a Cartesian product of both inputs",
+      "It can only be used with table-valued functions, never subqueries",
+      "It implicitly removes duplicate rows from the result"
+    ],
+    "answer": 0,
+    "explanation": "LATERAL / APPLY allows the right-hand subquery or function to reference columns of the preceding (left) tables, which a plain join's ON clause cannot do at correlation level for its source list."
+  },
+  {
+    "id": "sql-d5-04",
+    "language": "sql",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "Using standard window-function semantics, what values does SUM(x) OVER (ORDER BY x) produce for rows with x = 1, 2, 2, 3 (in that order)?",
+    "code": "SELECT x, SUM(x) OVER (ORDER BY x) AS s\nFROM (VALUES (1),(2),(2),(3)) AS t(x);",
+    "options": ["1, 5, 5, 8", "1, 3, 5, 8", "1, 3, 6, 9", "1, 2, 2, 3"],
+    "answer": 0,
+    "explanation": "With ORDER BY and no explicit frame, the default frame is RANGE UNBOUNDED PRECEDING TO CURRENT ROW. Peer rows (the two 2s) share the same cumulative sum 1+2+2=5, then 3 adds to 8."
+  },
+  {
+    "id": "sql-d5-05",
+    "language": "sql",
+    "type": "find-bug",
+    "difficulty": 5,
+    "prompt": "This query is meant to return departments having more than 5 employees. What is the bug?",
+    "code": "SELECT dept_id, COUNT(*) AS n\nFROM employees\nWHERE COUNT(*) > 5\nGROUP BY dept_id;",
+    "options": [
+      "Aggregate COUNT(*) cannot appear in WHERE; it must be in a HAVING clause",
+      "GROUP BY must come before WHERE",
+      "COUNT(*) should be COUNT(dept_id) to be valid",
+      "The alias n must be referenced in WHERE instead of COUNT(*)"
+    ],
+    "answer": 0,
+    "explanation": "WHERE filters individual rows before grouping and cannot contain aggregate functions. Aggregate conditions belong in HAVING, which is applied after GROUP BY."
+  },
+  {
+    "id": "sql-d5-06",
+    "language": "sql",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "Given the row counts, what does this return? (left has 3 rows, none matching right.)",
+    "code": "SELECT COUNT(*)\nFROM (VALUES (1),(2),(3)) AS l(id)\nLEFT JOIN (VALUES (9)) AS r(id)\n  ON l.id = r.id\nWHERE r.id IS NULL;",
+    "options": ["3", "0", "1", "4"],
+    "answer": 0,
+    "explanation": "A LEFT JOIN keeps all 3 left rows; none match, so r.id is NULL for all of them. Filtering WHERE r.id IS NULL is the anti-join pattern and yields all 3 rows."
+  },
+  {
+    "id": "sql-d5-07",
+    "language": "sql",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Complete the clause so each row's running total INCLUDES the current row and ALL preceding rows by order, even tied peers individually.",
+    "code": "SELECT amt,\n  SUM(amt) OVER (\n    ORDER BY ts\n    ____ BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n  ) AS running\nFROM ledger;",
+    "options": ["ROWS", "RANGE", "GROUPS", "PARTITION"],
+    "answer": 0,
+    "explanation": "ROWS frames count physical rows, so each row including tied peers is added one at a time. RANGE would lump peer (equal ts) rows together into the same cumulative value."
+  },
+  {
+    "id": "sql-d5-08",
+    "language": "sql",
+    "type": "true-false",
+    "difficulty": 5,
+    "prompt": "In standard SQL, the expression NOT IN (subquery) returns no rows for the outer row if the subquery's result set contains at least one NULL and no match is found.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "x NOT IN (a, NULL) becomes x<>a AND x<>NULL; the NULL comparison yields UNKNOWN, so the whole predicate is UNKNOWN (never TRUE), silently dropping the row. This is a classic NOT IN pitfall."
+  },
+  {
+    "id": "sql-d5-09",
+    "language": "sql",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "Under the READ COMMITTED isolation level, which anomaly is still permitted?",
+    "options": [
+      "Non-repeatable reads",
+      "Dirty reads",
+      "Lost updates caused by reading uncommitted data",
+      "Reading rows from an in-flight, never-committed transaction"
+    ],
+    "answer": 0,
+    "explanation": "READ COMMITTED prevents dirty reads but allows non-repeatable reads and phantoms, since a row re-read within the same transaction can change after another transaction commits."
+  },
+  {
+    "id": "sql-d5-10",
+    "language": "sql",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this recursive CTE compute as the final SELECT result?",
+    "code": "WITH RECURSIVE r(n) AS (\n  SELECT 1\n  UNION ALL\n  SELECT n + 1 FROM r WHERE n < 5\n)\nSELECT SUM(n) FROM r;",
+    "options": ["15", "5", "10", "6"],
+    "answer": 0,
+    "explanation": "The CTE generates 1,2,3,4,5 (it stops when n reaches 5 because the WHERE filters the next iteration). Their sum is 1+2+3+4+5 = 15."
+  },
+  {
+    "id": "sql-d5-11",
+    "language": "sql",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Complete the function to assign rank values with NO gaps after ties (1,1,2 rather than 1,1,3).",
+    "code": "SELECT name, score,\n  ____() OVER (ORDER BY score DESC) AS r\nFROM players;",
+    "options": ["DENSE_RANK", "RANK", "ROW_NUMBER", "NTILE"],
+    "answer": 0,
+    "explanation": "DENSE_RANK assigns the same rank to ties and does not skip the following value, producing 1,1,2. RANK would skip to 3, and ROW_NUMBER never ties."
+  },
+  {
+    "id": "sql-d5-12",
+    "language": "sql",
+    "type": "find-bug",
+    "difficulty": 5,
+    "prompt": "This query attempts to dedupe keeping one row per email, but it can return wrong or nondeterministic results. What is the core issue?",
+    "code": "SELECT email, MAX(id) AS id, name\nFROM users\nGROUP BY email;",
+    "options": [
+      "name is neither aggregated nor in GROUP BY, so its value is not functionally determined and is undefined/rejected",
+      "MAX(id) cannot be combined with GROUP BY email",
+      "GROUP BY email must also list id",
+      "MAX must be applied to email, not id"
+    ],
+    "answer": 0,
+    "explanation": "name is a bare non-grouped, non-aggregated column. Strict engines reject this; lenient ones (older MySQL) pick an arbitrary value, so the returned name need not belong to the row with MAX(id)."
+  },
+  {
+    "id": "sql-d5-13",
+    "language": "sql",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "A composite B-tree index exists on (a, b, c). Which query CANNOT use the index to seek efficiently on b alone (without scanning)?",
+    "options": [
+      "WHERE b = 5  (no predicate on a)",
+      "WHERE a = 1 AND b = 5",
+      "WHERE a = 1 AND b = 5 AND c = 9",
+      "WHERE a = 1"
+    ],
+    "answer": 0,
+    "explanation": "A B-tree composite index is ordered by the leftmost column first. Skipping the leading column a means b is not sorted globally, so the engine cannot seek; it must scan. The others honor the left-prefix rule."
+  },
+  {
+    "id": "sql-d5-14",
+    "language": "sql",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "Standard SQL three-valued logic: what is the result of the WHERE filter for the row where x is NULL?",
+    "code": "SELECT x\nFROM (VALUES (NULL), (0), (5)) AS t(x)\nWHERE NOT (x > 0);",
+    "options": [
+      "Only the row x = 0 is returned",
+      "The rows x = NULL and x = 0 are returned",
+      "Only x = NULL is returned",
+      "No rows are returned"
+    ],
+    "answer": 0,
+    "explanation": "NULL > 0 is UNKNOWN, and NOT UNKNOWN is still UNKNOWN, so the NULL row is excluded. 0 > 0 is FALSE, NOT FALSE is TRUE (included); 5 > 0 is TRUE, excluded. Only x = 0 survives."
+  },
+  {
+    "id": "sql-d5-15",
+    "language": "sql",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Complete the clause so the INSERT updates the existing row on a primary-key conflict (standard / PostgreSQL upsert).",
+    "code": "INSERT INTO counts(id, n) VALUES (1, 1)\nON CONFLICT (id) ____\n  SET n = counts.n + 1;",
+    "options": ["DO UPDATE", "DO NOTHING", "REPLACE", "DO MERGE"],
+    "answer": 0,
+    "explanation": "ON CONFLICT (id) DO UPDATE SET ... performs an upsert, modifying the conflicting row. DO NOTHING would silently skip it, and REPLACE/DO MERGE are not valid in this construct."
+  },
+  {
+    "id": "sql-d5-16",
+    "language": "sql",
+    "type": "true-false",
+    "difficulty": 5,
+    "prompt": "In standard SQL, a query with no ORDER BY clause is guaranteed to return rows in the order they were physically inserted.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "Result ordering is undefined without an explicit ORDER BY. The engine may return rows in any order depending on the plan, indexes, or parallelism; insertion order is never guaranteed."
+  }
+]

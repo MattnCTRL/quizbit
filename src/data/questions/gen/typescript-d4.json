@@ -1,0 +1,174 @@
+[
+  {
+    "id": "typescript-d4-01",
+    "language": "typescript",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What type is inferred for T?",
+    "code": "type Flatten<T> = T extends Array<infer U> ? U : T;\ntype T = Flatten<string[][]>;",
+    "options": ["string[][]", "string", "string[]", "unknown"],
+    "answer": 2,
+    "explanation": "Flatten unwraps a single array level: Array<infer U> matches string[][] with U = string[], so the result is string[] (it does not recurse)."
+  },
+  {
+    "id": "typescript-d4-02",
+    "language": "typescript",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "What does a conditional type do when its checked type is a naked (unwrapped) type parameter and a union is passed in?",
+    "code": "type Box<T> = T extends any ? T[] : never;\ntype R = Box<string | number>;",
+    "options": ["It produces (string | number)[]", "It distributes over the union, producing string[] | number[]", "It produces never", "It produces (string | number)[] | never[]"],
+    "answer": 1,
+    "explanation": "A naked type parameter in a conditional type triggers distribution: each union member is checked separately, yielding string[] | number[]."
+  },
+  {
+    "id": "typescript-d4-03",
+    "language": "typescript",
+    "type": "true-false",
+    "difficulty": 4,
+    "prompt": "In TypeScript, `keyof any` evaluates to `string | number | symbol`.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Valid property keys can be strings, numbers, or symbols, so `keyof any` is `string | number | symbol`."
+  },
+  {
+    "id": "typescript-d4-04",
+    "language": "typescript",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What is the inferred type of r?",
+    "code": "const f = <const T>(x: T) => x;\nconst r = f(['a', 'b']);",
+    "options": ["string[]", "(\"a\" | \"b\")[]", "[\"a\", \"b\"]", "readonly [\"a\", \"b\"]"],
+    "answer": 3,
+    "explanation": "The `const` type parameter modifier infers the most specific (literal, readonly tuple) type, so r is `readonly [\"a\", \"b\"]`."
+  },
+  {
+    "id": "typescript-d4-05",
+    "language": "typescript",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Complete the mapped type so it makes all properties of T optional and their values nullable.",
+    "code": "type Loose<T> = {\n  [K in keyof T]____: T[K] | null;\n};",
+    "options": ["-?", "+?", "?", "readonly"],
+    "answer": 2,
+    "explanation": "The `?` modifier in a mapped type makes each property optional; combined with `T[K] | null` the values are also nullable."
+  },
+  {
+    "id": "typescript-d4-06",
+    "language": "typescript",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "enum E { A = 1, B }\nconsole.log(E[E.B]);",
+    "options": ["2", "\"B\"", "\"2\"", "undefined"],
+    "answer": 1,
+    "explanation": "Numeric enums get reverse mappings: E.B is 2, and E[2] maps back to the name \"B\"."
+  },
+  {
+    "id": "typescript-d4-07",
+    "language": "typescript",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This type guard is intended to narrow, but it has a bug. What is wrong?",
+    "code": "function isString(x: unknown): x is string {\n  return typeof x === 'String';\n}",
+    "options": ["Predicate functions cannot accept `unknown`", "typeof returns 'string' (lowercase), so the check is always false", "The return type must be `boolean`, not `x is string`", "`typeof` cannot be used inside a type guard"],
+    "answer": 1,
+    "explanation": "`typeof x` yields lowercase strings like 'string'; comparing to 'String' is always false, so the guard never narrows correctly."
+  },
+  {
+    "id": "typescript-d4-08",
+    "language": "typescript",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "Given `type T = string & {}`, why is this pattern (string & {}) commonly used in literal union types?",
+    "options": ["It converts string to a branded nominal type", "It makes the type equivalent to never", "It preserves literal autocomplete suggestions while still allowing any string", "It forces the value to be an empty object"],
+    "answer": 2,
+    "explanation": "`string & {}` is structurally equivalent to string but prevents the compiler from collapsing a union like \"a\" | \"b\" | string, preserving editor autocomplete for the literals."
+  },
+  {
+    "id": "typescript-d4-09",
+    "language": "typescript",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What is the inferred type of `result`?",
+    "code": "type Get<T, K> = K extends keyof T ? T[K] : never;\ntype Obj = { a: number; b: string };\ntype result = Get<Obj, 'a' | 'c'>;",
+    "options": ["number | never", "never", "number", "number | string"],
+    "answer": 2,
+    "explanation": "K is a naked parameter so the conditional distributes: 'a' yields number, 'c' yields never, and number | never simplifies to number."
+  },
+  {
+    "id": "typescript-d4-10",
+    "language": "typescript",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Complete the template literal type so Greeting is the type \"Hello, World\".",
+    "code": "type Name = 'World';\ntype Greeting = ____;",
+    "options": ["'Hello, ' + Name", "`Hello, ${Name}`", "`Hello, ${typeof Name}`", "Hello, ${Name}"],
+    "answer": 1,
+    "explanation": "Template literal types use backtick syntax with ${} interpolation, producing the literal type \"Hello, World\"."
+  },
+  {
+    "id": "typescript-d4-11",
+    "language": "typescript",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This code attempts to assert a value at runtime but does nothing. What is the issue?",
+    "code": "function process(data: unknown) {\n  const arr = data as number[];\n  return arr.reduce((a, b) => a + b, 0);\n}",
+    "options": ["`reduce` requires a third argument", "`unknown` cannot be cast with `as`", "The initial value 0 should be typed explicitly", "`as` is a compile-time assertion only; it performs no runtime validation, so invalid data still reaches reduce"],
+    "answer": 3,
+    "explanation": "Type assertions with `as` are erased at compile time and do no runtime checking, so non-array data passes through and crashes at runtime."
+  },
+  {
+    "id": "typescript-d4-12",
+    "language": "typescript",
+    "type": "true-false",
+    "difficulty": 4,
+    "prompt": "Declaring a function parameter with `this: void` prevents that function from using a meaningful `this` inside its body.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "A `this: void` parameter annotation (a fake first parameter) tells TypeScript the function must not rely on `this`, disallowing `this` usage in the body."
+  },
+  {
+    "id": "typescript-d4-13",
+    "language": "typescript",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What is the inferred type of `keys`?",
+    "code": "const obj = { a: 1, b: 2 } as const;\nconst keys = Object.keys(obj);",
+    "options": ["(\"a\" | \"b\")[]", "string[]", "readonly [\"a\", \"b\"]", "[\"a\", \"b\"]"],
+    "answer": 1,
+    "explanation": "Object.keys is typed to return string[] regardless of the object's literal keys, because objects may have extra properties at runtime."
+  },
+  {
+    "id": "typescript-d4-14",
+    "language": "typescript",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "What is the key difference between `unknown` and `any`?",
+    "options": ["unknown can only hold primitives, any holds objects", "any is type-safe, unknown is not", "unknown is not assignable to other types without narrowing, while any disables type checking entirely", "They are identical except unknown cannot be the type of a variable"],
+    "answer": 2,
+    "explanation": "unknown is the type-safe top type: you must narrow it before use, whereas any opts out of type checking and is assignable to/from everything."
+  },
+  {
+    "id": "typescript-d4-15",
+    "language": "typescript",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This overload set fails to compile. What is the problem?",
+    "code": "function fn(x: string): string;\nfunction fn(x: number): number;\nfunction fn(x: string): string {\n  return x;\n}",
+    "options": ["Overload signatures must come after the implementation", "Function overloads require an `overload` keyword", "The implementation signature must be compatible with all overloads; its parameter should be `string | number`", "The return type of the implementation must be `void`"],
+    "answer": 2,
+    "explanation": "The implementation signature must accept every overload's inputs; typing the parameter as only `string` makes the `number` overload incompatible."
+  },
+  {
+    "id": "typescript-d4-16",
+    "language": "typescript",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What is the resolved type of `R`?",
+    "code": "type First<T extends any[]> = T extends [infer F, ...any[]] ? F : never;\ntype R = First<[3, 4, 5]>;",
+    "options": ["number", "3", "3 | 4 | 5", "never"],
+    "answer": 1,
+    "explanation": "The tuple pattern [infer F, ...any[]] infers F as the first element's literal type, which is 3."
+  }
+]

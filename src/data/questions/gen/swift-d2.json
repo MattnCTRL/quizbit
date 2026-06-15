@@ -1,0 +1,188 @@
+[
+  {
+    "id": "swift-d2-01",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "let nums = [1, 2, 3, 4]\nlet result = nums.filter { $0 % 2 == 0 }\nprint(result)",
+    "options": ["[2, 4]", "[1, 3]", "[1, 2, 3, 4]", "[true, false, true, false]"],
+    "answer": 0,
+    "explanation": "filter keeps elements for which the closure returns true; here only the even numbers 2 and 4 satisfy $0 % 2 == 0."
+  },
+  {
+    "id": "swift-d2-02",
+    "language": "swift",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "Which keyword declares a constant whose value cannot be reassigned in Swift?",
+    "options": ["let", "var", "const", "final"],
+    "answer": 0,
+    "explanation": "let declares an immutable constant. var declares a mutable variable, while const and final are not used for this purpose in Swift."
+  },
+  {
+    "id": "swift-d2-03",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "let name = \"Swift\"\nprint(\"Hello, \\(name)!\")",
+    "options": ["Hello, Swift!", "Hello, \\(name)!", "Hello, name!", "Hello, (name)!"],
+    "answer": 0,
+    "explanation": "\\(name) is string interpolation, which inserts the value of name into the string, producing \"Hello, Swift!\"."
+  },
+  {
+    "id": "swift-d2-04",
+    "language": "swift",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the code so it prints the number of elements in the array.",
+    "code": "let letters = [\"a\", \"b\", \"c\"]\nprint(letters.____)",
+    "options": ["count", "length", "size", "size()"],
+    "answer": 0,
+    "explanation": "Swift collections expose their number of elements via the count property. length and size are not Array members."
+  },
+  {
+    "id": "swift-d2-05",
+    "language": "swift",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "In Swift, an optional variable declared with String? can hold the value nil.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "An optional type like String? represents either a wrapped value or nil, the absence of a value."
+  },
+  {
+    "id": "swift-d2-06",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "var total = 0\nfor i in 1...3 {\n    total += i\n}\nprint(total)",
+    "options": ["6", "3", "4", "5"],
+    "answer": 0,
+    "explanation": "The closed range 1...3 includes 1, 2, and 3, so total becomes 1 + 2 + 3 = 6."
+  },
+  {
+    "id": "swift-d2-07",
+    "language": "swift",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the loop so it iterates over indices 0, 1, 2, 3 (excluding 4).",
+    "code": "for i in 0____4 {\n    print(i)\n}",
+    "options": ["..<", "...", "..", "->"],
+    "answer": 0,
+    "explanation": "The half-open range operator ..< excludes the upper bound, so 0..<4 yields 0, 1, 2, 3. The ... operator would include 4."
+  },
+  {
+    "id": "swift-d2-08",
+    "language": "swift",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This code should compile and print the value, but it doesn't. What's the bug?",
+    "code": "let count = 10\ncount = 20\nprint(count)",
+    "options": [
+      "count is a let constant and cannot be reassigned",
+      "print cannot accept an Int",
+      "Int must be initialized with a string",
+      "The semicolons are missing"
+    ],
+    "answer": 0,
+    "explanation": "count is declared with let, making it immutable, so reassigning it with count = 20 is a compile error. It should be declared with var to allow reassignment."
+  },
+  {
+    "id": "swift-d2-09",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "let value: Int? = nil\nprint(value ?? 5)",
+    "options": ["5", "nil", "0", "Optional(5)"],
+    "answer": 0,
+    "explanation": "The nil-coalescing operator ?? returns the right operand when the optional is nil, so it prints 5."
+  },
+  {
+    "id": "swift-d2-10",
+    "language": "swift",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "Which method appends a new element to the end of a mutable Swift array?",
+    "options": ["append(_:)", "add(_:)", "push(_:)", "insertLast(_:)"],
+    "answer": 0,
+    "explanation": "Array provides append(_:) to add an element at the end. add, push, and insertLast are not Array methods in Swift."
+  },
+  {
+    "id": "swift-d2-11",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "let s = \"hello\"\nprint(s.uppercased())",
+    "options": ["HELLO", "hello", "Hello", "hELLO"],
+    "answer": 0,
+    "explanation": "uppercased() returns a new string with all characters converted to uppercase, producing \"HELLO\"."
+  },
+  {
+    "id": "swift-d2-12",
+    "language": "swift",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This should print each name, but it has a bug. What's wrong?",
+    "code": "let names = [\"Ana\", \"Bo\"]\nfor name in names {\n    print(name)\n}\nprint(names.first!.lowercased)",
+    "options": [
+      "lowercased is a method and needs parentheses: lowercased()",
+      "first returns an array, not an element",
+      "The for-in loop syntax is invalid",
+      "Arrays cannot be iterated with for-in"
+    ],
+    "answer": 0,
+    "explanation": "lowercased is a method on String, so it must be called with parentheses as lowercased(). Written without them it refers to the method itself rather than calling it."
+  },
+  {
+    "id": "swift-d2-13",
+    "language": "swift",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "In Swift, the == operator can be used to compare two String values for equality.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "String conforms to Equatable, so == compares the actual character contents of two strings for equality."
+  },
+  {
+    "id": "swift-d2-14",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "let x = 7\nif x > 5 {\n    print(\"big\")\n} else {\n    print(\"small\")\n}",
+    "options": ["big", "small", "7", "true"],
+    "answer": 0,
+    "explanation": "Since 7 > 5 is true, the if branch runs and prints \"big\"."
+  },
+  {
+    "id": "swift-d2-15",
+    "language": "swift",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the dictionary lookup so it safely unwraps the value with a default.",
+    "code": "let ages = [\"Al\": 30]\nlet age = ages[\"Al\"] ____ 0\nprint(age)",
+    "options": ["??", "||", "?:", "or"],
+    "answer": 0,
+    "explanation": "Dictionary subscripting returns an optional, so ?? provides a default of 0 when the key is missing. Here \"Al\" exists, so it prints 30."
+  },
+  {
+    "id": "swift-d2-16",
+    "language": "swift",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "What does the map(_:) method do when called on a Swift array?",
+    "options": [
+      "Returns a new array with the transform applied to each element",
+      "Modifies the original array in place",
+      "Removes elements that fail a condition",
+      "Combines all elements into a single value"
+    ],
+    "answer": 0,
+    "explanation": "map applies a transform to every element and returns a new array, leaving the original unchanged. Filtering is filter, and reducing to one value is reduce."
+  }
+]

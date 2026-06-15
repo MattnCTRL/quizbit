@@ -1,0 +1,194 @@
+[
+  {
+    "id": "python-d5-01",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "def f(x, cache={}):\n    cache[x] = cache.get(x, 0) + 1\n    return cache[x]\n\nprint(f(1), f(1), f(2))",
+    "options": ["1 2 1", "1 1 1", "1 2 2", "1 1 2"],
+    "answer": 0,
+    "explanation": "The default dict is created once at definition time and shared across calls, so f(1) returns 1 then 2, and f(2) returns 1."
+  },
+  {
+    "id": "python-d5-02",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "a = 256\nb = 256\nc = 257\nd = 257\nprint(a is b, c is d)",
+    "options": ["True False", "True True", "False False", "False True"],
+    "answer": 0,
+    "explanation": "CPython caches small integers from -5 to 256, so a is b is True; 257 is outside that range, so c and d are distinct objects and c is d is False."
+  },
+  {
+    "id": "python-d5-03",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "x = [1, 2, 3]\ny = x\nx += [4]\nz = x\nx = x + [5]\nprint(y is z, y)",
+    "options": ["True [1, 2, 3, 4]", "False [1, 2, 3]", "True [1, 2, 3, 4, 5]", "False [1, 2, 3, 4]"],
+    "answer": 0,
+    "explanation": "x += [4] mutates the list in place (extend), so y, z still reference it after the append; x = x + [5] rebinds x to a new list, leaving y unchanged at [1, 2, 3, 4]."
+  },
+  {
+    "id": "python-d5-04",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "print(sum([0.1] * 10) == 1.0)\nprint(0.1 + 0.2 == 0.3)",
+    "options": ["False\\nFalse", "True\\nTrue", "True\\nFalse", "False\\nTrue"],
+    "answer": 0,
+    "explanation": "Both involve binary floating-point rounding error: summing ten 0.1 values gives 0.9999999999999999, and 0.1 + 0.2 gives 0.30000000000000004, so both comparisons are False."
+  },
+  {
+    "id": "python-d5-05",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "fns = [lambda: i for i in range(3)]\nprint([f() for f in fns])",
+    "options": ["[2, 2, 2]", "[0, 1, 2]", "[0, 0, 0]", "[3, 3, 3]"],
+    "answer": 0,
+    "explanation": "Each lambda closes over the variable i (late binding), not its value; by the time they are called the loop has finished and i is 2, so all return 2."
+  },
+  {
+    "id": "python-d5-06",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "def gen():\n    try:\n        yield 1\n        yield 2\n    finally:\n        print(\"cleanup\")\n\ng = gen()\nprint(next(g))\ng.close()",
+    "options": ["1\\ncleanup", "1\\n2\\ncleanup", "cleanup\\n1", "1"],
+    "answer": 0,
+    "explanation": "next(g) prints 1, then g.close() raises GeneratorExit at the suspended yield, which runs the finally block printing 'cleanup' before the generator terminates."
+  },
+  {
+    "id": "python-d5-07",
+    "language": "python",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "Why does defining __slots__ on a class generally reduce per-instance memory usage?",
+    "options": [
+      "Instances store attributes in a fixed array-like layout instead of a per-instance __dict__",
+      "It moves all attributes to class-level storage shared by every instance",
+      "It compresses attribute values using a smaller integer encoding",
+      "It forces attributes to be stored on disk instead of in memory"
+    ],
+    "answer": 0,
+    "explanation": "__slots__ replaces the per-instance __dict__ with descriptors backed by a fixed C-level slot layout, removing the dictionary overhead per instance (and preventing arbitrary new attributes)."
+  },
+  {
+    "id": "python-d5-08",
+    "language": "python",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "In CPython, what is the primary role of the Global Interpreter Lock (GIL)?",
+    "options": [
+      "It serializes execution of bytecode so only one thread runs Python bytecode at a time",
+      "It prevents two processes from importing the same module simultaneously",
+      "It locks each object individually to make all attribute access atomic",
+      "It guarantees that pure-Python code is fully thread-safe against data races"
+    ],
+    "answer": 0,
+    "explanation": "The GIL is a single lock ensuring only one thread executes Python bytecode at a time in a CPython process; it does not lock objects individually nor make arbitrary multi-step operations atomic."
+  },
+  {
+    "id": "python-d5-09",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "class A:\n    x = 1\n\nclass B(A):\n    pass\n\nclass C(A):\n    pass\n\nb = B()\nA.x = 2\nC.x = 3\nprint(b.x)",
+    "options": ["2", "1", "3", "AttributeError"],
+    "answer": 0,
+    "explanation": "B does not define x, so b.x is looked up via the MRO and found on A, which was reassigned to 2; C.x only shadows on C, not on A or B."
+  },
+  {
+    "id": "python-d5-10",
+    "language": "python",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Complete the line so the generator yields each element of every nested iterable, flattening one level.",
+    "code": "def flatten(nested):\n    for sub in nested:\n        ____ sub\n\nprint(list(flatten([[1, 2], [3, 4]])))",
+    "options": ["yield from", "yield", "return", "await"],
+    "answer": 0,
+    "explanation": "yield from delegates iteration to the sub-iterable, yielding each of its items in turn; a plain yield would emit the sublists themselves rather than their elements."
+  },
+  {
+    "id": "python-d5-11",
+    "language": "python",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Complete the metaclass declaration so MyClass uses Meta as its metaclass.",
+    "code": "class Meta(type):\n    pass\n\nclass MyClass(____):\n    pass\n\nprint(type(MyClass).__name__)",
+    "options": ["metaclass=Meta", "Meta", "__metaclass__=Meta", "type=Meta"],
+    "answer": 0,
+    "explanation": "In Python 3 the metaclass is specified with the metaclass=Meta keyword in the class header; the Python 2 __metaclass__ attribute form no longer works."
+  },
+  {
+    "id": "python-d5-12",
+    "language": "python",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Complete the comparison so it is robust against floating-point rounding error.",
+    "code": "import math\na = 0.1 + 0.2\nprint(math.____(a, 0.3))",
+    "options": ["isclose", "fabs", "trunc", "floor"],
+    "answer": 0,
+    "explanation": "math.isclose(a, 0.3) performs a tolerance-based comparison that returns True despite the tiny representation error, unlike exact == equality."
+  },
+  {
+    "id": "python-d5-13",
+    "language": "python",
+    "type": "find-bug",
+    "difficulty": 5,
+    "prompt": "This function is meant to return a fresh empty list when called with no argument. What is the bug?",
+    "code": "def add_item(item, target=[]):\n    target.append(item)\n    return target",
+    "options": [
+      "The default list is created once and shared, so it accumulates items across calls",
+      "append returns None, so the function returns None instead of the list",
+      "Lists cannot be used as default arguments and this raises a SyntaxError",
+      "target must be declared global before it can be appended to"
+    ],
+    "answer": 0,
+    "explanation": "Mutable default arguments are evaluated once at function definition, so the same list persists between calls and grows; the fix is target=None with a guard creating a new list."
+  },
+  {
+    "id": "python-d5-14",
+    "language": "python",
+    "type": "find-bug",
+    "difficulty": 5,
+    "prompt": "This code tries to remove all even numbers from the list. Why does it fail to remove all of them?",
+    "code": "nums = [1, 2, 4, 6, 3]\nfor n in nums:\n    if n % 2 == 0:\n        nums.remove(n)\nprint(nums)",
+    "options": [
+      "Removing items while iterating shifts indices, so some elements are skipped",
+      "remove raises ValueError when the element is not unique",
+      "The modulo operator does not work on list elements",
+      "The loop never executes because nums is modified before iteration starts"
+    ],
+    "answer": 0,
+    "explanation": "Mutating the list during iteration shifts subsequent elements into positions the internal index has already passed, so elements like 4 get skipped; iterate over a copy or build a new list instead."
+  },
+  {
+    "id": "python-d5-15",
+    "language": "python",
+    "type": "true-false",
+    "difficulty": 5,
+    "prompt": "In CPython, the expression `[] == []` is True but `[] is []` is False, because == compares values while `is` compares object identity.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Two separately constructed empty lists are equal in value (==) but are distinct objects, so the identity check (is) is False."
+  },
+  {
+    "id": "python-d5-16",
+    "language": "python",
+    "type": "true-false",
+    "difficulty": 5,
+    "prompt": "Defining only __eq__ on a class (without __hash__) makes instances of that class unhashable by default.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "When a class overrides __eq__ but not __hash__, Python sets __hash__ to None, making instances unhashable (so they cannot be used as dict keys or set members) to preserve the hash/equality invariant."
+  }
+]

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "typescript-d1-01",
+    "language": "typescript",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which keyword declares a variable whose value cannot be reassigned?",
+    "options": ["const", "let", "var", "static"],
+    "answer": 0,
+    "explanation": "const creates a block-scoped binding that cannot be reassigned, while let and var can be reassigned."
+  },
+  {
+    "id": "typescript-d1-02",
+    "language": "typescript",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which annotation declares a variable that holds a text value?",
+    "code": "let name: ____ = \"Ada\";",
+    "options": ["string", "String", "text", "char"],
+    "answer": 0,
+    "explanation": "The primitive type for text in TypeScript is the lowercase string. String refers to the wrapper object and is discouraged."
+  },
+  {
+    "id": "typescript-d1-03",
+    "language": "typescript",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "let x: number = 5;\nlet y: number = 2;\nconsole.log(x + y);",
+    "options": ["7", "52", "3", "10"],
+    "answer": 0,
+    "explanation": "Both are typed as number, so + performs numeric addition: 5 + 2 = 7."
+  },
+  {
+    "id": "typescript-d1-04",
+    "language": "typescript",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "TypeScript code must be compiled (transpiled) to JavaScript before it runs in a normal browser.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Browsers do not execute TypeScript directly; the TypeScript compiler converts it to JavaScript that browsers can run."
+  },
+  {
+    "id": "typescript-d1-05",
+    "language": "typescript",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the type annotation so the variable can only hold true or false.",
+    "code": "let isReady: ____ = true;",
+    "options": ["boolean", "bool", "Boolean()", "true"],
+    "answer": 0,
+    "explanation": "The primitive type for true/false values is boolean. bool is not a TypeScript type."
+  },
+  {
+    "id": "typescript-d1-06",
+    "language": "typescript",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "let greeting: string = \"Hi\";\nconsole.log(greeting + \"!\");",
+    "options": ["Hi!", "Hi !", "Hi+!", "\"Hi!\""],
+    "answer": 0,
+    "explanation": "The + operator concatenates the two strings into \"Hi!\" with no extra spaces or quotes printed."
+  },
+  {
+    "id": "typescript-d1-07",
+    "language": "typescript",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This code fails to compile. What is the problem?",
+    "code": "let age: number = \"30\";",
+    "options": [
+      "A string is assigned to a variable typed as number",
+      "number must be capitalized as Number",
+      "let cannot have a type annotation",
+      "Numbers cannot be stored in variables"
+    ],
+    "answer": 0,
+    "explanation": "\"30\" is a string literal, but age is declared as number, so TypeScript reports a type mismatch."
+  },
+  {
+    "id": "typescript-d1-08",
+    "language": "typescript",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "What is the file extension for a standard TypeScript source file?",
+    "options": [".ts", ".js", ".tsx", ".typescript"],
+    "answer": 0,
+    "explanation": "TypeScript files use the .ts extension; .tsx is reserved for files containing JSX, and .js is JavaScript."
+  },
+  {
+    "id": "typescript-d1-09",
+    "language": "typescript",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the function so it returns nothing meaningful (no return value).",
+    "code": "function log(msg: string): ____ {\n  console.log(msg);\n}",
+    "options": ["void", "null", "empty", "none"],
+    "answer": 0,
+    "explanation": "void is the return type for functions that do not return a usable value."
+  },
+  {
+    "id": "typescript-d1-10",
+    "language": "typescript",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "const nums: number[] = [1, 2, 3];\nconsole.log(nums.length);",
+    "options": ["3", "2", "[1,2,3]", "6"],
+    "answer": 0,
+    "explanation": "The array has three elements, and the length property returns the element count, which is 3."
+  },
+  {
+    "id": "typescript-d1-11",
+    "language": "typescript",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "In TypeScript, the any type disables type checking for that value.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "A value typed as any opts out of type checking, allowing any operation without compiler errors."
+  },
+  {
+    "id": "typescript-d1-12",
+    "language": "typescript",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This reassignment is not allowed. Why?",
+    "code": "const pi: number = 3.14;\npi = 3.14159;",
+    "options": [
+      "A const variable cannot be reassigned",
+      "number cannot store decimals",
+      "The type annotation is missing",
+      "pi is a reserved keyword"
+    ],
+    "answer": 0,
+    "explanation": "Variables declared with const cannot be reassigned after initialization, so the second line is an error."
+  },
+  {
+    "id": "typescript-d1-13",
+    "language": "typescript",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the annotation so the parameter accepts a list of strings.",
+    "code": "function join(items: ____): string {\n  return items.join(\",\");\n}",
+    "options": ["string[]", "[]string", "Array", "strings"],
+    "answer": 0,
+    "explanation": "string[] denotes an array of strings; the type comes before the [] in TypeScript's array syntax."
+  },
+  {
+    "id": "typescript-d1-14",
+    "language": "typescript",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "What does this object literal type annotation describe?",
+    "code": "let user: { name: string; age: number };",
+    "options": [
+      "An object with a string name and a number age",
+      "A function returning name and age",
+      "An array of two values",
+      "A class named user"
+    ],
+    "answer": 0,
+    "explanation": "An inline object type lists property names with their types, here a string name and a number age."
+  },
+  {
+    "id": "typescript-d1-15",
+    "language": "typescript",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "let count: number = 4;\ncount = count * 2;\nconsole.log(count);",
+    "options": ["8", "42", "6", "4"],
+    "answer": 0,
+    "explanation": "count starts at 4, then is reassigned to 4 * 2, so it prints 8."
+  },
+  {
+    "id": "typescript-d1-16",
+    "language": "typescript",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This code has a type error. Which line is wrong?",
+    "code": "let active: boolean = true;\nactive = \"yes\";\nconsole.log(active);",
+    "options": [
+      "Line 2: assigning a string to a boolean variable",
+      "Line 1: boolean cannot be true",
+      "Line 3: console.log needs a type",
+      "Line 1: the annotation should be Bool"
+    ],
+    "answer": 0,
+    "explanation": "active is typed as boolean, so assigning the string \"yes\" on line 2 causes a type mismatch error."
+  }
+]

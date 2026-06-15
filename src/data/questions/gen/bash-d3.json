@@ -1,0 +1,203 @@
+[
+  {
+    "id": "bash-d3-01",
+    "language": "bash",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this script print?",
+    "code": "x=\"hello world\"\necho \"${#x}\"",
+    "options": ["11", "2", "hello world", "5"],
+    "answer": 0,
+    "explanation": "${#var} expands to the length of the string in characters. \"hello world\" has 11 characters including the space."
+  },
+  {
+    "id": "bash-d3-02",
+    "language": "bash",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What is the key difference between single quotes ('...') and double quotes (\"...\") in Bash?",
+    "options": [
+      "Double quotes allow variable and command substitution; single quotes treat everything literally",
+      "Single quotes allow variable substitution; double quotes do not",
+      "They are completely interchangeable in all contexts",
+      "Single quotes allow escape sequences like \\n; double quotes do not"
+    ],
+    "answer": 0,
+    "explanation": "Inside double quotes, $variable and $(command) are expanded. Inside single quotes everything is literal, so $var stays as the text $var."
+  },
+  {
+    "id": "bash-d3-03",
+    "language": "bash",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "arr=(a b c d)\necho \"${arr[@]:1:2}\"",
+    "options": ["b c", "a b", "c d", "b c d"],
+    "answer": 0,
+    "explanation": "Array slicing ${arr[@]:start:length} starts at index 1 (b) and takes 2 elements, yielding 'b c'."
+  },
+  {
+    "id": "bash-d3-04",
+    "language": "bash",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "In Bash, the expression $(( 7 / 2 )) evaluates to 3.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Bash arithmetic uses integer division, truncating toward zero, so 7 / 2 is 3, not 3.5."
+  },
+  {
+    "id": "bash-d3-05",
+    "language": "bash",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the parameter expansion so it prints 'default' when MYVAR is unset or empty.",
+    "code": "unset MYVAR\necho \"${MYVAR____default}\"",
+    "options": [":-", ":=", ":+", ":?"],
+    "answer": 0,
+    "explanation": "${var:-default} substitutes 'default' if var is unset or null, without assigning it. ':=' would also assign, and ':+' does the opposite."
+  },
+  {
+    "id": "bash-d3-06",
+    "language": "bash",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This test is meant to check if the variable equals 'yes', but it misbehaves when the variable is empty. What is the bug?",
+    "code": "answer=\"\"\nif [ $answer = yes ]; then\n  echo match\nfi",
+    "options": [
+      "$answer is unquoted, so when empty the test becomes [ = yes ], a syntax error",
+      "= should be == for string comparison in [ ]",
+      "The then keyword must be on its own line",
+      "[ ] cannot compare strings; you must use -eq"
+    ],
+    "answer": 0,
+    "explanation": "With an empty unquoted $answer, the test expands to [ = yes ], which is a syntax error. Quoting as \"$answer\" fixes it. == and -eq are not the issue here."
+  },
+  {
+    "id": "bash-d3-07",
+    "language": "bash",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "echo \"abcabc\" | sed 's/a/X/'",
+    "options": ["XbcXbc", "Xbcabc", "abcXbc", "XXcXXc"],
+    "answer": 1,
+    "explanation": "Without the g flag, sed's s/// replaces only the first match per line, so only the first 'a' becomes 'X'."
+  },
+  {
+    "id": "bash-d3-08",
+    "language": "bash",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What does the variable $? hold immediately after a command runs?",
+    "options": [
+      "The exit status of the most recently executed command",
+      "The process ID of the current shell",
+      "The number of arguments passed to the script",
+      "The process ID of the last background command"
+    ],
+    "answer": 0,
+    "explanation": "$? is the exit status of the last command (0 for success, non-zero for failure). $$ is the shell PID, $# the argument count, and $! the last background PID."
+  },
+  {
+    "id": "bash-d3-09",
+    "language": "bash",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "for i in {1..3}; do\n  printf \"%s\" \"$i\"\ndone",
+    "options": ["123", "1 2 3", "{1..3}", "1\\n2\\n3"],
+    "answer": 0,
+    "explanation": "Brace expansion {1..3} produces 1 2 3, and printf \"%s\" prints each with no separator or newline, giving '123'."
+  },
+  {
+    "id": "bash-d3-10",
+    "language": "bash",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the redirection so both stdout and stderr of the command go to log.txt.",
+    "code": "command > log.txt ____",
+    "options": ["2>&1", "1>&2", "&2>1", ">&2"],
+    "answer": 0,
+    "explanation": "After stdout is redirected to log.txt, '2>&1' makes fd 2 (stderr) point to the same place as fd 1 (stdout). Order matters: this must come after > log.txt."
+  },
+  {
+    "id": "bash-d3-11",
+    "language": "bash",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This loop is intended to count lines but always prints 0. What causes the bug?",
+    "code": "count=0\ncat file.txt | while read line; do\n  count=$((count + 1))\ndone\necho \"$count\"",
+    "options": [
+      "The while loop runs in a subshell (due to the pipe), so changes to count are lost",
+      "count must be declared with 'declare -i' to increment",
+      "read needs the -r flag or it skips all lines",
+      "$((count + 1)) returns a string, not a number"
+    ],
+    "answer": 0,
+    "explanation": "Each side of a pipe runs in a subshell, so the loop's count increments do not survive into the parent shell. Using a redirection (while ... done < file.txt) avoids the subshell."
+  },
+  {
+    "id": "bash-d3-12",
+    "language": "bash",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "s=\"/usr/local/bin\"\necho \"${s##*/}\"",
+    "options": ["bin", "/usr/local", "usr", "/usr/local/bin"],
+    "answer": 0,
+    "explanation": "${var##*/} removes the longest prefix matching */, leaving everything after the last slash ('bin') — equivalent to basename."
+  },
+  {
+    "id": "bash-d3-13",
+    "language": "bash",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "In Bash, [[ \"abc\" == a* ]] returns true because [[ ]] performs pattern matching on the unquoted right-hand side.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Inside [[ ]], the right side of == is treated as a glob pattern when unquoted, so a* matches any string starting with 'a'. Quoting the pattern would force a literal comparison."
+  },
+  {
+    "id": "bash-d3-14",
+    "language": "bash",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "a=5\nb=3\necho $(( a > b ? a : b ))",
+    "options": ["5", "3", "1", "0"],
+    "answer": 0,
+    "explanation": "Bash arithmetic supports the C-style ternary operator. Since 5 > 3 is true, it evaluates to a, which is 5."
+  },
+  {
+    "id": "bash-d3-15",
+    "language": "bash",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What is the purpose of 'set -e' near the top of a Bash script?",
+    "options": [
+      "Exit the script immediately if any command returns a non-zero status",
+      "Echo each command before running it",
+      "Treat unset variables as an error",
+      "Disable filename globbing"
+    ],
+    "answer": 0,
+    "explanation": "'set -e' causes the script to abort on the first command that fails (non-zero exit). 'set -x' echoes commands, 'set -u' errors on unset variables, and 'set -f' disables globbing."
+  },
+  {
+    "id": "bash-d3-16",
+    "language": "bash",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This command is meant to list files in a directory whose path may contain spaces, but it breaks. What is the fix?",
+    "code": "dir=/tmp/my files\nls $dir",
+    "options": [
+      "Quote the expansion: ls \"$dir\", so the space-containing path is one argument",
+      "Replace ls with dir, which handles spaces automatically",
+      "Use ls -- $dir to stop option parsing",
+      "Escape the dollar sign: ls \\$dir"
+    ],
+    "answer": 0,
+    "explanation": "Unquoted $dir undergoes word splitting, so 'ls' receives '/tmp/my' and 'files' as two arguments. Quoting with \"$dir\" keeps the path intact as a single argument."
+  }
+]

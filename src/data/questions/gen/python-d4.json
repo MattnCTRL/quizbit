@@ -1,0 +1,200 @@
+[
+  {
+    "id": "python-d4-01",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "def f(x, lst=[]):\n    lst.append(x)\n    return lst\n\nprint(f(1))\nprint(f(2))",
+    "options": ["[1]\n[1, 2]", "[1]\n[2]", "[1, 2]\n[1, 2]", "[1]\n[1]"],
+    "answer": 0,
+    "explanation": "The default list is created once at function definition and shared across calls, so the second call mutates the same list, yielding [1] then [1, 2]."
+  },
+  {
+    "id": "python-d4-02",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "print([i for i in range(3)])\nx = [lambda: i for i in range(3)]\nprint([f() for f in x])",
+    "options": ["[0, 1, 2]\n[2, 2, 2]", "[0, 1, 2]\n[0, 1, 2]", "[0, 1, 2]\n[3, 3, 3]", "[0, 1, 2]\n[0, 0, 0]"],
+    "answer": 0,
+    "explanation": "Each lambda closes over the variable i, not its value. By the time the lambdas are called, the loop has finished and i is 2, so all return 2."
+  },
+  {
+    "id": "python-d4-03",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "a = (1, 2, [3, 4])\ntry:\n    a[2] += [5]\nexcept TypeError:\n    pass\nprint(a)",
+    "options": ["(1, 2, [3, 4, 5])", "(1, 2, [3, 4])", "TypeError uncaught", "(1, 2, [3, 4], 5)"],
+    "answer": 0,
+    "explanation": "The += first extends the list in place (succeeding), then attempts to reassign a[2], which raises TypeError. The list mutation has already happened, so the tuple now holds [3, 4, 5]."
+  },
+  {
+    "id": "python-d4-04",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "print(0.1 + 0.2 == 0.3)\nprint(round(2.675, 2))",
+    "options": ["False\n2.67", "True\n2.68", "False\n2.68", "True\n2.67"],
+    "answer": 0,
+    "explanation": "0.1 + 0.2 is 0.30000000000000004 due to float representation, so the comparison is False. 2.675 is stored slightly below 2.675, so round gives 2.67."
+  },
+  {
+    "id": "python-d4-05",
+    "language": "python",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "What is the key difference between __new__ and __init__ in Python?",
+    "options": [
+      "__new__ creates and returns the instance; __init__ initializes the already-created instance",
+      "__init__ creates the instance; __new__ initializes it",
+      "They are identical; __new__ is just an older alias",
+      "__new__ is only used for metaclasses and never for normal classes"
+    ],
+    "answer": 0,
+    "explanation": "__new__ is a static method that allocates and returns the new instance, while __init__ receives that instance as self and sets up its state. __init__ does not create anything."
+  },
+  {
+    "id": "python-d4-06",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "def outer():\n    x = 0\n    def inner():\n        nonlocal x\n        x += 1\n        return x\n    return inner\n\nc = outer()\nprint(c(), c(), c())",
+    "options": ["1 2 3", "1 1 1", "0 1 2", "3 3 3"],
+    "answer": 0,
+    "explanation": "The nonlocal declaration lets inner rebind x in the enclosing scope of outer. The closure keeps that single x alive between calls, so each call increments it: 1, then 2, then 3."
+  },
+  {
+    "id": "python-d4-07",
+    "language": "python",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This generator is meant to yield squares lazily, but something is wrong. What is the bug?",
+    "code": "def squares(n):\n    for i in range(n):\n        return i * i\n\nresult = list(squares(4))",
+    "options": [
+      "return should be yield to make it a generator",
+      "range(n) should be range(1, n)",
+      "list() cannot be called on a generator",
+      "i * i should be i ** 2"
+    ],
+    "answer": 0,
+    "explanation": "Using return makes this an ordinary function that returns 0 on the first iteration, not a generator. Replacing return with yield produces a generator that lazily yields each square."
+  },
+  {
+    "id": "python-d4-08",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "class A:\n    x = 1\nclass B(A):\n    pass\nclass C(A):\n    pass\nB.x = 2\nA.x = 3\nprint(B.x, C.x)",
+    "options": ["2 3", "3 3", "2 1", "1 3"],
+    "answer": 0,
+    "explanation": "B.x = 2 sets a class attribute on B that shadows A's. C never sets its own x, so C.x falls back to A.x, which was updated to 3. Result is 2 3."
+  },
+  {
+    "id": "python-d4-09",
+    "language": "python",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Complete the code so it prints the elements grouped, printing '0 1', '2 3', '4 5'.",
+    "code": "data = [0, 1, 2, 3, 4, 5]\nfor a, b in ____(data[::2], data[1::2]):\n    print(a, b)",
+    "options": ["zip", "map", "enumerate", "filter"],
+    "answer": 0,
+    "explanation": "zip pairs the even-index and odd-index slices element by element, producing (0,1), (2,3), (4,5). map and filter take a function first, and enumerate adds indices."
+  },
+  {
+    "id": "python-d4-10",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "print(bool(\"False\"))\nprint(bool([]))\nprint(bool(\" \"))\nprint(bool(0.0))",
+    "options": ["True\nFalse\nTrue\nFalse", "False\nFalse\nTrue\nFalse", "True\nTrue\nFalse\nFalse", "True\nFalse\nFalse\nTrue"],
+    "answer": 0,
+    "explanation": "Any non-empty string (including \"False\" and a single space) is truthy; an empty list and 0.0 are falsy. So the outputs are True, False, True, False."
+  },
+  {
+    "id": "python-d4-11",
+    "language": "python",
+    "type": "true-false",
+    "difficulty": 4,
+    "prompt": "In Python, the expression `[] == []` is True but `[] is []` is False.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "== compares values, and two empty lists are equal. is compares identity, and the two literals are distinct objects, so is is False."
+  },
+  {
+    "id": "python-d4-12",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "def gen():\n    yield 1\n    yield 2\n    return 3\n    yield 4\n\ng = gen()\nprint(list(g))",
+    "options": ["[1, 2]", "[1, 2, 3]", "[1, 2, 3, 4]", "[1, 2, 4]"],
+    "answer": 0,
+    "explanation": "A return in a generator stops iteration (its value becomes StopIteration.value, not a yielded item) and the code after it is unreachable. So list(g) is [1, 2]."
+  },
+  {
+    "id": "python-d4-13",
+    "language": "python",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This code is supposed to remove all even numbers while iterating. What is the bug?",
+    "code": "nums = [1, 2, 3, 4, 5, 6]\nfor n in nums:\n    if n % 2 == 0:\n        nums.remove(n)\nprint(nums)",
+    "options": [
+      "Mutating the list during iteration skips elements, so some evens remain",
+      "remove raises ValueError when the element is missing",
+      "n % 2 == 0 should be n % 2 == 1 to detect evens",
+      "The loop never executes because nums is a literal list"
+    ],
+    "answer": 0,
+    "explanation": "Removing items shifts the indices the iterator uses, so the loop skips the element after each removal, leaving some even numbers (e.g. 4) behind. Iterate over a copy or build a new list instead."
+  },
+  {
+    "id": "python-d4-14",
+    "language": "python",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "What does the @functools.lru_cache decorator require of a function's arguments to work correctly?",
+    "options": [
+      "All arguments must be hashable, since they are used as dictionary keys",
+      "All arguments must be integers",
+      "The function must take no keyword arguments",
+      "The function must be a coroutine"
+    ],
+    "answer": 0,
+    "explanation": "lru_cache stores results in a dict keyed by the call arguments, so every argument must be hashable. Passing an unhashable argument like a list raises TypeError."
+  },
+  {
+    "id": "python-d4-15",
+    "language": "python",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Complete the code so the context manager suppresses the FileNotFoundError without try/except.",
+    "code": "from contextlib import ____\n\nwith ____(FileNotFoundError):\n    open(\"missing.txt\")\nprint(\"done\")",
+    "options": ["suppress", "closing", "contextmanager", "nullcontext"],
+    "answer": 0,
+    "explanation": "contextlib.suppress(FileNotFoundError) silently ignores the specified exception type if it occurs inside the block. closing, contextmanager, and nullcontext do not suppress exceptions."
+  },
+  {
+    "id": "python-d4-16",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "d = {True: 'yes', 1: 'one', 1.0: 'float'}\nprint(d)\nprint(len(d))",
+    "options": [
+      "{True: 'float'}\n1",
+      "{True: 'yes', 1: 'one', 1.0: 'float'}\n3",
+      "{1: 'float'}\n1",
+      "{True: 'yes'}\n1"
+    ],
+    "answer": 0,
+    "explanation": "True, 1, and 1.0 are all equal and hash the same, so they collapse to one key. The first key (True) is kept but its value is overwritten by each later assignment, ending at 'float'."
+  }
+]

@@ -1,0 +1,175 @@
+[
+  {
+    "id": "typescript-d5-01",
+    "language": "typescript",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What is the inferred type of T?",
+    "code": "type Box<T> = T extends any ? T[] : never;\ntype T = Box<string | number>;",
+    "options": ["string[] | number[]", "(string | number)[]", "string[] & number[]", "never"],
+    "answer": 0,
+    "explanation": "`extends any` makes the conditional distributive over the union, so it resolves to Box<string> | Box<number> = string[] | number[], not the non-distributive (string | number)[]."
+  },
+  {
+    "id": "typescript-d5-02",
+    "language": "typescript",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "Why does the assignment to `x` fail to error even though it looks unsafe?",
+    "code": "let arr: number[] = [1, 2, 3];\nlet x: (number | string)[] = arr;\nx.push('hi');",
+    "options": ["Array types are bivariant in their element type by default, so number[] is assignable to (number|string)[]", "Arrays are always covariant and fully sound in TypeScript", "push is excluded from variance checks", "TypeScript widens number[] to any[] on assignment"],
+    "answer": 0,
+    "explanation": "TypeScript treats array (and parameter) element types bivariantly for assignability, so number[] is accepted where (number|string)[] is expected, which is unsound: x.push('hi') mutates the underlying number[]."
+  },
+  {
+    "id": "typescript-d5-03",
+    "language": "typescript",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this log at runtime?",
+    "code": "enum E { A = 'A', B = 'B' }\nconst keys = Object.keys(E);\nconsole.log(keys.length);",
+    "options": ["2", "4", "0", "1"],
+    "answer": 0,
+    "explanation": "String enums do NOT get reverse mappings, so the emitted object only has keys A and B. A numeric enum would produce 4 keys due to reverse mapping."
+  },
+  {
+    "id": "typescript-d5-04",
+    "language": "typescript",
+    "type": "true-false",
+    "difficulty": 5,
+    "prompt": "Given `type A = { x: number }` and `interface B { x: number }`, the type `keyof A` and `keyof B` are both exactly the literal type `\"x\"`, but only an interface (not a type alias) can be reopened via declaration merging.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Both yield keyof = \"x\". Interfaces support declaration merging (the compiler combines multiple declarations of the same name); type aliases produce a duplicate identifier error if redeclared."
+  },
+  {
+    "id": "typescript-d5-05",
+    "language": "typescript",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Complete the type so `Tail<[1, 2, 3]>` is `[2, 3]`.",
+    "code": "type Tail<T extends any[]> =\n  T extends [any, ...infer R] ? ____ : [];",
+    "options": ["R", "[R]", "infer R", "...R"],
+    "answer": 0,
+    "explanation": "`...infer R` captures the rest of the tuple as the array type R itself, so returning R directly yields [2, 3]. Wrapping as [R] would nest it incorrectly."
+  },
+  {
+    "id": "typescript-d5-06",
+    "language": "typescript",
+    "type": "find-bug",
+    "difficulty": 5,
+    "prompt": "This type guard compiles but fails to narrow correctly. What is the bug?",
+    "code": "function isString(x: unknown): x is string {\n  return typeof x === 'string';\n}\nfunction f(v: string | number) {\n  if (!isString(v)) {\n    v.toUpperCase();\n  }\n}",
+    "options": ["In the negated branch v is narrowed to number, so v.toUpperCase() is an error", "User-defined type guards cannot be negated with !", "x is string must be x: string", "typeof x === 'string' should be x instanceof String"],
+    "answer": 0,
+    "explanation": "A predicate narrows in both branches: inside `if (!isString(v))`, v is narrowed to number, which has no toUpperCase, so the call errors. The guard itself is correct."
+  },
+  {
+    "id": "typescript-d5-07",
+    "language": "typescript",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What is the resolved type of R?",
+    "code": "type Str<T> = T extends `${infer A}.${infer B}` ? [A, B] : never;\ntype R = Str<'a.b.c'>;",
+    "options": ["['a', 'b.c']", "['a.b', 'c']", "['a', 'b', 'c']", "never"],
+    "answer": 0,
+    "explanation": "Template literal inference is non-greedy on the first placeholder: in `${infer A}.${infer B}`, A matches the shortest prefix before the first '.' ('a') and B captures the rest ('b.c')."
+  },
+  {
+    "id": "typescript-d5-08",
+    "language": "typescript",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "What does the `satisfies` operator do that a type annotation does not?",
+    "code": "const cfg = { a: 1, b: 2 } satisfies Record<string, number>;",
+    "options": ["Validates cfg against the type while preserving the narrow literal type of cfg for later inference", "Casts cfg to Record<string, number>, widening its value types", "Runs a runtime assertion that throws if the shape mismatches", "Marks cfg as readonly and deeply frozen"],
+    "answer": 0,
+    "explanation": "`satisfies` checks the value conforms to the constraint but keeps cfg's inferred literal type (so cfg.a is 1, and keys 'a'|'b' are known). A `: Record<string, number>` annotation would widen the type."
+  },
+  {
+    "id": "typescript-d5-09",
+    "language": "typescript",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What is the type of `x`?",
+    "code": "declare const obj: { a: 1 } & { a: 2 };\ntype X = typeof obj.a;\nlet x: X;",
+    "options": ["never", "1", "2", "1 & 2"],
+    "answer": 0,
+    "explanation": "The intersection of property `a` is 1 & 2; two disjoint literal types have no common value, so the intersection reduces to never."
+  },
+  {
+    "id": "typescript-d5-10",
+    "language": "typescript",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Fill the blank so the mapped type strips `readonly` and makes all properties required.",
+    "code": "type Mutable<T> = {\n  ____ [K in keyof T]-?: T[K];\n};",
+    "options": ["-readonly", "readonly", "+readonly", "mutable"],
+    "answer": 0,
+    "explanation": "The `-readonly` modifier removes the readonly flag, and `-?` removes optionality. `+readonly` (or plain `readonly`) would add it instead."
+  },
+  {
+    "id": "typescript-d5-11",
+    "language": "typescript",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "function over(a: number): string;\nfunction over(a: string): number;\nfunction over(a: any): any { return a; }\nconst r = over(5);\nconsole.log(typeof r, r);",
+    "options": ["number 5", "string 5", "string \"5\"", "number NaN"],
+    "answer": 0,
+    "explanation": "Overload signatures only affect static types; at runtime the single implementation returns its argument unchanged. So r is the number 5 and typeof r is 'number', regardless of the declared 'string' return type."
+  },
+  {
+    "id": "typescript-d5-12",
+    "language": "typescript",
+    "type": "find-bug",
+    "difficulty": 5,
+    "prompt": "This recursive conditional type is intended to flatten arrays but the compiler rejects it. What is wrong?",
+    "code": "type Flatten<T> =\n  T extends Array<infer U>\n    ? Flatten<U>\n    : T;\ntype Bad = Flatten<any[]>;",
+    "options": ["Flatten<any[]> recurses infinitely because U is any, which extends Array<infer U> again, exceeding the recursion limit", "infer U is not allowed inside Array<>", "Conditional types cannot be recursive", "T extends Array<infer U> should be T[] extends U"],
+    "answer": 0,
+    "explanation": "With T = any[], U infers to any; any extends Array<infer U> is true, so U is any again, and Flatten never terminates, hitting the 'excessively deep / infinitely recursive' error."
+  },
+  {
+    "id": "typescript-d5-13",
+    "language": "typescript",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What is the type of `R`?",
+    "code": "type IsNever<T> = [T] extends [never] ? true : false;\ntype R = IsNever<never>;",
+    "options": ["true", "false", "boolean", "never"],
+    "answer": 0,
+    "explanation": "A naked `T extends never` would distribute over never and yield never. Wrapping in a tuple `[T] extends [never]` prevents distribution, correctly returning true."
+  },
+  {
+    "id": "typescript-d5-14",
+    "language": "typescript",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "Which statement about `const` type parameters (e.g. `function f<const T>(x: T)`) is correct?",
+    "options": ["The const modifier makes the compiler infer the most literal (narrowest) type for arguments, as if 'as const' were applied", "It forces T to be a primitive constant known at compile time", "It makes the parameter immutable at runtime", "It is equivalent to marking the parameter readonly"],
+    "answer": 0,
+    "explanation": "A `const` type parameter instructs inference to favor literal/tuple types instead of widening (e.g. inferring readonly ['a'] rather than string[]), mirroring an inline `as const`. It has no runtime effect."
+  },
+  {
+    "id": "typescript-d5-15",
+    "language": "typescript",
+    "type": "true-false",
+    "difficulty": 5,
+    "prompt": "In TypeScript, the type `{}` (empty object type) accepts any non-null, non-undefined value, including numbers and strings.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "`{}` means 'any value that is not null or undefined'. Primitives like 42 and 'hi' are assignable to it because they are not nullish; only null and undefined are rejected (under strictNullChecks)."
+  },
+  {
+    "id": "typescript-d5-16",
+    "language": "typescript",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What is the resolved type of `R`?",
+    "code": "type Fn = ((x: number) => void) | ((x: string) => void);\ntype R = Parameters<Fn>;",
+    "options": ["[number] | [string]", "[number & string]", "[number | string]", "never"],
+    "answer": 0,
+    "explanation": "Parameters<T> is a conditional type with `infer`; when applied to a union of function types it distributes, producing [number] | [string]. (Calling such a union would require a number & string argument, but Parameters itself distributes.)"
+  }
+]

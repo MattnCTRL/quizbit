@@ -1,0 +1,186 @@
+[
+  {
+    "id": "cpp-d1-01",
+    "language": "cpp",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which header must you include to use std::cout for console output?",
+    "options": ["<iostream>", "<stdio.h>", "<string>", "<cout>"],
+    "answer": 0,
+    "explanation": "std::cout and the stream insertion operator are declared in <iostream>. <stdio.h> provides printf, not std::cout."
+  },
+  {
+    "id": "cpp-d1-02",
+    "language": "cpp",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this program print?",
+    "code": "#include <iostream>\nint main() {\n    std::cout << 3 + 4 << \"\\n\";\n    return 0;\n}",
+    "options": ["7", "34", "3 + 4", "3+4"],
+    "answer": 0,
+    "explanation": "3 + 4 is evaluated arithmetically to 7 before being sent to std::cout, so the output is 7."
+  },
+  {
+    "id": "cpp-d1-03",
+    "language": "cpp",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the line so it prints text followed by a newline using the stream manipulator.",
+    "code": "#include <iostream>\nint main() {\n    std::cout << \"Hi\" << ____;\n    return 0;\n}",
+    "options": ["std::endl", "newline", "\"\\\\n\\\\n\"", "End"],
+    "answer": 0,
+    "explanation": "std::endl inserts a newline character and flushes the stream. It is the standard manipulator for ending an output line."
+  },
+  {
+    "id": "cpp-d1-04",
+    "language": "cpp",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "In C++, a single-line comment begins with two forward slashes (//).",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "// starts a single-line comment in C++; everything after it on that line is ignored by the compiler."
+  },
+  {
+    "id": "cpp-d1-05",
+    "language": "cpp",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which keyword declares a variable whose value cannot be changed after initialization?",
+    "options": ["const", "static", "final", "let"],
+    "answer": 0,
+    "explanation": "const makes a variable read-only after initialization. 'final' and 'let' are not C++ keywords for this purpose, and 'static' controls storage duration."
+  },
+  {
+    "id": "cpp-d1-06",
+    "language": "cpp",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this program print?",
+    "code": "#include <iostream>\nint main() {\n    int x = 10;\n    int y = 3;\n    std::cout << x / y;\n    return 0;\n}",
+    "options": ["3", "3.33", "3.3333", "4"],
+    "answer": 0,
+    "explanation": "Dividing two ints performs integer division, which truncates toward zero, so 10 / 3 is 3."
+  },
+  {
+    "id": "cpp-d1-07",
+    "language": "cpp",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This program fails to compile. What is the bug?",
+    "code": "#include <iostream>\nint main() {\n    std::cout << \"Hello\"\n    return 0;\n}",
+    "options": [
+      "The std::cout line is missing a semicolon",
+      "main must return void",
+      "The string needs single quotes",
+      "<iostream> should be <stdio>"
+    ],
+    "answer": 0,
+    "explanation": "The output statement is missing its terminating semicolon, so the compiler reports an error. Adding ; after \"Hello\" fixes it."
+  },
+  {
+    "id": "cpp-d1-08",
+    "language": "cpp",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the declaration of an integer variable named count initialized to 0.",
+    "code": "____ count = 0;",
+    "options": ["int", "integer", "number", "var"],
+    "answer": 0,
+    "explanation": "int is the C++ keyword for an integer type. 'integer', 'number', and 'var' are not built-in C++ types."
+  },
+  {
+    "id": "cpp-d1-09",
+    "language": "cpp",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "What is the standard signature of the program's entry point in C++?",
+    "options": ["int main()", "void start()", "function main()", "public static void main()"],
+    "answer": 0,
+    "explanation": "Execution begins in main, which returns int. 'void start' and the Java-style signature are not valid C++ entry points."
+  },
+  {
+    "id": "cpp-d1-10",
+    "language": "cpp",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this program print?",
+    "code": "#include <iostream>\nint main() {\n    bool ready = true;\n    std::cout << ready;\n    return 0;\n}",
+    "options": ["1", "true", "ready", "0"],
+    "answer": 0,
+    "explanation": "By default, std::cout prints a bool as an integer, so true is shown as 1 (false would print 0)."
+  },
+  {
+    "id": "cpp-d1-11",
+    "language": "cpp",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "C++ is a case-sensitive language, so 'Count' and 'count' are two different identifiers.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "C++ identifiers are case-sensitive, so differing capitalization creates distinct names."
+  },
+  {
+    "id": "cpp-d1-12",
+    "language": "cpp",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the single-line comment so the text after it is ignored by the compiler.",
+    "code": "int x = 5; ____ this is a comment",
+    "options": ["//", "#", "<!--", "/* */"],
+    "answer": 0,
+    "explanation": "// begins a single-line comment in C++. # starts a preprocessor directive, and <!-- is HTML, not C++."
+  },
+  {
+    "id": "cpp-d1-13",
+    "language": "cpp",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This snippet does not compile. What is the bug?",
+    "code": "#include <iostream>\nint main() {\n    Std::cout << \"Hi\";\n    return 0;\n}",
+    "options": [
+      "Std should be lowercase std",
+      "cout should be capitalized as Cout",
+      "<< should be >>",
+      "main is missing arguments"
+    ],
+    "answer": 0,
+    "explanation": "The standard namespace is named std (all lowercase). Std::cout is undefined because C++ identifiers are case-sensitive."
+  },
+  {
+    "id": "cpp-d1-14",
+    "language": "cpp",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which operator is used to read input from std::cin into a variable?",
+    "options": [">>", "<<", "->", "=>"],
+    "answer": 0,
+    "explanation": "The extraction operator >> reads input from std::cin into a variable, while << is used for output to std::cout."
+  },
+  {
+    "id": "cpp-d1-15",
+    "language": "cpp",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this program print?",
+    "code": "#include <iostream>\nint main() {\n    std::cout << \"A\" << \"B\" << \"C\";\n    return 0;\n}",
+    "options": ["ABC", "A B C", "A\\nB\\nC", "CBA"],
+    "answer": 0,
+    "explanation": "Chained << operators print each value in order with no added separators, producing ABC."
+  },
+  {
+    "id": "cpp-d1-16",
+    "language": "cpp",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "What does the line 'using namespace std;' allow you to do?",
+    "options": [
+      "Write names like cout without the std:: prefix",
+      "Import an external library file",
+      "Speed up the program at runtime",
+      "Disable all compiler warnings"
+    ],
+    "answer": 0,
+    "explanation": "'using namespace std;' brings names from the std namespace into scope, so you can write cout instead of std::cout. It does not affect performance or warnings."
+  }
+]

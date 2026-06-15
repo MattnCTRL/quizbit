@@ -1,0 +1,195 @@
+[
+  {
+    "id": "go-d4-01",
+    "language": "go",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this program print?",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfuncs := []func(){}\n\tfor i := 0; i < 3; i++ {\n\t\tfuncs = append(funcs, func() { fmt.Print(i) })\n\t}\n\tfor _, f := range funcs {\n\t\tf()\n\t}\n}",
+    "options": ["012", "000", "333", "222"],
+    "answer": 0,
+    "explanation": "As of Go 1.22 the loop variable is scoped per iteration, so each closure captures a distinct i and the output is 012. Before Go 1.22 this printed 333."
+  },
+  {
+    "id": "go-d4-02",
+    "language": "go",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tvar err error\n\tfmt.Println(err == nil)\n\tvar p *int\n\tvar i interface{} = p\n\tfmt.Println(i == nil)\n}",
+    "options": ["true\\nfalse", "true\\ntrue", "false\\nfalse", "false\\ntrue"],
+    "answer": 0,
+    "explanation": "A nil error interface compares equal to nil. But assigning a nil *int to interface{} stores a (type, value) pair with a non-nil type, so i == nil is false."
+  },
+  {
+    "id": "go-d4-03",
+    "language": "go",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ts := []int{1, 2, 3, 4}\n\ta := s[1:3]\n\ta = append(a, 99)\n\tfmt.Println(s)\n}",
+    "options": ["[1 2 3 99]", "[1 2 3 4]", "[1 2 3 4 99]", "[1 2 99 4]"],
+    "answer": 0,
+    "explanation": "a := s[1:3] shares the backing array with len 2 and cap 3. append has room (cap > len), so it writes 99 into index 3 of the original array, overwriting the 4."
+  },
+  {
+    "id": "go-d4-04",
+    "language": "go",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tdefer func() {\n\t\tif r := recover(); r != nil {\n\t\t\tfmt.Println(\"recovered:\", r)\n\t\t}\n\t}()\n\tdefer fmt.Println(\"deferred\")\n\tpanic(\"boom\")\n}",
+    "options": ["deferred\\nrecovered: boom", "recovered: boom\\ndeferred", "deferred", "recovered: boom"],
+    "answer": 0,
+    "explanation": "Deferred calls run LIFO. The last-registered defer (Println \"deferred\") runs first, then the recover defer runs and prints the panic value."
+  },
+  {
+    "id": "go-d4-05",
+    "language": "go",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "What happens when you read from a closed channel that still has buffered values?",
+    "options": [
+      "It returns the buffered values, then returns the zero value with ok=false",
+      "It immediately panics",
+      "It immediately returns the zero value with ok=false, discarding buffered values",
+      "It blocks forever"
+    ],
+    "answer": 0,
+    "explanation": "Closing a channel does not discard buffered data. Receives drain remaining values, then yield the zero value with ok=false. Only sending on a closed channel panics."
+  },
+  {
+    "id": "go-d4-06",
+    "language": "go",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "package main\n\nimport \"fmt\"\n\ntype T struct{ n int }\n\nfunc (t T) Add() { t.n++ }\n\nfunc main() {\n\tt := T{n: 5}\n\tt.Add()\n\tt.Add()\n\tfmt.Println(t.n)\n}",
+    "options": ["5", "7", "6", "0"],
+    "answer": 0,
+    "explanation": "Add has a value receiver, so it mutates a copy of t. The original t.n is never changed and remains 5. A pointer receiver (t *T) would be needed to mutate it."
+  },
+  {
+    "id": "go-d4-07",
+    "language": "go",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This code intends to safely close a shared channel from multiple goroutines. What is the bug?",
+    "code": "func broadcast(ch chan int, workers int) {\n\tvar wg sync.WaitGroup\n\tfor i := 0; i < workers; i++ {\n\t\twg.Add(1)\n\t\tgo func() {\n\t\t\tdefer wg.Done()\n\t\t\tch <- 1\n\t\t\tclose(ch)\n\t\t}()\n\t}\n\twg.Wait()\n}",
+    "options": [
+      "close(ch) runs in every goroutine, so closing an already-closed channel panics",
+      "wg.Add must be called inside the goroutine",
+      "Sending on ch before close is a deadlock",
+      "wg.Wait should be deferred"
+    ],
+    "answer": 0,
+    "explanation": "A channel must be closed exactly once, by a single owner. Here every worker calls close(ch); after the first close, subsequent closes panic with 'close of closed channel'."
+  },
+  {
+    "id": "go-d4-08",
+    "language": "go",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tm := map[string]int{\"a\": 1}\n\tv := m[\"missing\"]\n\tfmt.Println(v)\n\tx, ok := m[\"missing\"]\n\tfmt.Println(x, ok)\n}",
+    "options": ["0\\n0 false", "0\\n0 true", "panic", "<nil>\\n0 false"],
+    "answer": 0,
+    "explanation": "Reading a missing map key returns the value type's zero value (0 for int) and does not panic. The comma-ok form reports ok=false for absent keys."
+  },
+  {
+    "id": "go-d4-09",
+    "language": "go",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Complete the type switch so it handles the case where x holds an int.",
+    "code": "var x interface{} = 42\nswitch v := x.____ {\ncase int:\n\tfmt.Println(\"int\", v)\ndefault:\n\tfmt.Println(\"other\")\n}",
+    "options": ["(type)", "(int)", ".type", "type()"],
+    "answer": 0,
+    "explanation": "A type switch uses the special form x.(type), valid only inside a switch statement. x.(int) is a type assertion (not a switch) and would be syntactically wrong here."
+  },
+  {
+    "id": "go-d4-10",
+    "language": "go",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\ts := \"héllo\"\n\tfmt.Println(len(s))\n\tfmt.Println(len([]rune(s)))\n}",
+    "options": ["6\\n5", "5\\n5", "6\\n6", "5\\n6"],
+    "answer": 0,
+    "explanation": "len on a string counts bytes, and 'é' (U+00E9) encodes to 2 bytes in UTF-8, giving 6. Converting to []rune counts code points, giving 5."
+  },
+  {
+    "id": "go-d4-11",
+    "language": "go",
+    "type": "true-false",
+    "difficulty": 4,
+    "prompt": "Calling a method on a nil pointer receiver always causes a panic in Go.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "It only panics if the method dereferences the nil receiver. A method with a pointer receiver can be called on a nil pointer and run fine as long as it doesn't access fields through it."
+  },
+  {
+    "id": "go-d4-12",
+    "language": "go",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tdefer fmt.Println(\"a\")\n\tfor i := 0; i < 3; i++ {\n\t\tdefer fmt.Print(i)\n\t}\n\tfmt.Print(\"x\")\n}",
+    "options": ["x210a", "x012a", "xa210", "x210\\na"],
+    "answer": 0,
+    "explanation": "Defers run LIFO at function return. 'x' prints first, then the loop defers in reverse (2,1,0), then the first-registered defer prints 'a' last."
+  },
+  {
+    "id": "go-d4-13",
+    "language": "go",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "What is wrong with this code?",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tch := make(chan int)\n\tch <- 1\n\tfmt.Println(<-ch)\n}",
+    "options": [
+      "Deadlock: the unbuffered send blocks because no goroutine is receiving",
+      "It prints 1 with no issue",
+      "Sending 1 panics on a nil channel",
+      "<-ch returns the zero value 0"
+    ],
+    "answer": 0,
+    "explanation": "An unbuffered channel send blocks until a receiver is ready. Since the receive runs on the same goroutine after the send, main blocks forever and the runtime reports a deadlock."
+  },
+  {
+    "id": "go-d4-14",
+    "language": "go",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "In Go generics, what does the constraint `comparable` permit on a type parameter T?",
+    "options": [
+      "Using == and != on values of type T",
+      "Using <, >, <=, >= on values of type T",
+      "Calling a Compare method on T",
+      "Sorting slices of T automatically"
+    ],
+    "answer": 0,
+    "explanation": "The predeclared constraint comparable allows == and != operators. Ordering operators like < require constraints from constraints.Ordered, not comparable."
+  },
+  {
+    "id": "go-d4-15",
+    "language": "go",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "package main\n\nimport \"fmt\"\n\nfunc f() (result int) {\n\tdefer func() { result *= 2 }()\n\tresult = 5\n\treturn 10\n}\n\nfunc main() {\n\tfmt.Println(f())\n}",
+    "options": ["20", "10", "5", "15"],
+    "answer": 0,
+    "explanation": "return 10 sets the named result to 10 before deferred functions run. The defer then doubles result to 20, and that final value is returned."
+  },
+  {
+    "id": "go-d4-16",
+    "language": "go",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Complete the select so it does not block when no channel is ready.",
+    "code": "select {\ncase v := <-ch:\n\tfmt.Println(v)\n____:\n\tfmt.Println(\"no value\")\n}",
+    "options": ["default", "case nil", "else", "case _"],
+    "answer": 0,
+    "explanation": "A default clause makes select non-blocking: if no case is ready, default runs immediately. Go's select has no 'else'; default is the keyword used."
+  }
+]

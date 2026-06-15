@@ -1,0 +1,171 @@
+[
+  {
+    "id": "html-css-d3-01",
+    "language": "html-css",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "In the CSS box model, which property's width does NOT contribute to the total rendered width of an element when box-sizing is the default 'content-box'?",
+    "options": ["margin", "border", "padding", "content"],
+    "answer": 0,
+    "explanation": "With content-box, the element's width covers only the content; padding and border are added to it to get the rendered box size, but margin is outside the box and only affects spacing, not the box's own width."
+  },
+  {
+    "id": "html-css-d3-02",
+    "language": "html-css",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the rule so the element is removed from layout flow and positioned relative to its nearest positioned ancestor.",
+    "code": ".badge {\n  position: ____;\n  top: 0;\n  right: 0;\n}",
+    "options": ["absolute", "relative", "static", "sticky"],
+    "answer": 0,
+    "explanation": "position: absolute removes the element from normal flow and offsets it relative to the nearest ancestor with a non-static position. relative keeps it in flow, and static ignores top/right."
+  },
+  {
+    "id": "html-css-d3-03",
+    "language": "html-css",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "Which selector has the highest specificity?",
+    "options": ["#main .list li", ".nav .item a:hover", "ul li.active", "a:hover"],
+    "answer": 0,
+    "explanation": "#main .list li scores one ID (1,1,1). The others have zero IDs: .nav .item a:hover is (0,3,1), ul li.active is (0,1,2), a:hover is (0,1,1). The ID gives the first option the highest specificity."
+  },
+  {
+    "id": "html-css-d3-04",
+    "language": "html-css",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "Vertical margins of adjacent block-level elements can collapse into a single margin equal to the larger of the two.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Margin collapsing means adjacent vertical margins combine into one margin equal to the larger value (not their sum), a classic CSS gotcha for block boxes in normal flow."
+  },
+  {
+    "id": "html-css-d3-05",
+    "language": "html-css",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "Given this CSS, what is the computed font-size of the <p> in pixels? Assume the root <html> font-size is the browser default of 16px.",
+    "code": "html { font-size: 16px; }\nbody { font-size: 1.5rem; }\np    { font-size: 2em; }",
+    "options": ["48px", "32px", "24px", "64px"],
+    "answer": 0,
+    "explanation": "rem is relative to the root, so body is 1.5 x 16 = 24px. em is relative to the parent's font-size, so p is 2 x 24 = 48px."
+  },
+  {
+    "id": "html-css-d3-06",
+    "language": "html-css",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This flex container should lay items out in a row that wraps to new lines. What is wrong?",
+    "code": ".container {\n  display: flex;\n  flex-direction: row;\n  flex-wrap: nowrap;\n}",
+    "options": ["flex-wrap should be 'wrap' to allow wrapping", "flex-direction should be 'column'", "display should be 'block'", "It needs justify-content: wrap"],
+    "answer": 0,
+    "explanation": "flex-wrap: nowrap forces all items onto a single line. To allow items to flow onto new lines, it must be set to 'wrap' (or use the flex-flow shorthand)."
+  },
+  {
+    "id": "html-css-d3-07",
+    "language": "html-css",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What does the CSS pseudo-class :nth-child(2n) select?",
+    "options": ["Every even-positioned child", "Every odd-positioned child", "Only the second child", "The second-to-last child"],
+    "answer": 0,
+    "explanation": "2n evaluates to 0, 2, 4, 6, ... so :nth-child(2n) matches the even-positioned children (equivalent to :nth-child(even)). Odd would be 2n+1."
+  },
+  {
+    "id": "html-css-d3-08",
+    "language": "html-css",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the declaration so the unitless value sets line spacing relative to the element's own font-size.",
+    "code": "p {\n  font-size: 18px;\n  line-height: ____;\n}",
+    "options": ["1.5", "1.5px", "150", "auto"],
+    "answer": 0,
+    "explanation": "A unitless line-height like 1.5 is a multiplier of the element's font-size (here 27px) and is inherited as the factor itself, which is the recommended approach. 1.5px would be far too small."
+  },
+  {
+    "id": "html-css-d3-09",
+    "language": "html-css",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "The HTML <article> and <section> elements are block-level semantic elements that carry no built-in styling beyond display: block.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Both <article> and <section> are semantic sectioning elements rendered as display: block by default with no special visual styling; their value is structural and accessibility-related, not presentational."
+  },
+  {
+    "id": "html-css-d3-10",
+    "language": "html-css",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This label is meant to be associated with the input so clicking it focuses the field, but it isn't working. What is the bug?",
+    "code": "<label for=\"email\">Email</label>\n<input type=\"email\" name=\"email\">",
+    "options": ["The input is missing an id matching the label's for value", "The label should use 'name' instead of 'for'", "type=\"email\" is invalid HTML", "The label must wrap the input to work"],
+    "answer": 0,
+    "explanation": "The for attribute must reference the input's id, but the input only has a name attribute. Adding id=\"email\" to the input establishes the association. (Wrapping also works but isn't required.)"
+  },
+  {
+    "id": "html-css-d3-11",
+    "language": "html-css",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "A paragraph with id=\"intro\" is styled by this CSS. What color will its text be?",
+    "code": "p { color: blue; }\np { color: green !important; }\n#intro { color: red; }",
+    "options": ["green", "red", "blue", "black"],
+    "answer": 0,
+    "explanation": "Even though #intro has higher specificity than the p rules, the !important flag on green overrides normal specificity, so the text renders green."
+  },
+  {
+    "id": "html-css-d3-12",
+    "language": "html-css",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "In CSS Grid, what does the value 'repeat(3, 1fr)' produce for grid-template-columns?",
+    "options": ["Three equal-width flexible columns", "Three columns each exactly 1 pixel wide", "One column repeated to fill 3fr", "Three rows of fractional height"],
+    "answer": 0,
+    "explanation": "repeat(3, 1fr) creates three columns, each taking one equal fraction (1fr) of the available space, so they share the container width evenly."
+  },
+  {
+    "id": "html-css-d3-13",
+    "language": "html-css",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "An element has width: 200px; padding: 20px; border: 5px solid; box-sizing: border-box. What is its total rendered width including the border?",
+    "code": ".card {\n  width: 200px;\n  padding: 20px;\n  border: 5px solid;\n  box-sizing: border-box;\n}",
+    "options": ["200px", "250px", "245px", "240px"],
+    "answer": 0,
+    "explanation": "With box-sizing: border-box, the declared width includes padding and border, so the rendered border-box width stays exactly 200px and the content area shrinks to fit."
+  },
+  {
+    "id": "html-css-d3-14",
+    "language": "html-css",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the media query so the rule applies only to viewports 768px wide or wider.",
+    "code": "@media (____: 768px) {\n  .sidebar { display: block; }\n}",
+    "options": ["min-width", "max-width", "width", "min-device-width"],
+    "answer": 0,
+    "explanation": "min-width: 768px matches viewports that are at least 768px wide, the standard mobile-first breakpoint. max-width would instead target viewports up to 768px."
+  },
+  {
+    "id": "html-css-d3-15",
+    "language": "html-css",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This rule is supposed to select <input> elements that are direct children of a <form>, but it selects all descendant inputs. What is the bug?",
+    "code": "form  input {\n  border: 1px solid gray;\n}",
+    "options": ["A space is the descendant combinator; use 'form > input' for direct children", "The selector needs a comma: 'form, input'", "It should be 'form + input' for children", "Child selection requires '::input'"],
+    "answer": 0,
+    "explanation": "A whitespace between selectors is the descendant combinator, matching inputs at any depth. The child combinator '>' (form > input) restricts the match to direct children only."
+  },
+  {
+    "id": "html-css-d3-16",
+    "language": "html-css",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "Which statement about the CSS z-index property is correct?",
+    "options": ["z-index only affects elements whose position is not static", "z-index works on any element regardless of positioning", "Higher z-index always means the element is on top, even across stacking contexts at any level", "z-index accepts only values between 0 and 100"],
+    "answer": 0,
+    "explanation": "z-index has no effect on statically positioned elements; the element must have position relative, absolute, fixed, or sticky (or be a flex/grid item) for z-index to apply."
+  }
+]

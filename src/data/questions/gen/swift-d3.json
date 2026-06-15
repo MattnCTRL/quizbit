@@ -1,0 +1,203 @@
+[
+  {
+    "id": "swift-d3-01",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "let nums = [1, 2, 3, 4]\nlet result = nums.reduce(0, +) / nums.count\nprint(result)",
+    "options": ["2", "2.5", "10", "3"],
+    "answer": 0,
+    "explanation": "reduce(0, +) sums to 10, and 10 / 4 is integer division yielding 2 (the .5 is truncated because both operands are Int)."
+  },
+  {
+    "id": "swift-d3-02",
+    "language": "swift",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What is the key difference between a struct and a class in Swift?",
+    "options": [
+      "Structs are value types (copied on assignment); classes are reference types (shared).",
+      "Structs cannot have methods; classes can.",
+      "Classes are value types; structs are reference types.",
+      "Structs are stored on the heap; classes on the stack."
+    ],
+    "answer": 0,
+    "explanation": "Structs have value semantics and are copied when assigned or passed, while classes are reference types where copies share the same instance."
+  },
+  {
+    "id": "swift-d3-03",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "let opt: Int? = nil\nlet value = opt ?? 5\nprint(value)",
+    "options": ["5", "nil", "0", "Optional(5)"],
+    "answer": 0,
+    "explanation": "The nil-coalescing operator ?? returns its right-hand default (5) when the optional on the left is nil."
+  },
+  {
+    "id": "swift-d3-04",
+    "language": "swift",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "In Swift, a String is a value type, so assigning one String to another copies it.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "String is a struct (value type) in Swift, so assignment produces an independent copy (with copy-on-write optimizing the underlying storage)."
+  },
+  {
+    "id": "swift-d3-05",
+    "language": "swift",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the code so it safely unwraps and prints name, otherwise skips.",
+    "code": "let name: String? = \"Ada\"\n____ let n = name {\n    print(n)\n}",
+    "options": ["if", "guard", "while", "switch"],
+    "answer": 0,
+    "explanation": "Optional binding with `if let` unwraps the optional and runs the block only when it is non-nil; `guard let` would require an else that exits scope."
+  },
+  {
+    "id": "swift-d3-06",
+    "language": "swift",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This code is meant to append to an array property but won't compile. What's the bug?",
+    "code": "struct Stack {\n    var items: [Int] = []\n    func push(_ x: Int) {\n        items.append(x)\n    }\n}",
+    "options": [
+      "push mutates a struct property, so it must be marked `mutating`.",
+      "items must be declared with `let`, not `var`.",
+      "append is not a valid array method.",
+      "The default value [] is invalid for [Int]."
+    ],
+    "answer": 0,
+    "explanation": "Methods on a struct that modify stored properties must be marked `mutating func`; otherwise self is immutable and append is rejected."
+  },
+  {
+    "id": "swift-d3-07",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "let s = \"hello\"\nprint(s.count, s.uppercased().count)",
+    "options": ["5 5", "5 6", "hello HELLO", "4 5"],
+    "answer": 0,
+    "explanation": "count returns the number of characters (5), and uppercasing does not change the character count, so both are 5."
+  },
+  {
+    "id": "swift-d3-08",
+    "language": "swift",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What does the `lazy` keyword do when applied to a stored property?",
+    "options": [
+      "Delays the property's initial value computation until it is first accessed.",
+      "Makes the property thread-safe automatically.",
+      "Caches the property on disk between launches.",
+      "Forces the property to be recomputed on every access."
+    ],
+    "answer": 0,
+    "explanation": "A `lazy` stored property's initializer runs only the first time the property is accessed, which is useful for expensive setup; the value is then stored."
+  },
+  {
+    "id": "swift-d3-09",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "let a = [3, 1, 2]\nlet b = a.sorted(by: >)\nprint(b)",
+    "options": ["[3, 2, 1]", "[1, 2, 3]", "[3, 1, 2]", "[2, 1, 3]"],
+    "answer": 0,
+    "explanation": "sorted(by: >) orders elements in descending order using the greater-than predicate, giving [3, 2, 1]."
+  },
+  {
+    "id": "swift-d3-10",
+    "language": "swift",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the enum so each case carries an associated Int value.",
+    "code": "enum Outcome {\n    case success(____)\n    case failure\n}",
+    "options": ["Int", "Int = 0", "value: Int()", "@Int"],
+    "answer": 0,
+    "explanation": "An associated value is declared by writing the type in parentheses after the case name, e.g. case success(Int)."
+  },
+  {
+    "id": "swift-d3-11",
+    "language": "swift",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This closure creates a retain cycle. Which fix breaks it?",
+    "code": "class VM {\n    var onDone: (() -> Void)?\n    func setup() {\n        onDone = { self.run() }\n    }\n    func run() {}\n}",
+    "options": [
+      "Capture self weakly: `onDone = { [weak self] in self?.run() }`.",
+      "Mark onDone as `let` instead of `var`.",
+      "Remove the parentheses from `self.run()`.",
+      "Make run() a static method."
+    ],
+    "answer": 0,
+    "explanation": "The closure strongly captures self while self holds the closure, creating a cycle; a `[weak self]` capture list breaks the strong reference."
+  },
+  {
+    "id": "swift-d3-12",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "let dict = [\"a\": 1, \"b\": 2]\nlet v = dict[\"c\", default: 0]\nprint(v)",
+    "options": ["0", "nil", "Optional(0)", "fatal error"],
+    "answer": 0,
+    "explanation": "Subscripting with a default returns the provided default (0) when the key is absent, and unlike a plain subscript it yields a non-optional value."
+  },
+  {
+    "id": "swift-d3-13",
+    "language": "swift",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What does the `defer` statement guarantee?",
+    "options": [
+      "Its block runs when the enclosing scope exits, regardless of how it exits.",
+      "Its block runs before any other code in the function.",
+      "Its block runs only if the function throws an error.",
+      "Its block runs on a background thread after the function returns."
+    ],
+    "answer": 0,
+    "explanation": "A `defer` block executes when control leaves the current scope (via return, throw, or normal fall-through), making it ideal for cleanup."
+  },
+  {
+    "id": "swift-d3-14",
+    "language": "swift",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "let words = [\"apple\", \"kiwi\", \"banana\"]\nlet long = words.filter { $0.count > 4 }\nprint(long)",
+    "options": ["[\"apple\", \"banana\"]", "[\"kiwi\"]", "[\"banana\"]", "[\"apple\", \"kiwi\", \"banana\"]"],
+    "answer": 0,
+    "explanation": "filter keeps elements whose count exceeds 4: \"apple\" (5) and \"banana\" (6) pass, while \"kiwi\" (4) does not."
+  },
+  {
+    "id": "swift-d3-15",
+    "language": "swift",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "Force-unwrapping a nil optional with the `!` operator triggers a runtime crash.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Applying `!` to a nil optional causes a runtime trap (fatal error); it does not return a default or nil, which is why optional binding is preferred."
+  },
+  {
+    "id": "swift-d3-16",
+    "language": "swift",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This function should return the first even number or nil, but it has a logic bug. What's wrong?",
+    "code": "func firstEven(_ a: [Int]) -> Int? {\n    for n in a {\n        if n % 2 == 1 {\n            return n\n        }\n    }\n    return nil\n}",
+    "options": [
+      "The condition should be `n % 2 == 0` to test for even numbers.",
+      "The function should return [Int] instead of Int?.",
+      "The loop should iterate over indices, not values.",
+      "return nil is unreachable and should be removed."
+    ],
+    "answer": 0,
+    "explanation": "n % 2 == 1 is true for odd numbers; to find the first even value the remainder check must be `n % 2 == 0`."
+  }
+]

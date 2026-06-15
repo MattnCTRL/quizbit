@@ -1,0 +1,182 @@
+[
+  {
+    "id": "typescript-d2-01",
+    "language": "typescript",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "const nums: number[] = [3, 1, 2];\nconsole.log(nums.filter(n => n > 1).length);",
+    "options": ["2", "3", "1", "[2,3]"],
+    "answer": 0,
+    "explanation": "filter keeps elements greater than 1, giving [3, 2], so its length is 2."
+  },
+  {
+    "id": "typescript-d2-02",
+    "language": "typescript",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "Which type annotation declares a variable that may hold a string OR null?",
+    "options": ["let x: string | null", "let x: string & null", "let x: string?null", "let x: string, null"],
+    "answer": 0,
+    "explanation": "A union type uses the | operator, so string | null permits either a string or null. The & creates an intersection, which is not what we want here."
+  },
+  {
+    "id": "typescript-d2-03",
+    "language": "typescript",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the code so it logs the number of characters in the string.",
+    "code": "const name: string = \"Quizbit\";\nconsole.log(name.____);",
+    "options": ["length", "size", "count", "size()"],
+    "answer": 0,
+    "explanation": "Strings expose their character count via the length property, which here is 7."
+  },
+  {
+    "id": "typescript-d2-04",
+    "language": "typescript",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "In TypeScript, the 'unknown' type can be assigned to any other type without a check or cast.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "unknown is the type-safe counterpart of any: you must narrow or assert it before assigning it to a more specific type."
+  },
+  {
+    "id": "typescript-d2-05",
+    "language": "typescript",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "const arr = [1, 2, 3, 4];\nconst total = arr.reduce((acc, n) => acc + n, 0);\nconsole.log(total);",
+    "options": ["10", "24", "1234", "0"],
+    "answer": 0,
+    "explanation": "reduce sums all elements starting from 0: 0+1+2+3+4 = 10."
+  },
+  {
+    "id": "typescript-d2-06",
+    "language": "typescript",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This function should return double the input, but it has a bug. What is wrong?",
+    "code": "function double(n: number): number {\n  return n * 2\n}\nconsole.log(double(\"5\"));",
+    "options": [
+      "Passing the string \"5\" violates the number parameter type",
+      "The function is missing a return type",
+      "n * 2 is invalid syntax",
+      "console.log cannot print numbers"
+    ],
+    "answer": 0,
+    "explanation": "double expects a number, but \"5\" is a string, so TypeScript reports a type error at the call site."
+  },
+  {
+    "id": "typescript-d2-07",
+    "language": "typescript",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "What is the result type of the expression typeof 42 in TypeScript/JavaScript at runtime?",
+    "options": ["\"number\"", "\"integer\"", "\"int\"", "42"],
+    "answer": 0,
+    "explanation": "The typeof operator returns the string \"number\" for any numeric value, including integers."
+  },
+  {
+    "id": "typescript-d2-08",
+    "language": "typescript",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the loop so it logs each element of the array.",
+    "code": "const colors = [\"red\", \"green\"];\nfor (const c ____ colors) {\n  console.log(c);\n}",
+    "options": ["of", "in", "from", "at"],
+    "answer": 0,
+    "explanation": "for...of iterates over the values of an iterable like an array; for...in would iterate over the index keys instead."
+  },
+  {
+    "id": "typescript-d2-09",
+    "language": "typescript",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "const s = \"hello world\";\nconsole.log(s.toUpperCase().slice(0, 5));",
+    "options": ["HELLO", "WORLD", "hello", "HELLO WORLD"],
+    "answer": 0,
+    "explanation": "toUpperCase yields \"HELLO WORLD\", and slice(0, 5) takes the first five characters, \"HELLO\"."
+  },
+  {
+    "id": "typescript-d2-10",
+    "language": "typescript",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "Which keyword declares a variable whose binding cannot be reassigned?",
+    "options": ["const", "let", "var", "final"],
+    "answer": 0,
+    "explanation": "const creates a block-scoped binding that cannot be reassigned. let and var allow reassignment, and final is not a JavaScript/TypeScript keyword."
+  },
+  {
+    "id": "typescript-d2-11",
+    "language": "typescript",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "const x: number = 5;\nconst label = x > 3 ? \"big\" : \"small\";\nconsole.log(label);",
+    "options": ["big", "small", "true", "5"],
+    "answer": 0,
+    "explanation": "The ternary checks x > 3, which is true for 5, so label is assigned \"big\"."
+  },
+  {
+    "id": "typescript-d2-12",
+    "language": "typescript",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This interface usage has a bug. What is wrong?",
+    "code": "interface User {\n  name: string;\n  age: number;\n}\nconst u: User = { name: \"Ada\" };",
+    "options": [
+      "The required property 'age' is missing from the object",
+      "Interfaces cannot have number properties",
+      "The interface name must be lowercase",
+      "string and number cannot appear in the same interface"
+    ],
+    "answer": 0,
+    "explanation": "User declares age as a required property, so omitting it makes the object literal incompatible with the type."
+  },
+  {
+    "id": "typescript-d2-13",
+    "language": "typescript",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "Array.prototype.push returns the new length of the array, not the array itself.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "push mutates the array in place and returns its new length as a number."
+  },
+  {
+    "id": "typescript-d2-14",
+    "language": "typescript",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the code so it converts the string to an integer.",
+    "code": "const raw = \"42\";\nconst n: number = ____(raw, 10);\nconsole.log(n + 1);",
+    "options": ["parseInt", "Number.toInt", "toNumber", "Integer.parse"],
+    "answer": 0,
+    "explanation": "parseInt(raw, 10) parses the string as a base-10 integer, giving 42 so the output is 43. The other options are not real JavaScript/TypeScript functions."
+  },
+  {
+    "id": "typescript-d2-15",
+    "language": "typescript",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "const a = [1, 2, 3];\nconst b = a.map(n => n * n);\nconsole.log(b.join(\",\"));",
+    "options": ["1,4,9", "2,4,6", "1,2,3", "[1,4,9]"],
+    "answer": 0,
+    "explanation": "map squares each element to [1, 4, 9], and join(\",\") produces the string \"1,4,9\"."
+  },
+  {
+    "id": "typescript-d2-16",
+    "language": "typescript",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "Which array method tests whether an array contains a specific value, returning a boolean?",
+    "options": ["includes", "find", "indexOf", "contains"],
+    "answer": 0,
+    "explanation": "includes returns true or false based on whether the value is present. find returns the element (or undefined), indexOf returns a number, and contains is not a standard array method."
+  }
+]

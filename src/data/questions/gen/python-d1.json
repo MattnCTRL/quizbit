@@ -1,0 +1,182 @@
+[
+  {
+    "id": "python-d1-01",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "print(\"Hello\" + \" \" + \"World\")",
+    "options": ["Hello World", "HelloWorld", "Hello + World", "\"Hello\" \"World\""],
+    "answer": 0,
+    "explanation": "The + operator concatenates strings, joining \"Hello\", a space, and \"World\" into \"Hello World\"."
+  },
+  {
+    "id": "python-d1-02",
+    "language": "python",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which keyword is used to define a function in Python?",
+    "options": ["def", "func", "function", "define"],
+    "answer": 0,
+    "explanation": "Python uses the def keyword to define a function. func, function, and define are not Python keywords."
+  },
+  {
+    "id": "python-d1-03",
+    "language": "python",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the code so it prints the text on screen.",
+    "code": "____(\"Quizbit\")",
+    "options": ["print", "echo", "console.log", "printf"],
+    "answer": 0,
+    "explanation": "print() is Python's built-in function for displaying output. echo, console.log, and printf belong to other languages."
+  },
+  {
+    "id": "python-d1-04",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "x = 5\ny = 2\nprint(x + y)",
+    "options": ["7", "52", "10", "x + y"],
+    "answer": 0,
+    "explanation": "x and y are integers, so x + y performs numeric addition giving 7, not string concatenation."
+  },
+  {
+    "id": "python-d1-05",
+    "language": "python",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "In Python, a line starting with the # symbol is treated as a comment and ignored when the program runs.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "The # symbol begins a comment in Python, and everything after it on that line is ignored by the interpreter."
+  },
+  {
+    "id": "python-d1-06",
+    "language": "python",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which of these is the correct way to assign the value 10 to a variable named count?",
+    "options": ["count = 10", "count == 10", "10 = count", "int count = 10"],
+    "answer": 0,
+    "explanation": "A single = is the assignment operator. == is for comparison, and Python does not declare variable types like int count."
+  },
+  {
+    "id": "python-d1-07",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "print(type(5))",
+    "options": ["<class 'int'>", "<class 'float'>", "int", "5"],
+    "answer": 0,
+    "explanation": "type(5) returns the int class, and printing it shows <class 'int'> because 5 is a whole number."
+  },
+  {
+    "id": "python-d1-08",
+    "language": "python",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the loop so it repeats while count is less than 3.",
+    "code": "count = 0\n____ count < 3:\n    count = count + 1",
+    "options": ["while", "loop", "repeat", "until"],
+    "answer": 0,
+    "explanation": "The while keyword starts a loop that runs as long as the condition is true. loop, repeat, and until are not Python keywords."
+  },
+  {
+    "id": "python-d1-09",
+    "language": "python",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This code should print Hello but raises an error. What is wrong?",
+    "code": "print(Hello)",
+    "options": [
+      "Hello is missing quotes, so Python treats it as an undefined variable",
+      "print must be capitalized as Print",
+      "There is a missing semicolon at the end",
+      "print needs square brackets instead of parentheses"
+    ],
+    "answer": 0,
+    "explanation": "Without quotes, Hello is read as a variable name, which is undefined and raises a NameError. It should be print(\"Hello\")."
+  },
+  {
+    "id": "python-d1-10",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "print(10 / 2)",
+    "options": ["5.0", "5", "2.0", "10/2"],
+    "answer": 0,
+    "explanation": "The / operator always performs true division and returns a float, so 10 / 2 is 5.0, not 5."
+  },
+  {
+    "id": "python-d1-11",
+    "language": "python",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "What is the data type of the value True in Python?",
+    "options": ["bool", "int", "str", "logic"],
+    "answer": 0,
+    "explanation": "True and False are values of the bool (boolean) type. There is no logic type in Python."
+  },
+  {
+    "id": "python-d1-12",
+    "language": "python",
+    "type": "find-bug",
+    "difficulty": 1,
+    "prompt": "This if statement causes an error. What needs to be fixed?",
+    "code": "if 5 > 3\n    print(\"yes\")",
+    "options": [
+      "The condition needs a colon at the end of the if line",
+      "The greater-than operator should be => instead of >",
+      "print should not be indented",
+      "if should be written as IF"
+    ],
+    "answer": 0,
+    "explanation": "Python requires a colon after the if condition. Without it, the code raises a SyntaxError; the line should be if 5 > 3:."
+  },
+  {
+    "id": "python-d1-13",
+    "language": "python",
+    "type": "fill-blank",
+    "difficulty": 1,
+    "prompt": "Complete the code so the list contains three items.",
+    "code": "fruits = ____\"apple\", \"pear\", \"plum\"]",
+    "options": ["[", "(", "{", "<"],
+    "answer": 0,
+    "explanation": "A Python list is created with square brackets. Parentheses make a tuple, and curly braces make a set or dictionary."
+  },
+  {
+    "id": "python-d1-14",
+    "language": "python",
+    "type": "code-output",
+    "difficulty": 1,
+    "prompt": "What does this print?",
+    "code": "name = \"Sam\"\nprint(len(name))",
+    "options": ["3", "4", "Sam", "\"Sam\""],
+    "answer": 0,
+    "explanation": "len() returns the number of characters in the string \"Sam\", which is 3."
+  },
+  {
+    "id": "python-d1-15",
+    "language": "python",
+    "type": "true-false",
+    "difficulty": 1,
+    "prompt": "In Python, the values \"5\" and 5 are equal because they both represent the number five.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "\"5\" is a string and 5 is an integer; they are different types and \"5\" == 5 evaluates to False."
+  },
+  {
+    "id": "python-d1-16",
+    "language": "python",
+    "type": "multiple-choice",
+    "difficulty": 1,
+    "prompt": "Which symbol is used in Python to get the remainder of a division?",
+    "options": ["%", "//", "/", "*"],
+    "answer": 0,
+    "explanation": "The % (modulo) operator returns the remainder. // does floor division, / does true division, and * is multiplication."
+  }
+]

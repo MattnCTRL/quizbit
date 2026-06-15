@@ -1,0 +1,208 @@
+[
+  {
+    "id": "sql-d4-01",
+    "language": "sql",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "Given a table t(x) with rows 1, 2, NULL, what does this return?",
+    "code": "SELECT COUNT(*), COUNT(x), SUM(x)\nFROM t;",
+    "options": ["3, 2, 3", "3, 3, 3", "2, 2, 3", "3, 2, NULL"],
+    "answer": 0,
+    "explanation": "COUNT(*) counts all rows (3), COUNT(x) skips NULLs (2), and SUM ignores NULLs giving 1+2=3."
+  },
+  {
+    "id": "sql-d4-02",
+    "language": "sql",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "What is the key difference between WHERE and HAVING in a grouped query?",
+    "options": [
+      "WHERE filters rows before grouping; HAVING filters groups after aggregation",
+      "HAVING filters rows before grouping; WHERE filters after aggregation",
+      "They are interchangeable and always produce identical results",
+      "WHERE can use aggregate functions but HAVING cannot"
+    ],
+    "answer": 0,
+    "explanation": "WHERE is applied to individual rows prior to GROUP BY, while HAVING filters the resulting groups and may reference aggregate functions."
+  },
+  {
+    "id": "sql-d4-03",
+    "language": "sql",
+    "type": "true-false",
+    "difficulty": 4,
+    "prompt": "In standard SQL, the comparison NULL = NULL evaluates to TRUE.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "Comparing NULL with = yields UNKNOWN, not TRUE; use IS NULL or IS NOT DISTINCT FROM to test for null-equality."
+  },
+  {
+    "id": "sql-d4-04",
+    "language": "sql",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "For sales(amount) with values 10, 20, 20, 30, what does this window query return for the row with amount = 20 (either one) as its rank?",
+    "code": "SELECT amount,\n       RANK() OVER (ORDER BY amount) AS r\nFROM sales;",
+    "options": ["2", "1", "3", "4"],
+    "answer": 0,
+    "explanation": "RANK assigns 1 to amount 10, then both 20s get rank 2, and the next distinct value (30) skips to rank 4."
+  },
+  {
+    "id": "sql-d4-05",
+    "language": "sql",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Complete the recursive CTE to count from 1 to 5.",
+    "code": "WITH RECURSIVE nums(n) AS (\n  SELECT 1\n  ____ ALL\n  SELECT n + 1 FROM nums WHERE n < 5\n)\nSELECT n FROM nums;",
+    "options": ["UNION", "INTERSECT", "JOIN", "EXCEPT"],
+    "answer": 0,
+    "explanation": "A recursive CTE combines the anchor and recursive members with UNION ALL (or UNION); the other set operators are not valid recursion connectors."
+  },
+  {
+    "id": "sql-d4-06",
+    "language": "sql",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This query is meant to find departments with no employees. What is the bug?",
+    "code": "SELECT d.name\nFROM departments d\nLEFT JOIN employees e ON e.dept_id = d.id\nWHERE e.dept_id != NULL;",
+    "options": [
+      "e.dept_id != NULL is always UNKNOWN; it should be e.dept_id IS NULL",
+      "LEFT JOIN should be INNER JOIN",
+      "The ON clause should compare d.id to e.id",
+      "GROUP BY d.name is required"
+    ],
+    "answer": 0,
+    "explanation": "Comparison with NULL using != never returns TRUE, so no rows match; to find unmatched departments you must test e.dept_id IS NULL."
+  },
+  {
+    "id": "sql-d4-07",
+    "language": "sql",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this expression evaluate to?",
+    "code": "SELECT COALESCE(NULL, NULLIF(5, 5), 7);",
+    "options": ["7", "5", "NULL", "0"],
+    "answer": 0,
+    "explanation": "NULLIF(5,5) returns NULL because the arguments are equal, so COALESCE skips the first two NULLs and returns 7."
+  },
+  {
+    "id": "sql-d4-08",
+    "language": "sql",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "What does the SQL clause WHERE x IN (SELECT y FROM t) do when the subquery returns a NULL among its values and x has no match?",
+    "options": [
+      "The predicate evaluates to UNKNOWN, so the row is excluded",
+      "It throws a runtime error",
+      "It evaluates to TRUE and includes the row",
+      "NULL is automatically treated as 0 for the comparison"
+    ],
+    "answer": 0,
+    "explanation": "IN expands to a series of OR equality tests; an unmatched value combined with a NULL in the list yields UNKNOWN rather than FALSE, so the row is not returned. This is the classic NOT IN / NULL pitfall in its IN form."
+  },
+  {
+    "id": "sql-d4-09",
+    "language": "sql",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This query should return employees earning more than the average salary. Why might it behave unexpectedly?",
+    "code": "SELECT name, salary\nFROM employees\nWHERE salary > AVG(salary);",
+    "options": [
+      "Aggregate functions cannot appear in WHERE; this requires a subquery for AVG(salary)",
+      "AVG should be SUM divided by COUNT manually",
+      "salary must be cast to a numeric type first",
+      "The query needs DISTINCT to remove duplicates"
+    ],
+    "answer": 0,
+    "explanation": "Aggregates are not allowed directly in WHERE; you must compute the average in a subquery, e.g. WHERE salary > (SELECT AVG(salary) FROM employees)."
+  },
+  {
+    "id": "sql-d4-10",
+    "language": "sql",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "For t(g, v) with rows (A,1),(A,2),(B,3), what does this produce per group?",
+    "code": "SELECT g,\n       SUM(v) OVER (PARTITION BY g ORDER BY v) AS running\nFROM t\nORDER BY g, v;",
+    "options": [
+      "A,1 then A,3 then B,3",
+      "A,3 then A,3 then B,3",
+      "A,1 then A,2 then B,3",
+      "A,3 then B,3 only"
+    ],
+    "answer": 0,
+    "explanation": "With ORDER BY in the window, SUM is a running total within each partition: A yields 1 then 1+2=3, and B yields 3."
+  },
+  {
+    "id": "sql-d4-11",
+    "language": "sql",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Complete the query to keep only the first row of each (user_id) group, ordered by created_at.",
+    "code": "SELECT * FROM (\n  SELECT *,\n    ROW_NUMBER() OVER (\n      PARTITION BY user_id ____ created_at) AS rn\n  FROM events\n) s\nWHERE rn = 1;",
+    "options": ["ORDER BY", "GROUP BY", "PARTITION BY", "SORT BY"],
+    "answer": 0,
+    "explanation": "Window functions order rows within a partition using ORDER BY; ROW_NUMBER then numbers them so rn = 1 selects the earliest event per user."
+  },
+  {
+    "id": "sql-d4-12",
+    "language": "sql",
+    "type": "true-false",
+    "difficulty": 4,
+    "prompt": "A CROSS JOIN of a table with M rows and a table with N rows produces M * N rows.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "A CROSS JOIN is the Cartesian product, pairing every row of the first table with every row of the second, yielding M * N rows."
+  },
+  {
+    "id": "sql-d4-13",
+    "language": "sql",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "Which set operator returns rows that are in the first query's result but NOT in the second's, removing duplicates?",
+    "options": ["EXCEPT", "UNION ALL", "INTERSECT", "FULL OUTER JOIN"],
+    "answer": 0,
+    "explanation": "EXCEPT (called MINUS in some dialects) returns distinct rows from the first result set that do not appear in the second; INTERSECT returns common rows."
+  },
+  {
+    "id": "sql-d4-14",
+    "language": "sql",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "Assuming integer division, what does this return in PostgreSQL?",
+    "code": "SELECT 7 / 2 AS a, 7 % 2 AS b, 7.0 / 2 AS c;",
+    "options": [
+      "3, 1, 3.5",
+      "3.5, 1, 3.5",
+      "3, 1, 3",
+      "4, 1, 3.5"
+    ],
+    "answer": 0,
+    "explanation": "Integer/integer division truncates toward zero (7/2 = 3), modulo gives the remainder (1), but introducing a numeric literal 7.0 forces decimal division (3.5)."
+  },
+  {
+    "id": "sql-d4-15",
+    "language": "sql",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This query should list each customer with their total order count, including customers with zero orders. What is wrong?",
+    "code": "SELECT c.name, COUNT(*) AS orders\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id\nGROUP BY c.name;",
+    "options": [
+      "COUNT(*) counts the joined NULL row as 1; use COUNT(o.id) to get 0 for customers with no orders",
+      "LEFT JOIN should be RIGHT JOIN",
+      "GROUP BY must include o.id",
+      "COUNT(*) cannot be aliased as orders"
+    ],
+    "answer": 0,
+    "explanation": "For an unmatched customer the LEFT JOIN produces one row with NULL order columns, so COUNT(*) returns 1; counting a non-null order column like COUNT(o.id) correctly yields 0."
+  },
+  {
+    "id": "sql-d4-16",
+    "language": "sql",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Complete the clause so the query returns departments where EVERY employee earns over 50000 (no employee earns 50000 or less).",
+    "code": "SELECT dept_id\nFROM employees\nGROUP BY dept_id\nHAVING ____(CASE WHEN salary <= 50000 THEN 1 ELSE 0 END) = 0;",
+    "options": ["SUM", "AVG", "MAX", "COUNT"],
+    "answer": 0,
+    "explanation": "Mapping low earners to 1 and others to 0, a SUM of 0 means no employee in the group earns 50000 or less. COUNT would count every row regardless of the CASE value, never yielding 0 for a non-empty group."
+  }
+]

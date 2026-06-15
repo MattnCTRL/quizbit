@@ -1,0 +1,172 @@
+[
+  {
+    "id": "html-css-d5-01",
+    "language": "html-css",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "Which value of the CSS 'contain' property establishes layout, paint, style, and size containment all at once?",
+    "options": ["strict", "content", "all", "isolate"],
+    "answer": 0,
+    "explanation": "'contain: strict' is shorthand for 'size layout paint style'. 'content' applies layout, paint, and style but NOT size containment."
+  },
+  {
+    "id": "html-css-d5-02",
+    "language": "html-css",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "Given the CSS, what is the computed content width of the .box element?",
+    "code": ".box {\n  width: 100px;\n  padding: 10px;\n  border: 5px solid;\n  box-sizing: border-box;\n}",
+    "options": ["70px", "100px", "130px", "80px"],
+    "answer": 0,
+    "explanation": "With box-sizing: border-box, the width includes padding and border. The content width is 100 - 2*10 - 2*5 = 70px."
+  },
+  {
+    "id": "html-css-d5-03",
+    "language": "html-css",
+    "type": "true-false",
+    "difficulty": 5,
+    "prompt": "An element with 'position: absolute' is positioned relative to its nearest ancestor that has a 'transform', 'filter', or 'perspective' value other than 'none', even if that ancestor is 'position: static'.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "A non-none transform, filter, or perspective creates a containing block for absolutely positioned descendants, so a static-positioned ancestor with such a property becomes the reference."
+  },
+  {
+    "id": "html-css-d5-04",
+    "language": "html-css",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "What does an empty 'srcset' attribute combined with the 'sizes' attribute on an <img> cause the browser to use to select the resource?",
+    "options": ["The 'src' attribute, ignoring sizes", "The largest candidate by density", "A 1x density default of 'src'", "It throws a parse error and renders nothing"],
+    "answer": 0,
+    "explanation": "With an empty/absent srcset, there are no candidates, so the browser falls back to the 'src' attribute and 'sizes' has no effect."
+  },
+  {
+    "id": "html-css-d5-05",
+    "language": "html-css",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "Which color wins for the <p>, given equal CSS source order?",
+    "code": "/* selector specificities */\n#main p { color: red; }\np.note.note { color: blue; }\nbody p[class] { color: green; }",
+    "options": ["red", "blue", "green", "black"],
+    "answer": 0,
+    "explanation": "Specificity: #main p = (1,0,1); p.note.note = (0,2,1); body p[class] = (0,1,2). The ID selector's (1,0,1) outranks both class-based selectors, so red wins."
+  },
+  {
+    "id": "html-css-d5-06",
+    "language": "html-css",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Complete the property so the pseudo-element generated content exposes alternative text to the accessibility tree.",
+    "code": ".badge::before {\n  content: \"New\" / \"New item\";\n}\n/* The text after the ____ is the alt text exposed to AT */",
+    "options": ["slash (/)", "comma (,)", "pipe (|)", "colon (:)"],
+    "answer": 0,
+    "explanation": "In the CSS 'content' property, the part after a slash specifies the alternative text exposed to the accessibility tree (e.g., content: \"New\" / \"New item\")."
+  },
+  {
+    "id": "html-css-d5-07",
+    "language": "html-css",
+    "type": "find-bug",
+    "difficulty": 5,
+    "prompt": "This rule is meant to size the grid items to fill available tracks but the 'fr' calculation overflows the container. What is the bug?",
+    "code": ".grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 20px;\n}\n.grid > * {\n  min-width: 300px;\n}",
+    "options": ["min-width on items prevents 1fr tracks from shrinking below 300px, causing overflow", "gap cannot be used with fr units", "repeat(3, 1fr) is invalid syntax", "grid-template-columns needs an explicit width sum"],
+    "answer": 0,
+    "explanation": "Grid items have an automatic minimum size equal to their min-width/content size; min-width: 300px stops 1fr tracks from shrinking, so three 300px items plus gaps overflow narrow containers. Using minmax(0, 1fr) avoids this."
+  },
+  {
+    "id": "html-css-d5-08",
+    "language": "html-css",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "After this stacking setup, which element paints on top?",
+    "code": "<div class=\"a\">A</div>  <!-- position:relative; z-index:1 -->\n<div class=\"b\">B</div>  <!-- position:relative; z-index:auto -->\n<div class=\"c\">C</div>  <!-- position:relative; z-index:1; opacity:0.99 -->",
+    "options": ["C", "A", "B", "They tie; last in DOM wins"],
+    "answer": 0,
+    "explanation": "A and C both have z-index:1; among equal z-index siblings, later DOM order paints on top, so C (last) wins over A. B (auto) sits below both."
+  },
+  {
+    "id": "html-css-d5-09",
+    "language": "html-css",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "Which CSS feature lets a normally-positioned child opt out of being clipped by an ancestor's 'overflow: hidden' for painting, in browsers that support it?",
+    "options": ["No standard property does this; overflow clipping always applies", "isolation: isolate", "clip-path: none", "overflow-clip-margin"],
+    "answer": 0,
+    "explanation": "There is no standard way for a normally-positioned descendant to escape an ancestor's overflow clipping; 'overflow-clip-margin' only extends the clip region of 'overflow: clip', it does not let children escape."
+  },
+  {
+    "id": "html-css-d5-10",
+    "language": "html-css",
+    "type": "true-false",
+    "difficulty": 5,
+    "prompt": "Setting 'will-change: transform' on many elements simultaneously is a recommended optimization because it permanently promotes them to their own GPU layers.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "Overusing will-change wastes memory by creating many compositor layers and can hurt performance; the spec advises applying it sparingly and removing it when the change is done."
+  },
+  {
+    "id": "html-css-d5-11",
+    "language": "html-css",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this calc() resolve to for the width?",
+    "code": ".el {\n  --gap: 16px;\n  width: calc(100% / 3 - var(--gap) * 2 / 3);\n}",
+    "options": ["A valid width: one-third of the parent minus 32px/3", "Invalid: cannot mix % and px in calc", "Invalid: var() not allowed in calc", "0px because var resolves to a string"],
+    "answer": 0,
+    "explanation": "calc() can mix units like % and px and supports var(). The expression evaluates per-axis at layout time to 100%/3 minus about 10.67px, a valid length."
+  },
+  {
+    "id": "html-css-d5-12",
+    "language": "html-css",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Complete the at-rule so styles apply only when the user has not requested reduced motion.",
+    "code": "@media (prefers-reduced-motion: ____) {\n  .spinner { animation: spin 1s linear infinite; }\n}",
+    "options": ["no-preference", "none", "false", "reduce: 0"],
+    "answer": 0,
+    "explanation": "The 'prefers-reduced-motion' media feature accepts 'no-preference' (no reduction requested) or 'reduce'. 'no-preference' is the correct token to enable motion."
+  },
+  {
+    "id": "html-css-d5-13",
+    "language": "html-css",
+    "type": "find-bug",
+    "difficulty": 5,
+    "prompt": "The author intends the <dialog> to trap focus and dim the page, but it appears inline without a backdrop. What is the bug?",
+    "code": "<dialog id=\"d\">Hello</dialog>\n<script>\n  document.getElementById('d').show();\n</script>",
+    "options": ["show() opens a non-modal dialog with no ::backdrop; use showModal()", "The 'open' attribute must be removed before calling show()", "<dialog> requires a <form method=dialog> to render a backdrop", "::backdrop only works with the 'open' attribute, not JS"],
+    "answer": 0,
+    "explanation": "show() opens a non-modal dialog that does not render the ::backdrop or trap focus. showModal() is required for the top-layer modal behavior with a backdrop."
+  },
+  {
+    "id": "html-css-d5-14",
+    "language": "html-css",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "In a flex container with 'flex-wrap: wrap', what does 'align-content' control that 'align-items' does not?",
+    "options": ["Spacing/distribution of the flex lines as a group on the cross axis", "Alignment of items within a single line", "Alignment along the main axis", "The order in which lines are filled"],
+    "answer": 0,
+    "explanation": "align-content distributes the multiple flex lines along the cross axis (only meaningful when wrapping). align-items aligns items within their own line."
+  },
+  {
+    "id": "html-css-d5-15",
+    "language": "html-css",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "Two adjacent block siblings have margins as shown. What is the rendered vertical gap between them?",
+    "code": ".top    { margin-bottom: 30px; }\n.bottom { margin-top: 20px; }\n/* both are in-flow block boxes, no padding/border between */",
+    "options": ["30px", "50px", "20px", "10px"],
+    "answer": 0,
+    "explanation": "Adjacent vertical margins collapse to the larger of the two, so max(30px, 20px) = 30px, not the sum 50px."
+  },
+  {
+    "id": "html-css-d5-16",
+    "language": "html-css",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Complete the selector so it matches any <li> that is the only child of its parent.",
+    "code": "li:____ {\n  list-style: none;\n}",
+    "options": ["only-child", "first-of-type:last-of-type", "nth-child(1):only", "single-child"],
+    "answer": 0,
+    "explanation": "':only-child' matches an element that is the sole child of its parent. ':first-of-type:last-of-type' would match an only li even with non-li siblings, so it is not equivalent."
+  }
+]

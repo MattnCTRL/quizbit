@@ -1,65 +1,171 @@
-import Image from "next/image";
+"use client";
 
-export default function Home() {
+import { useEffect, useMemo, useState } from "react";
+import { AnimatePresence } from "motion/react";
+import Background from "@/components/ui/Background";
+import Logo from "@/components/ui/Logo";
+import HomeScreen from "@/components/screens/HomeScreen";
+import LanguageSelectScreen from "@/components/screens/LanguageSelectScreen";
+import ModeSelectScreen from "@/components/screens/ModeSelectScreen";
+import GameScreen from "@/components/screens/GameScreen";
+import ResultsScreen from "@/components/screens/ResultsScreen";
+import { countsByLanguage, TOTAL_QUESTIONS } from "@/lib/questions";
+import {
+  EMPTY_STATS,
+  loadSettings,
+  loadStats,
+  recordRun,
+  saveSettings,
+  type Stats,
+} from "@/lib/storage";
+import { sfx } from "@/lib/sound";
+import type { GameMode, LanguageId, RunResult, Screen } from "@/lib/types";
+
+export default function Page() {
+  const [view, setView] = useState<Screen>("home");
+  const [scope, setScope] = useState<LanguageId | "surprise">("surprise");
+  const [mode, setMode] = useState<GameMode>("classic");
+  const [runId, setRunId] = useState(0);
+  const [result, setResult] = useState<RunResult | null>(null);
+  const [resultMeta, setResultMeta] = useState({
+    isBest: false,
+    isRankUp: false,
+  });
+  const [stats, setStats] = useState<Stats>(EMPTY_STATS);
+  const [muted, setMuted] = useState(false);
+
+  const counts = useMemo(() => countsByLanguage(), []);
+
+  useEffect(() => {
+    setStats(loadStats());
+    const s = loadSettings();
+    setMuted(s.muted);
+    sfx.setMuted(s.muted);
+  }, []);
+
+  function toggleMute() {
+    setMuted((m) => {
+      const next = !m;
+      sfx.setMuted(next);
+      saveSettings({ muted: next });
+      if (!next) {
+        sfx.unlock();
+        sfx.play("click");
+      }
+      return next;
+    });
+  }
+
+  function startGame() {
+    setRunId((id) => id + 1);
+    setView("playing");
+  }
+
+  function handleFinish(r: RunResult) {
+    const { stats: ns, isBest, isRankUp } = recordRun(r);
+    setStats(ns);
+    setResult(r);
+    setResultMeta({ isBest, isRankUp });
+    setView("results");
+  }
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <>
+      <Background />
+
+      {view !== "playing" && (
+        <header className="mx-auto flex w-full max-w-4xl items-center justify-between px-5 py-4">
+          {view === "home" ? (
+            <span />
+          ) : (
+            <button onClick={() => setView("home")} aria-label="Home">
+              <Logo size="sm" showTag={false} />
+            </button>
+          )}
+          <button
+            onClick={toggleMute}
+            aria-label={muted ? "Unmute" : "Mute"}
+            className="grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/5 text-lg transition-colors hover:bg-white/10"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+            {muted ? "🔇" : "🔊"}
+          </button>
+        </header>
+      )}
+
+      <main className="relative">
+        <AnimatePresence mode="wait">
+          {view === "home" && (
+            <HomeScreen
+              key="home"
+              stats={stats}
+              totalQuestions={TOTAL_QUESTIONS}
+              onStart={() => setView("language")}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          )}
+
+          {view === "language" && (
+            <LanguageSelectScreen
+              key="language"
+              counts={counts}
+              total={TOTAL_QUESTIONS}
+              onPick={(s) => {
+                setScope(s);
+                setView("mode");
+              }}
+              onBack={() => setView("home")}
+            />
+          )}
+
+          {view === "mode" && (
+            <ModeSelectScreen
+              key="mode"
+              scope={scope}
+              stats={stats}
+              onPick={(m) => {
+                setMode(m);
+                startGame();
+              }}
+              onBack={() => setView("language")}
+            />
+          )}
+
+          {view === "playing" && (
+            <GameScreen
+              key={`game-${runId}`}
+              scope={scope}
+              mode={mode}
+              muted={muted}
+              onFinish={handleFinish}
+              onQuit={() => setView("home")}
+            />
+          )}
+
+          {view === "results" && result && (
+            <ResultsScreen
+              key="results"
+              result={result}
+              isBest={resultMeta.isBest}
+              isRankUp={resultMeta.isRankUp}
+              onPlayAgain={startGame}
+              onNewGame={() => setView("language")}
+              onHome={() => setView("home")}
+            />
+          )}
+        </AnimatePresence>
       </main>
-    </div>
+
+      {view === "home" && (
+        <footer className="mx-auto mt-2 w-full max-w-4xl px-5 pb-8 text-center text-xs text-muted/70">
+          Built by{" "}
+          <a
+            href="https://nublear.com"
+            className="font-semibold text-muted transition-colors hover:text-ink"
+          >
+            Nublear
+          </a>{" "}
+          · Keep your skills sharp.
+        </footer>
+      )}
+    </>
   );
 }

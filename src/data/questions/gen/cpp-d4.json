@@ -1,0 +1,213 @@
+[
+  {
+    "id": "cpp-d4-01",
+    "language": "cpp",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "#include <iostream>\nint main() {\n    int i = 0;\n    int a[3] = {10, 20, 30};\n    std::cout << (i++ < 2 ? a[i] : 0);\n}",
+    "options": ["20", "10", "0", "30"],
+    "answer": 0,
+    "explanation": "The conditional operator has a sequence point: i++ < 2 is evaluated (0 < 2, true) and i becomes 1 before a[i] is read, so a[1] = 20 is printed."
+  },
+  {
+    "id": "cpp-d4-02",
+    "language": "cpp",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "In C++, what does std::move actually do to its argument?",
+    "options": [
+      "It unconditionally casts the argument to an rvalue reference",
+      "It physically moves the object's memory to a new location",
+      "It clears the source object and zeroes its members",
+      "It copies the object and frees the original"
+    ],
+    "answer": 0,
+    "explanation": "std::move is just a static_cast to an rvalue reference (T&&); it performs no movement itself. Any actual transfer happens later in a move constructor or move assignment that the cast enables."
+  },
+  {
+    "id": "cpp-d4-03",
+    "language": "cpp",
+    "type": "true-false",
+    "difficulty": 4,
+    "prompt": "A function declared as constexpr is guaranteed to be evaluated at compile time whenever it is called.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "constexpr only permits compile-time evaluation; a constexpr function may run at runtime if its arguments are not constant expressions or the result is not used in a constant-expression context. Use consteval to force compile-time evaluation."
+  },
+  {
+    "id": "cpp-d4-04",
+    "language": "cpp",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> v{1, 2, 3, 4};\n    auto it = v.begin();\n    v.push_back(5);\n    std::cout << *it;\n}",
+    "options": [
+      "Undefined behavior (iterator invalidated)",
+      "1",
+      "5",
+      "2"
+    ],
+    "answer": 0,
+    "explanation": "push_back may reallocate the vector's buffer when capacity is exceeded, invalidating all existing iterators. Dereferencing the stale iterator 'it' is undefined behavior."
+  },
+  {
+    "id": "cpp-d4-05",
+    "language": "cpp",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This template intended to forward arguments perfectly. What is the bug?",
+    "code": "template <typename T>\nvoid wrapper(T&& arg) {\n    process(std::move(arg));\n}",
+    "options": [
+      "It should use std::forward<T>(arg), not std::move",
+      "T&& should be const T&",
+      "process must be declared before wrapper",
+      "std::move requires an explicit template argument"
+    ],
+    "answer": 0,
+    "explanation": "T&& is a forwarding reference; std::move unconditionally casts to rvalue, so an lvalue passed in would be moved-from unexpectedly. std::forward<T>(arg) preserves the original value category."
+  },
+  {
+    "id": "cpp-d4-06",
+    "language": "cpp",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "#include <iostream>\nstruct A { virtual ~A() { std::cout << \"A\"; } };\nstruct B : A { ~B() { std::cout << \"B\"; } };\nint main() {\n    A* p = new B();\n    delete p;\n}",
+    "options": ["BA", "A", "AB", "B"],
+    "answer": 0,
+    "explanation": "Because A's destructor is virtual, deleting through A* invokes B's destructor first (prints B), then the base A destructor runs (prints A), giving \"BA\"."
+  },
+  {
+    "id": "cpp-d4-07",
+    "language": "cpp",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Complete the line so the lambda can modify the captured-by-value variable x inside its body.",
+    "code": "int x = 5;\nauto f = [x]() ____ { x++; return x; };\nf();",
+    "options": ["mutable", "const", "noexcept", "constexpr"],
+    "answer": 0,
+    "explanation": "By default a lambda's operator() is const, so a by-value capture cannot be modified. The 'mutable' specifier removes that const, allowing x++ on the copy."
+  },
+  {
+    "id": "cpp-d4-08",
+    "language": "cpp",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "#include <iostream>\nint main() {\n    unsigned int a = 1;\n    int b = -1;\n    std::cout << (a > b ? \"yes\" : \"no\");\n}",
+    "options": ["no", "yes", "compilation error", "undefined"],
+    "answer": 0,
+    "explanation": "In the comparison the int -1 is converted to unsigned, becoming a very large value (4294967295). Thus a (1) is not greater than that, so \"no\" is printed."
+  },
+  {
+    "id": "cpp-d4-09",
+    "language": "cpp",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "What is the primary purpose of the curiously recurring template pattern (CRTP), as in `class D : public Base<D>`?",
+    "options": [
+      "Achieve static (compile-time) polymorphism without virtual function overhead",
+      "Enable runtime type identification on the base class",
+      "Force the derived class to be abstract",
+      "Allow multiple inheritance from the same base"
+    ],
+    "answer": 0,
+    "explanation": "CRTP lets the base call methods of the derived type by static_cast<D*>(this), giving polymorphic-like dispatch resolved at compile time with no virtual table cost."
+  },
+  {
+    "id": "cpp-d4-10",
+    "language": "cpp",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This code aims to return a reference to a local result. What is the bug?",
+    "code": "const std::string& greet() {\n    std::string s = \"hi\";\n    return s;\n}",
+    "options": [
+      "Returns a reference to a local variable that is destroyed on return",
+      "Missing std::move on the return value",
+      "const reference cannot bind to a std::string",
+      "The function should be marked noexcept"
+    ],
+    "answer": 0,
+    "explanation": "s is a local with automatic storage; it is destroyed when greet returns, so the returned reference dangles. Using it is undefined behavior. The function should return by value instead."
+  },
+  {
+    "id": "cpp-d4-11",
+    "language": "cpp",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "#include <iostream>\n#include <memory>\nint main() {\n    auto p = std::make_shared<int>(42);\n    auto q = p;\n    std::weak_ptr<int> w = p;\n    p.reset();\n    q.reset();\n    std::cout << w.expired();\n}",
+    "options": ["1", "0", "42", "nothing"],
+    "answer": 0,
+    "explanation": "After both shared_ptr owners (p and q) are reset, the use_count drops to 0 and the managed int is destroyed. The weak_ptr w then reports expired() as true, which prints as 1."
+  },
+  {
+    "id": "cpp-d4-12",
+    "language": "cpp",
+    "type": "true-false",
+    "difficulty": 4,
+    "prompt": "Reading from a non-active member of a union (type punning) is well-defined behavior in standard C++.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "In C++ only the most recently written union member is active; reading a different member is undefined behavior (unlike C). std::bit_cast or std::memcpy should be used for type punning."
+  },
+  {
+    "id": "cpp-d4-13",
+    "language": "cpp",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Complete the SFINAE/concept check so foo only participates in overload resolution for integral types.",
+    "code": "#include <type_traits>\ntemplate <typename T,\n  typename = std::enable_if_t<____<T>::value>>\nvoid foo(T) {}",
+    "options": [
+      "std::is_integral",
+      "std::is_arithmetic_v",
+      "std::integral",
+      "std::is_number"
+    ],
+    "answer": 0,
+    "explanation": "std::enable_if_t needs a bool, accessed here via ::value, so the trait class std::is_integral is correct. std::is_arithmetic_v is a value (no ::value), std::integral is a concept, and std::is_number does not exist."
+  },
+  {
+    "id": "cpp-d4-14",
+    "language": "cpp",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "#include <iostream>\nint main() {\n    int x = 5;\n    int& r = x;\n    auto y = r;\n    y = 10;\n    std::cout << x;\n}",
+    "options": ["5", "10", "0", "compilation error"],
+    "answer": 0,
+    "explanation": "auto strips reference and cv-qualifiers, so y is a plain int copy of r's value, not a reference. Assigning y = 10 leaves x unchanged at 5."
+  },
+  {
+    "id": "cpp-d4-15",
+    "language": "cpp",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This loop intends to print each element exactly once. What is the bug?",
+    "code": "std::vector<int> v{1, 2, 3};\nfor (size_t i = 0; i <= v.size(); ++i) {\n    std::cout << v[i];\n}",
+    "options": [
+      "The condition should be i < v.size(); i <= reads out of bounds",
+      "size_t should be int to avoid overflow",
+      "v[i] should be v.at(i) to compile",
+      "++i should be i++ for correct iteration"
+    ],
+    "answer": 0,
+    "explanation": "With i <= v.size(), the loop accesses v[3] on a 3-element vector, which is out of bounds (valid indices are 0..2). The condition must be i < v.size()."
+  },
+  {
+    "id": "cpp-d4-16",
+    "language": "cpp",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "Given `int arr[5];`, what is the type of the expression `&arr`?",
+    "options": [
+      "int (*)[5] — pointer to array of 5 ints",
+      "int* — pointer to int",
+      "int** — pointer to pointer to int",
+      "int[5]* — array of 5 int pointers"
+    ],
+    "answer": 0,
+    "explanation": "arr decays to int* in most contexts, but &arr takes the address of the whole array object, yielding int (*)[5], a pointer to an array of 5 ints. Adding 1 to it advances by 5 ints."
+  }
+]

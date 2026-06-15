@@ -1,0 +1,173 @@
+[
+  {
+    "id": "cpp-d2-01",
+    "language": "cpp",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "#include <iostream>\nint main() {\n    int a = 7, b = 2;\n    std::cout << a / b << \" \" << a % b;\n}",
+    "options": ["3 1", "3.5 1", "3 0", "4 1"],
+    "answer": 0,
+    "explanation": "Integer division 7 / 2 truncates toward zero to 3, and 7 % 2 gives the remainder 1, so it prints \"3 1\"."
+  },
+  {
+    "id": "cpp-d2-02",
+    "language": "cpp",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "#include <iostream>\n#include <string>\nint main() {\n    std::string s = \"hello\";\n    std::cout << s.length() << s.substr(1, 3);\n}",
+    "options": ["5ell", "4ell", "5hel", "5ello"],
+    "answer": 0,
+    "explanation": "length() is 5, and substr(1, 3) starts at index 1 and takes 3 characters: \"ell\", so the output is \"5ell\"."
+  },
+  {
+    "id": "cpp-d2-03",
+    "language": "cpp",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the code so it appends 5 to the end of the vector.",
+    "code": "#include <vector>\nint main() {\n    std::vector<int> v = {1, 2, 3};\n    v.____(5);\n}",
+    "options": ["push_back", "append", "add", "insert_back"],
+    "answer": 0,
+    "explanation": "std::vector adds an element at the end with push_back(); append/add/insert_back are not members of std::vector."
+  },
+  {
+    "id": "cpp-d2-04",
+    "language": "cpp",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "In C++, the expression 5 / 2 evaluates to 2 because both operands are integers.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "When both operands are integers, / performs integer division, so 5 / 2 truncates to 2 (the fractional part is discarded)."
+  },
+  {
+    "id": "cpp-d2-05",
+    "language": "cpp",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "Which header must be included to use std::cout and std::cin?",
+    "options": ["<iostream>", "<stdio.h>", "<string>", "<fstream>"],
+    "answer": 0,
+    "explanation": "std::cout and std::cin are declared in <iostream>. <stdio.h> is the C I/O header (printf/scanf), not the C++ stream objects."
+  },
+  {
+    "id": "cpp-d2-06",
+    "language": "cpp",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "#include <iostream>\nint main() {\n    for (int i = 0; i < 3; ++i) {\n        std::cout << i;\n    }\n}",
+    "options": ["012", "123", "0123", "0 1 2"],
+    "answer": 0,
+    "explanation": "The loop runs with i = 0, 1, 2 (stopping when i reaches 3) and prints each value with no separators, giving \"012\"."
+  },
+  {
+    "id": "cpp-d2-07",
+    "language": "cpp",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This code should print \"equal\" when x is 5, but it always assigns instead. What is the bug?",
+    "code": "int x = 3;\nif (x = 5) {\n    std::cout << \"equal\";\n}",
+    "options": ["= is assignment; it should be == for comparison", "if cannot take an int condition", "x must be declared as const", "The braces around the body are required"],
+    "answer": 0,
+    "explanation": "x = 5 assigns 5 to x and yields 5 (truthy), so the branch always runs. Equality comparison requires ==."
+  },
+  {
+    "id": "cpp-d2-08",
+    "language": "cpp",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the line so it prints a newline and flushes the stream.",
+    "code": "#include <iostream>\nint main() {\n    std::cout << \"done\" << ____;\n}",
+    "options": ["std::endl", "\"\\n\"", "newline", "std::flush()"],
+    "answer": 0,
+    "explanation": "std::endl writes a newline and flushes the output buffer. \"\\n\" writes a newline but does not flush, and the other options are not valid manipulators."
+  },
+  {
+    "id": "cpp-d2-09",
+    "language": "cpp",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "#include <iostream>\nint main() {\n    int a = 5;\n    int b = a++;\n    std::cout << a << \" \" << b;\n}",
+    "options": ["6 5", "6 6", "5 5", "5 6"],
+    "answer": 0,
+    "explanation": "Post-increment a++ returns the old value 5 (assigned to b) and then increments a to 6, so it prints \"6 5\"."
+  },
+  {
+    "id": "cpp-d2-10",
+    "language": "cpp",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "What does the size() member function of a std::vector return?",
+    "options": ["The number of elements currently stored", "The total allocated capacity in bytes", "The index of the last element", "The maximum possible size of the vector"],
+    "answer": 0,
+    "explanation": "size() returns the count of elements currently held. capacity() reports allocated storage, and max_size() reports the theoretical maximum."
+  },
+  {
+    "id": "cpp-d2-11",
+    "language": "cpp",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the loop so it iterates over each element of the vector by value.",
+    "code": "#include <vector>\n#include <iostream>\nint main() {\n    std::vector<int> v = {1, 2, 3};\n    for (int n ____ v) std::cout << n;\n}",
+    "options": [": ", "in ", "of ", "= "],
+    "answer": 0,
+    "explanation": "A range-based for loop uses the syntax for (int n : v). The keywords in/of are used in other languages, not C++."
+  },
+  {
+    "id": "cpp-d2-12",
+    "language": "cpp",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "#include <iostream>\nint main() {\n    bool flag = false;\n    std::cout << (flag ? \"yes\" : \"no\");\n}",
+    "options": ["no", "yes", "0", "false"],
+    "answer": 0,
+    "explanation": "The ternary operator evaluates the condition flag (false), so it selects the second expression \"no\"."
+  },
+  {
+    "id": "cpp-d2-13",
+    "language": "cpp",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This loop is intended to print 0 1 2 but instead loops forever. What is the bug?",
+    "code": "int i = 0;\nwhile (i < 3) {\n    std::cout << i << \" \";\n}",
+    "options": ["i is never incremented inside the loop", "The condition should be i <= 3", "while cannot be used here; use for", "std::cout is missing std::endl"],
+    "answer": 0,
+    "explanation": "Because i is never changed, the condition i < 3 stays true forever. Adding ++i inside the body fixes the infinite loop."
+  },
+  {
+    "id": "cpp-d2-14",
+    "language": "cpp",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "Which operator is used to access a member of a struct through a pointer to that struct?",
+    "options": ["->", ".", "::", "*."],
+    "answer": 0,
+    "explanation": "The arrow operator -> accesses members via a pointer (p->member). The dot operator . is used on an object directly, and :: is the scope-resolution operator."
+  },
+  {
+    "id": "cpp-d2-15",
+    "language": "cpp",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "In C++, std::string objects automatically manage their own memory, so you do not need to manually free them.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "std::string handles its own allocation and deallocation; its destructor frees the storage automatically when the object goes out of scope."
+  },
+  {
+    "id": "cpp-d2-16",
+    "language": "cpp",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "#include <iostream>\n#include <string>\nint main() {\n    std::string a = \"foo\";\n    std::string b = \"bar\";\n    std::cout << a + b;\n}",
+    "options": ["foobar", "barfoo", "foo bar", "foo+bar"],
+    "answer": 0,
+    "explanation": "The + operator concatenates std::string objects in order, producing \"foobar\"."
+  }
+]

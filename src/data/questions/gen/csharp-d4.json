@@ -1,0 +1,208 @@
+[
+  {
+    "id": "csharp-d4-01",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "var nums = new List<int> { 1, 2, 3 };\nvar query = nums.Select(n => n * 2);\nnums.Add(4);\nConsole.WriteLine(string.Join(\",\", query));",
+    "options": ["2,4,6,8", "2,4,6", "1,2,3,4", "2,4,6,4"],
+    "answer": 0,
+    "explanation": "LINQ uses deferred execution: the query isn't evaluated until enumerated by string.Join, by which point 4 has already been added to the list."
+  },
+  {
+    "id": "csharp-d4-02",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What is the output?",
+    "code": "var actions = new List<Action>();\nfor (int i = 0; i < 3; i++)\n{\n    actions.Add(() => Console.Write(i));\n}\nforeach (var a in actions) a();",
+    "options": ["333", "012", "000", "123"],
+    "answer": 0,
+    "explanation": "A for loop has a single shared variable 'i', and all three closures capture that same variable. By the time they run, the loop has finished and i equals 3, so each prints 3. (A foreach loop variable, by contrast, is per-iteration since C# 5.)"
+  },
+  {
+    "id": "csharp-d4-03",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "int? a = null;\nint b = a ?? 5;\nConsole.WriteLine(b + (a == null ? 10 : 20));",
+    "options": ["15", "25", "5", "10"],
+    "answer": 0,
+    "explanation": "a is null so b = 5 via the null-coalescing operator, and a == null is true so 10 is added, giving 15."
+  },
+  {
+    "id": "csharp-d4-04",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What is printed?",
+    "code": "decimal d = 1m / 3m * 3m;\ndouble db = 1.0 / 3.0 * 3.0;\nConsole.WriteLine($\"{d == 1m} {db == 1.0}\");",
+    "options": ["False True", "True True", "False False", "True False"],
+    "answer": 0,
+    "explanation": "decimal 1/3 is 0.333...3 (28-29 digits) and *3 yields 0.999...9, not exactly 1, so False. double 1.0/3.0*3.0 rounds back to exactly 1.0 here, so True."
+  },
+  {
+    "id": "csharp-d4-05",
+    "language": "csharp",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "What is the key behavioral difference between a struct and a class in C#?",
+    "options": [
+      "Structs are value types copied on assignment; classes are reference types where assignment copies the reference",
+      "Structs cannot have methods; classes can",
+      "Structs are always allocated on the heap; classes on the stack",
+      "Structs support inheritance; classes do not"
+    ],
+    "answer": 0,
+    "explanation": "Structs are value types, so assignment copies the entire value; classes are reference types, so assignment copies a reference to the same object. Structs can have methods but cannot inherit from other structs/classes."
+  },
+  {
+    "id": "csharp-d4-06",
+    "language": "csharp",
+    "type": "true-false",
+    "difficulty": 4,
+    "prompt": "In C#, an async method that contains no await still runs synchronously up to its first return and produces a completed Task immediately.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "An async method without any await executes synchronously to completion and returns an already-completed Task (the compiler warns about it but the behavior is fully synchronous)."
+  },
+  {
+    "id": "csharp-d4-07",
+    "language": "csharp",
+    "type": "true-false",
+    "difficulty": 4,
+    "prompt": "Boxing a value type and then unboxing it to a different (but compatible-looking) value type, e.g. boxing an int and unboxing as long, succeeds at runtime.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "Unboxing requires the exact same value type as was boxed. Unboxing a boxed int as long throws InvalidCastException; you must unbox to int first, then convert."
+  },
+  {
+    "id": "csharp-d4-08",
+    "language": "csharp",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This code intends to print the numbers 0 through 4 lazily but throws. What is the bug?",
+    "code": "IEnumerable<int> Gen()\n{\n    using var r = new StreamReader(\"f.txt\");\n    for (int i = 0; i < 5; i++)\n        yield return i;\n}\nvar e = Gen().ToList();",
+    "options": [
+      "yield return cannot appear inside a using block in an iterator method",
+      "The StreamReader is opened and the file may not exist, throwing on enumeration",
+      "ToList() does not enumerate an IEnumerable",
+      "for loops cannot be used with yield return"
+    ],
+    "answer": 1,
+    "explanation": "Iterator bodies execute lazily; the StreamReader is only constructed when enumeration begins (ToList). If f.txt is missing, FileNotFoundException is thrown then. The using/yield combination is legal."
+  },
+  {
+    "id": "csharp-d4-09",
+    "language": "csharp",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This equality override has a bug. What is wrong?",
+    "code": "public override bool Equals(object o)\n{\n    var p = o as Point;\n    return p.X == X && p.Y == Y;\n}",
+    "options": [
+      "It throws NullReferenceException when o is null or not a Point",
+      "It should use == on the objects instead of fields",
+      "Equals must return int, not bool",
+      "You cannot override Equals on a class"
+    ],
+    "answer": 0,
+    "explanation": "If o is null or not a Point, 'as' yields null and dereferencing p.X throws NullReferenceException. A correct override must null/type-check p before using it (e.g. if (p is null) return false)."
+  },
+  {
+    "id": "csharp-d4-10",
+    "language": "csharp",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This code is meant to update a count in a thread-safe way but is still incorrect. What is the flaw?",
+    "code": "private int _count;\npublic void Bump()\n{\n    if (_count < 10)\n        _count++;\n}",
+    "options": [
+      "The check-then-act on _count is not atomic, so concurrent calls can exceed 10",
+      "_count must be declared volatile to compile",
+      "Integer overflow occurs at _count++",
+      "_count++ is already atomic so there is no flaw"
+    ],
+    "answer": 0,
+    "explanation": "Even though int reads/writes are atomic, the compound 'check _count < 10 then increment' is a non-atomic read-modify-write; two threads can both pass the check and push _count past 10. A lock or Interlocked guard is needed."
+  },
+  {
+    "id": "csharp-d4-11",
+    "language": "csharp",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Complete the pattern so it matches an int between 1 and 100 inclusive.",
+    "code": "string Classify(object o) => o switch\n{\n    int n ____ => \"in range\",\n    _ => \"other\"\n};",
+    "options": [
+      "when n >= 1 && n <= 100",
+      "if n >= 1 and n <= 100",
+      "where 1 <= n <= 100",
+      "&& 1..100"
+    ],
+    "answer": 0,
+    "explanation": "A switch arm can attach a 'when' clause for an arbitrary boolean guard. The relational-pattern alternative would be 'is >= 1 and <= 100', but 'when n >= 1 && n <= 100' is the valid completion shown."
+  },
+  {
+    "id": "csharp-d4-12",
+    "language": "csharp",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Which modifier completes the local function so it can read and modify the enclosing variable total?",
+    "code": "int total = 0;\n____ void Add(int x) => total += x;\nAdd(5);\nConsole.WriteLine(total);",
+    "options": ["(no modifier)", "static", "ref", "unsafe"],
+    "answer": 0,
+    "explanation": "A non-static local function (no modifier) captures variables of the enclosing scope, so it can read and modify total. Marking it 'static' would forbid capturing total and cause a compile error."
+  },
+  {
+    "id": "csharp-d4-13",
+    "language": "csharp",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Fill the blank so Dispose is guaranteed to run even if Work throws.",
+    "code": "var res = new Resource();\n____\n{\n    res.Work();\n}\nfinally\n{\n    res.Dispose();\n}",
+    "options": ["try", "catch", "using", "lock"],
+    "answer": 0,
+    "explanation": "A try/finally guarantees the finally block runs whether or not Work throws, ensuring Dispose is called. 'using' would also work but requires different syntax, not pairing with a finally block."
+  },
+  {
+    "id": "csharp-d4-14",
+    "language": "csharp",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "Given 'string s = \"héllo\";', what does s.Length report for this string containing a precomposed é (single code point U+00E9)?",
+    "options": [
+      "5, because Length counts UTF-16 code units and é fits in one",
+      "6, because é takes two bytes",
+      "5, but only because the runtime normalizes the string",
+      "4, because combining marks are excluded"
+    ],
+    "answer": 0,
+    "explanation": "string.Length returns the number of UTF-16 code units (char), not Unicode graphemes. Precomposed é (U+00E9) is a single code unit, so 'héllo' has Length 5."
+  },
+  {
+    "id": "csharp-d4-15",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "object x = \"abc\";\nobject y = \"ab\" + \"c\";\nConsole.WriteLine(ReferenceEquals(x, y));",
+    "options": ["True", "False", "Compiler error", "Throws at runtime"],
+    "answer": 0,
+    "explanation": "\"ab\" + \"c\" is a compile-time constant folded to \"abc\", and both literals are interned, so x and y reference the same interned string instance; ReferenceEquals returns True."
+  },
+  {
+    "id": "csharp-d4-16",
+    "language": "csharp",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "What does the 'yield' keyword combined with 'return' enable in an iterator method?",
+    "options": [
+      "Lazy generation of a sequence where execution pauses and resumes between elements as the consumer enumerates",
+      "Returning multiple values eagerly into an array all at once",
+      "Running the method body on a background thread automatically",
+      "Caching all produced elements so re-enumeration is free"
+    ],
+    "answer": 0,
+    "explanation": "yield return turns a method into a state machine that produces elements lazily, suspending execution after each item and resuming on the next MoveNext call. Nothing runs until enumeration, and elements are not cached."
+  }
+]

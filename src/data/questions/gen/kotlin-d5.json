@@ -1,0 +1,198 @@
+[
+  {
+    "id": "kotlin-d5-01",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "fun main() {\n    val a: Int? = 1000\n    val b: Int? = 1000\n    println(a == b)\n    println(a === b)\n}",
+    "options": ["true\\nfalse", "true\\ntrue", "false\\nfalse", "false\\ntrue"],
+    "answer": 0,
+    "explanation": "== calls equals so values match (true). Boxed Int? above the -128..127 cache range produce distinct Integer objects, so === (reference identity) is false."
+  },
+  {
+    "id": "kotlin-d5-02",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "fun main() {\n    val s = sequenceOf(1, 2, 3, 4)\n        .map { print(\"M$it \"); it * 2 }\n        .first { it > 4 }\n    println(\"=$s\")\n}",
+    "options": ["M1 M2 M3 =6", "M1 M2 M3 M4 =6", "M1 M2 M3 M4 =8", "=6"],
+    "answer": 0,
+    "explanation": "Sequences are lazy: map is applied element-by-element. 1->2 and 2->4 fail (>4), 3->6 passes and first short-circuits, so 4 is never mapped."
+  },
+  {
+    "id": "kotlin-d5-03",
+    "language": "kotlin",
+    "type": "true-false",
+    "difficulty": 5,
+    "prompt": "Declaring a property as `lateinit var` is allowed for primitive types like Int.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "lateinit requires a non-null reference type because it uses a null sentinel for the uninitialized state; primitives such as Int (and nullable types) are not permitted."
+  },
+  {
+    "id": "kotlin-d5-04",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "fun main() {\n    val list = listOf(1, 2, 3)\n    val r = list.fold(StringBuilder()) { acc, x -> acc.append(x) }\n    println(r.toString().reversed())\n}",
+    "options": ["321", "123", "[3, 2, 1]", "[1, 2, 3]"],
+    "answer": 0,
+    "explanation": "fold appends 1,2,3 into the StringBuilder giving \"123\", then reversed() produces \"321\"."
+  },
+  {
+    "id": "kotlin-d5-05",
+    "language": "kotlin",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "What is the key semantic difference between an `inline class` / `@JvmInline value class` and a regular wrapper class?",
+    "options": [
+      "Its single underlying value is used directly at runtime where possible, avoiding heap allocation of the wrapper",
+      "It is always allocated on the stack and can never escape to the heap",
+      "It forbids defining any member functions or properties",
+      "It is compiled to a Java record and gains structural equality automatically"
+    ],
+    "answer": 0,
+    "explanation": "Value classes are represented by their underlying value at runtime (no wrapper allocation) in most cases, though boxing occurs when used as a nullable, generic, or interface type."
+  },
+  {
+    "id": "kotlin-d5-06",
+    "language": "kotlin",
+    "type": "find-bug",
+    "difficulty": 5,
+    "prompt": "This is meant to safely return early from the enclosing function inside a forEach. What's the bug?",
+    "code": "fun firstEven(nums: List<Int>): Int? {\n    nums.forEach {\n        if (it % 2 == 0) return@forEach it\n    }\n    return null\n}",
+    "options": [
+      "return@forEach returns from the lambda (continues the loop), so the function always returns null",
+      "return@forEach is a syntax error; labels can't be used with forEach",
+      "it % 2 == 0 is wrong for negative numbers, so it skips them",
+      "forEach cannot be called on a List, only on a Sequence"
+    ],
+    "answer": 0,
+    "explanation": "return@forEach is a local return that only exits the lambda for that iteration. To return from firstEven you need a non-local `return it` (forEach is inline)."
+  },
+  {
+    "id": "kotlin-d5-07",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "fun main() {\n    val m = mutableMapOf<String, Int>()\n    val v = m.getOrPut(\"a\") { 1 }\n    m.getOrPut(\"a\") { print(\"compute \"); 99 }\n    println(\"${m[\"a\"]} $v\")\n}",
+    "options": ["1 1", "compute 1 1", "compute 99 1", "99 1"],
+    "answer": 0,
+    "explanation": "getOrPut only invokes the lambda when the key is absent. The second call finds \"a\" already present, so the lambda never runs (no \"compute\") and the value stays 1."
+  },
+  {
+    "id": "kotlin-d5-08",
+    "language": "kotlin",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Complete the modifier so this higher-order function avoids a lambda allocation AND can be passed a lambda containing a non-local return.",
+    "code": "____ fun runTwice(action: () -> Unit) {\n    action()\n    action()\n}",
+    "options": ["inline", "tailrec", "crossinline", "suspend"],
+    "answer": 0,
+    "explanation": "inline copies the function body and the lambda into the call site, eliminating the function-object allocation and permitting non-local returns from the passed lambda."
+  },
+  {
+    "id": "kotlin-d5-09",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "fun main() {\n    val x = listOf(1, 2, 3, 4, 5)\n    val r = x.asSequence()\n        .filterIndexed { i, _ -> i % 2 == 0 }\n        .sum()\n    println(r)\n}",
+    "options": ["9", "6", "15", "8"],
+    "answer": 0,
+    "explanation": "filterIndexed keeps elements at even indices 0,2,4 -> values 1,3,5, whose sum is 9."
+  },
+  {
+    "id": "kotlin-d5-10",
+    "language": "kotlin",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "In Kotlin coroutines, what does the `coroutineScope { }` builder guarantee that `GlobalScope.launch { }` does not?",
+    "options": [
+      "It suspends until all its children complete and propagates child failures, cancelling siblings (structured concurrency)",
+      "It runs its body on a dedicated thread pool separate from Dispatchers.Default",
+      "It guarantees the body runs without ever suspending",
+      "It converts checked exceptions into unchecked ones automatically"
+    ],
+    "answer": 0,
+    "explanation": "coroutineScope is a suspending function that waits for all children and propagates exceptions, cancelling the rest on failure. GlobalScope launches detached coroutines with no such structured lifetime."
+  },
+  {
+    "id": "kotlin-d5-11",
+    "language": "kotlin",
+    "type": "find-bug",
+    "difficulty": 5,
+    "prompt": "This tailrec factorial fails to compile or isn't optimized. What's the actual problem?",
+    "code": "tailrec fun fact(n: Long, acc: Long = 1): Long {\n    if (n <= 1) return acc\n    return fact(n - 1, acc * n) + 0\n}",
+    "options": [
+      "The recursive call is not in tail position because `+ 0` is applied to its result, so it cannot be tail-call optimized",
+      "Default parameter values are forbidden in tailrec functions",
+      "tailrec requires the function to be marked inline as well",
+      "Long overflow makes tailrec illegal for numeric accumulators"
+    ],
+    "answer": 0,
+    "explanation": "For tailrec the recursive call must be the last operation. Here `fact(...) + 0` makes the addition the final operation, so the call isn't in tail position and the compiler reports a warning/won't optimize it."
+  },
+  {
+    "id": "kotlin-d5-12",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "open class A { open fun f() = \"A\" }\nclass B : A() { override fun f() = \"B\" }\nfun A.g() = \"ext-A\"\nfun B.g() = \"ext-B\"\nfun main() {\n    val a: A = B()\n    println(a.f() + a.g())\n}",
+    "options": ["Bext-A", "Bext-B", "Aext-A", "Aext-B"],
+    "answer": 0,
+    "explanation": "Member f() is virtual: dynamic type B wins -> \"B\". Extension g() is resolved statically by the declared type A -> \"ext-A\"."
+  },
+  {
+    "id": "kotlin-d5-13",
+    "language": "kotlin",
+    "type": "true-false",
+    "difficulty": 5,
+    "prompt": "Given `val a = 0.0; val b = -0.0`, the expression `a == b` is true but `a.equals(b)` is false in Kotlin.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Kotlin's == on primitive Double uses IEEE 754 where 0.0 == -0.0. But Double.equals (the boxed/total ordering) distinguishes them, so 0.0.equals(-0.0) is false."
+  },
+  {
+    "id": "kotlin-d5-14",
+    "language": "kotlin",
+    "type": "fill-blank",
+    "difficulty": 5,
+    "prompt": "Complete the declaration so `Box<out T>` accepts `Box<String>` where `Box<Any>` is expected (covariance).",
+    "code": "class Box<____ T>(val value: T)\nval b: Box<Any> = Box<String>(\"hi\")",
+    "options": ["out", "in", "reified", "vararg"],
+    "answer": 0,
+    "explanation": "Declaration-site `out` makes T covariant, allowing Box<String> to be a subtype of Box<Any>. `in` would make it contravariant (the opposite relation)."
+  },
+  {
+    "id": "kotlin-d5-15",
+    "language": "kotlin",
+    "type": "code-output",
+    "difficulty": 5,
+    "prompt": "What does this print?",
+    "code": "fun main() {\n    val result = try {\n        try {\n            throw RuntimeException(\"x\")\n        } finally {\n            print(\"F\")\n        }\n    } catch (e: Exception) {\n        \"caught\"\n    }\n    println(result)\n}",
+    "options": ["Fcaught", "caught", "FcaughtF", "F"],
+    "answer": 0,
+    "explanation": "The inner finally runs first (prints F) as the exception propagates, then the outer catch handles it producing \"caught\", so output is \"Fcaught\"."
+  },
+  {
+    "id": "kotlin-d5-16",
+    "language": "kotlin",
+    "type": "multiple-choice",
+    "difficulty": 5,
+    "prompt": "What does the `reified` modifier on a type parameter require, and what does it enable?",
+    "options": [
+      "It requires the function to be `inline` and enables accessing the actual type at runtime (e.g. `T::class`, `is T`)",
+      "It requires the type to be a sealed class and enables exhaustive when expressions",
+      "It works on any generic function and prevents type erasure for all callers via runtime reflection",
+      "It requires the type to implement Comparable and enables natural ordering"
+    ],
+    "answer": 0,
+    "explanation": "reified is only allowed on inline function type parameters; because the body is inlined, the concrete type is known at the call site, so checks like `is T` and `T::class` work despite JVM erasure."
+  }
+]

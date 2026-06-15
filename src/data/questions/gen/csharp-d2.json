@@ -1,0 +1,174 @@
+[
+  {
+    "id": "csharp-d2-01",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "string name = \"World\";\nConsole.WriteLine($\"Hello, {name}!\");",
+    "options": ["Hello, World!", "Hello, {name}!", "Hello, $name!", "Hello, !"],
+    "answer": 0,
+    "explanation": "The $ prefix makes it an interpolated string, so {name} is replaced by the variable's value \"World\"."
+  },
+  {
+    "id": "csharp-d2-02",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "int[] nums = { 1, 2, 3, 4 };\nint total = 0;\nforeach (int n in nums)\n    total += n;\nConsole.WriteLine(total);",
+    "options": ["10", "4", "1234", "0"],
+    "answer": 0,
+    "explanation": "The foreach loop adds each element to total: 1 + 2 + 3 + 4 = 10."
+  },
+  {
+    "id": "csharp-d2-03",
+    "language": "csharp",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the code so it prints the number of characters in the string.",
+    "code": "string s = \"Quizbit\";\nConsole.WriteLine(s.____);",
+    "options": ["Length", "Count()", "Size", "length"],
+    "answer": 0,
+    "explanation": "string exposes its character count via the Length property (capital L, no parentheses)."
+  },
+  {
+    "id": "csharp-d2-04",
+    "language": "csharp",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "In C#, strings are immutable, so methods like ToUpper() return a new string rather than modifying the original.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "C# strings are immutable; ToUpper() and similar methods produce a new string and leave the original unchanged."
+  },
+  {
+    "id": "csharp-d2-05",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "Console.WriteLine(7 / 2);\nConsole.WriteLine(7.0 / 2);",
+    "options": ["3 then 3.5", "3.5 then 3.5", "3 then 3", "3.5 then 3"],
+    "answer": 0,
+    "explanation": "7 / 2 is integer division yielding 3, while 7.0 / 2 promotes to double and yields 3.5."
+  },
+  {
+    "id": "csharp-d2-06",
+    "language": "csharp",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "Which keyword declares a value that cannot be reassigned after initialization at compile time?",
+    "options": ["const", "static", "readonly", "var"],
+    "answer": 0,
+    "explanation": "const declares a compile-time constant that cannot be reassigned. var only infers the type, and static relates to members belonging to the type itself."
+  },
+  {
+    "id": "csharp-d2-07",
+    "language": "csharp",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This loop should print 0 through 4 but has a bug. What is wrong?",
+    "code": "for (int i = 0; i <= 5; i++)\n{\n    Console.WriteLine(i);\n}",
+    "options": ["The condition should be i < 5, not i <= 5", "i should start at 1", "i++ should be ++i", "The loop body needs a return statement"],
+    "answer": 0,
+    "explanation": "With i <= 5 the loop runs for i = 0..5 and prints 6 numbers; using i < 5 prints 0 through 4."
+  },
+  {
+    "id": "csharp-d2-08",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "var list = new List<int> { 3, 1, 2 };\nlist.Sort();\nConsole.WriteLine(string.Join(\",\", list));",
+    "options": ["1,2,3", "3,1,2", "3,2,1", "123"],
+    "answer": 0,
+    "explanation": "List.Sort() orders the elements ascending in place to {1, 2, 3}, and string.Join inserts commas between them."
+  },
+  {
+    "id": "csharp-d2-09",
+    "language": "csharp",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the code so it converts the string to an integer.",
+    "code": "string input = \"42\";\nint value = int.____(input);\nConsole.WriteLine(value + 1);",
+    "options": ["Parse", "Convert", "ToInt", "Cast"],
+    "answer": 0,
+    "explanation": "int.Parse converts a numeric string into an int. There is no int.ToInt or int.Cast, and Convert is its own class (Convert.ToInt32)."
+  },
+  {
+    "id": "csharp-d2-10",
+    "language": "csharp",
+    "type": "multiple-choice",
+    "difficulty": 2,
+    "prompt": "What is the result type of the expression 5 > 3 in C#?",
+    "options": ["bool", "int", "string", "double"],
+    "answer": 0,
+    "explanation": "Comparison operators like > produce a bool (true or false) in C#."
+  },
+  {
+    "id": "csharp-d2-11",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "string s = \"hello world\";\nConsole.WriteLine(s.Replace(\"o\", \"0\"));",
+    "options": ["hell0 w0rld", "hello world", "hell0 world", "hello w0rld"],
+    "answer": 0,
+    "explanation": "Replace swaps every occurrence of \"o\" with \"0\", affecting both the o in hello and the o in world."
+  },
+  {
+    "id": "csharp-d2-12",
+    "language": "csharp",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This code should compare two strings for equal content but has a bug. What is the corrected line?",
+    "code": "string a = \"cat\";\nstring b = \"c\" + \"at\";\nif (a = b)\n    Console.WriteLine(\"same\");",
+    "options": ["if (a == b)", "if (a := b)", "if (a.equals(b))", "if (a === b)"],
+    "answer": 0,
+    "explanation": "= is assignment; comparison requires the == operator, which for strings compares contents. C# has no === or := operators."
+  },
+  {
+    "id": "csharp-d2-13",
+    "language": "csharp",
+    "type": "code-output",
+    "difficulty": 2,
+    "prompt": "What does this print?",
+    "code": "int x = 5;\nstring result = (x % 2 == 0) ? \"even\" : \"odd\";\nConsole.WriteLine(result);",
+    "options": ["odd", "even", "5", "True"],
+    "answer": 0,
+    "explanation": "5 % 2 is 1, so the condition x % 2 == 0 is false and the ternary returns the else branch \"odd\"."
+  },
+  {
+    "id": "csharp-d2-14",
+    "language": "csharp",
+    "type": "true-false",
+    "difficulty": 2,
+    "prompt": "Console.Write and Console.WriteLine differ in that WriteLine appends a newline after the output while Write does not.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "Console.WriteLine outputs its argument followed by a line terminator, whereas Console.Write outputs without a trailing newline."
+  },
+  {
+    "id": "csharp-d2-15",
+    "language": "csharp",
+    "type": "fill-blank",
+    "difficulty": 2,
+    "prompt": "Complete the code so the method returns the larger of two numbers using a built-in helper.",
+    "code": "int a = 4, b = 9;\nint biggest = Math.____(a, b);\nConsole.WriteLine(biggest);",
+    "options": ["Max", "Largest", "Greater", "Top"],
+    "answer": 0,
+    "explanation": "Math.Max returns the larger of two values. There is no Math.Largest, Math.Greater, or Math.Top in the .NET library."
+  },
+  {
+    "id": "csharp-d2-16",
+    "language": "csharp",
+    "type": "find-bug",
+    "difficulty": 2,
+    "prompt": "This switch should print \"weekend\" for day 6, but has a bug. What is wrong?",
+    "code": "int day = 6;\nswitch (day)\n{\n    case 6:\n        Console.WriteLine(\"weekend\");\n    case 7:\n        Console.WriteLine(\"weekend\");\n        break;\n}",
+    "options": ["case 6 is missing a break (or other terminator), causing a compile error", "switch cannot be used with int", "day must be a string", "case labels cannot be numbers"],
+    "answer": 0,
+    "explanation": "C# does not allow implicit fall-through between non-empty case sections; case 6 needs a break (or other jump statement), otherwise it is a compile error (CS0163)."
+  }
+]

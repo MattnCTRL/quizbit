@@ -1,0 +1,203 @@
+[
+  {
+    "id": "cpp-d3-01",
+    "language": "cpp",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> v{1, 2, 3, 4};\n    v.erase(v.begin() + 1);\n    for (int x : v) std::cout << x;\n}",
+    "options": ["134", "234", "1234", "124"],
+    "answer": 0,
+    "explanation": "erase(v.begin() + 1) removes the element at index 1 (the value 2), leaving 1, 3, 4."
+  },
+  {
+    "id": "cpp-d3-02",
+    "language": "cpp",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What does std::move actually do to its argument?",
+    "options": [
+      "It performs an unconditional cast to an rvalue reference",
+      "It physically relocates the object's bytes in memory",
+      "It deletes the source object after copying",
+      "It deep-copies the object into a new location"
+    ],
+    "answer": 0,
+    "explanation": "std::move is just a static_cast to T&&; it moves nothing itself. It only enables a move constructor/assignment to be selected by overload resolution."
+  },
+  {
+    "id": "cpp-d3-03",
+    "language": "cpp",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "#include <iostream>\n#include <map>\nint main() {\n    std::map<std::string, int> m;\n    std::cout << m[\"a\"] << \" \" << m.size();\n}",
+    "options": ["0 1", "0 0", "garbage 0", "0 1 (with undefined behavior)"],
+    "answer": 0,
+    "explanation": "operator[] on a missing key value-initializes a new entry (int to 0) and inserts it, so the value is 0 and the map size becomes 1."
+  },
+  {
+    "id": "cpp-d3-04",
+    "language": "cpp",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This code intends to remove all 2s from the vector. What is wrong?",
+    "code": "#include <vector>\n#include <algorithm>\nvoid clean(std::vector<int>& v) {\n    std::remove(v.begin(), v.end(), 2);\n}",
+    "options": [
+      "remove does not change the container size; you must call v.erase with its return value",
+      "remove should be std::remove_if for a value",
+      "remove invalidates all iterators and crashes",
+      "The arguments to remove are in the wrong order"
+    ],
+    "answer": 0,
+    "explanation": "std::remove only shifts kept elements forward and returns the new logical end; it cannot resize the container. The erase-remove idiom v.erase(std::remove(...), v.end()) is required."
+  },
+  {
+    "id": "cpp-d3-05",
+    "language": "cpp",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "Calling .push_back() on a std::vector can invalidate previously obtained iterators and references to its elements.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "If push_back triggers a reallocation (size reaches capacity), the vector moves its elements to new storage, invalidating all existing iterators, pointers, and references."
+  },
+  {
+    "id": "cpp-d3-06",
+    "language": "cpp",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the code to create a unique_ptr managing a new Widget without naming the type twice.",
+    "code": "#include <memory>\nstruct Widget {};\nauto p = std::____<Widget>();",
+    "options": ["make_unique", "make_shared", "allocate_unique", "unique_ptr"],
+    "answer": 0,
+    "explanation": "std::make_unique<Widget>() constructs the object and returns a std::unique_ptr<Widget> in one exception-safe call."
+  },
+  {
+    "id": "cpp-d3-07",
+    "language": "cpp",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "#include <iostream>\nint main() {\n    int a = 5;\n    auto f = [a]() mutable { a += 10; return a; };\n    std::cout << f() << \" \" << a;\n}",
+    "options": ["15 5", "15 15", "5 5", "10 5"],
+    "answer": 0,
+    "explanation": "The lambda captures a by value, so mutable lets it modify its own copy (becoming 15). The outer a is unaffected and remains 5."
+  },
+  {
+    "id": "cpp-d3-08",
+    "language": "cpp",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "What is the key behavioral difference between std::endl and '\\n' when writing to std::cout?",
+    "options": [
+      "std::endl flushes the stream buffer; '\\n' does not",
+      "'\\n' flushes the stream; std::endl does not",
+      "std::endl writes a carriage return; '\\n' writes a line feed",
+      "There is no difference; they are interchangeable aliases"
+    ],
+    "answer": 0,
+    "explanation": "Both insert a newline, but std::endl additionally flushes the output buffer, which can hurt performance in tight loops where '\\n' suffices."
+  },
+  {
+    "id": "cpp-d3-09",
+    "language": "cpp",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "#include <iostream>\n#include <string>\nint main() {\n    std::string s = \"hello\";\n    std::cout << s.substr(1, 3);\n}",
+    "options": ["ell", "ello", "hel", "el"],
+    "answer": 0,
+    "explanation": "substr(pos, len) starts at index 1 ('e') and takes 3 characters, yielding \"ell\"."
+  },
+  {
+    "id": "cpp-d3-10",
+    "language": "cpp",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This function returns a reference to a local. What is the problem?",
+    "code": "const std::string& greet() {\n    std::string msg = \"hi\";\n    return msg;\n}",
+    "options": [
+      "It returns a dangling reference to a destroyed local object",
+      "It should return std::string& without const",
+      "The string literal must be wrapped in std::string explicitly",
+      "It leaks memory because msg is never freed"
+    ],
+    "answer": 0,
+    "explanation": "msg is a local destroyed when greet returns, so the returned reference dangles. Using it is undefined behavior; return by value instead."
+  },
+  {
+    "id": "cpp-d3-11",
+    "language": "cpp",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the loop so it iterates over elements without copying each one.",
+    "code": "#include <vector>\n#include <string>\nstd::vector<std::string> v;\nfor (const auto& ____ : v) { /* use s */ }",
+    "options": ["s", "*s", "&s", "s()"],
+    "answer": 0,
+    "explanation": "A range-based for with `const auto&` binds each element by const reference; the loop variable is simply named `s`."
+  },
+  {
+    "id": "cpp-d3-12",
+    "language": "cpp",
+    "type": "code-output",
+    "difficulty": 3,
+    "prompt": "What does this print?",
+    "code": "#include <iostream>\nint main() {\n    int arr[] = {10, 20, 30, 40};\n    int* p = arr + 1;\n    std::cout << p[2] << \" \" << *(arr + 3) - *p;\n}",
+    "options": ["40 20", "30 20", "40 30", "30 30"],
+    "answer": 0,
+    "explanation": "p points at arr[1], so p[2] is arr[3] = 40. *(arr + 3) is 40 and *p is arr[1] = 20, so 40 - 20 = 20, printing \"40 20\"."
+  },
+  {
+    "id": "cpp-d3-13",
+    "language": "cpp",
+    "type": "multiple-choice",
+    "difficulty": 3,
+    "prompt": "When you mark a virtual base-class destructor, why does it matter for derived classes?",
+    "options": [
+      "It ensures the correct destructor runs when deleting through a base pointer",
+      "It makes the destructor run faster via the vtable",
+      "It prevents the derived class from defining its own destructor",
+      "It allows the object to be copied polymorphically"
+    ],
+    "answer": 0,
+    "explanation": "Deleting a derived object through a base pointer with a non-virtual destructor is undefined behavior. A virtual destructor dispatches correctly so the derived destructor runs."
+  },
+  {
+    "id": "cpp-d3-14",
+    "language": "cpp",
+    "type": "true-false",
+    "difficulty": 3,
+    "prompt": "std::unordered_map guarantees that iterating its elements visits them in sorted key order.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "unordered_map is hash-based and has no ordering guarantee. std::map (a balanced tree) is the container that iterates in sorted key order."
+  },
+  {
+    "id": "cpp-d3-15",
+    "language": "cpp",
+    "type": "find-bug",
+    "difficulty": 3,
+    "prompt": "This comparison is meant to check two floating-point results for equality. What is the gotcha?",
+    "code": "double a = 0.1 + 0.2;\nbool eq = (a == 0.3);",
+    "options": [
+      "Floating-point rounding makes a slightly differ from 0.3, so eq is false",
+      "== cannot be applied to doubles and fails to compile",
+      "0.3 must be written as 0.3f to match a",
+      "The result is always true because both sides are constants"
+    ],
+    "answer": 0,
+    "explanation": "0.1 and 0.2 are not exactly representable in binary floating point, so 0.1 + 0.2 yields about 0.30000000000000004, which is not == 0.3. Use a tolerance-based comparison."
+  },
+  {
+    "id": "cpp-d3-16",
+    "language": "cpp",
+    "type": "fill-blank",
+    "difficulty": 3,
+    "prompt": "Complete the declaration so the member function promises not to modify the object.",
+    "code": "struct Counter {\n    int n = 0;\n    int get() ____ { return n; }\n};",
+    "options": ["const", "static", "noexcept", "final"],
+    "answer": 0,
+    "explanation": "A trailing const makes get() a const member function, allowing it to be called on const objects and guaranteeing it does not modify member data."
+  }
+]

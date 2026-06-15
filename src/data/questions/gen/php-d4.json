@@ -1,0 +1,175 @@
+[
+  {
+    "id": "php-d4-01",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "<?php\nvar_dump(0 == \"a\");\nvar_dump(\"1\" == \"01\");\nvar_dump(\"10\" == \"1e1\");",
+    "options": ["bool(false)\\nbool(true)\\nbool(true)", "bool(true)\\nbool(true)\\nbool(true)", "bool(true)\\nbool(false)\\nbool(false)", "bool(false)\\nbool(false)\\nbool(true)"],
+    "answer": 0,
+    "explanation": "Since PHP 8, 0 == \"a\" is false because the string is no longer coerced to 0; the number is cast to string instead. Two numeric strings still compare numerically, so \"1\"==\"01\" and \"10\"==\"1e1\" are both true."
+  },
+  {
+    "id": "php-d4-02",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What is printed?",
+    "code": "<?php\n$a = [1, 2, 3];\nforeach ($a as &$v) {}\nforeach ($a as $v) {}\nprint_r($a);",
+    "options": ["Array ( [0] => 1 [1] => 2 [2] => 2 )", "Array ( [0] => 1 [1] => 2 [2] => 3 )", "Array ( [0] => 1 [1] => 2 [2] => 1 )", "Array ( [0] => 3 [1] => 3 [2] => 3 )"],
+    "answer": 0,
+    "explanation": "After the first loop, $v is a reference to the last element. In the second loop, each iteration assigns to that reference: it becomes 1, then 2, then the last write (the value of $a[1]=2) lands in the aliased slot, leaving [1,2,2]."
+  },
+  {
+    "id": "php-d4-03",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this output?",
+    "code": "<?php\necho var_export(intdiv(-7, 2), true), \"\\n\";\necho var_export(-7 % 2, true), \"\\n\";\necho var_export(7 <=> 3, true);",
+    "options": ["-4\\n-1\\n1", "-3\\n-1\\n1", "-3\\n1\\n1", "-4\\n1\\n-1"],
+    "answer": 1,
+    "explanation": "intdiv truncates toward zero, so -7/2 gives -3. The % operator takes the sign of the dividend, so -7 % 2 is -1. The spaceship operator returns 1 when the left operand is greater."
+  },
+  {
+    "id": "php-d4-04",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What is the result?",
+    "code": "<?php\n$x = null;\necho $x ?? 'a';\necho $x ?: 'b';\n$y = '0';\necho $y ?? 'c';\necho $y ?: 'd';",
+    "options": ["abd", "ab0d", "aa00", "a b 0 d"],
+    "answer": 1,
+    "explanation": "?? only falls through on null, so $x gives 'a' and $y='0' gives '0'. ?: falls through on any falsy value, so null gives 'b' and '0' (falsy) gives 'd'. Concatenated: a, b, 0, d."
+  },
+  {
+    "id": "php-d4-05",
+    "language": "php",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "What does the `static` keyword used as a return type or `new static()` enable that `self` does not?",
+    "code": "<?php\nclass Base { public static function create() { return new static(); } }\nclass Child extends Base {}",
+    "options": ["Late static binding: new static() resolves to the called class (Child), not Base", "Nothing; static and self behave identically inside methods", "It creates a singleton shared across all subclasses", "It forces the method to be non-overridable"],
+    "answer": 0,
+    "explanation": "Late static binding makes `static` resolve to the runtime class that was called, so Child::create() returns a Child instance. `self` would always resolve to Base where it is written."
+  },
+  {
+    "id": "php-d4-06",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this generator-based code print?",
+    "code": "<?php\nfunction gen() {\n    $x = yield 1;\n    echo \"got $x\\n\";\n    yield 2;\n}\n$g = gen();\necho $g->current();\necho $g->send('hi');",
+    "options": ["1got hi\\n2", "1\\ngot hi\\n2", "1got hi2", "got hi\\n12"],
+    "answer": 0,
+    "explanation": "current() returns the first yielded value 1 (printed by echo). send('hi') resumes the generator, assigns 'hi' to $x (printing \"got hi\\n\"), then yields 2 which echo prints. Output is 1, then got hi with a newline, then 2."
+  },
+  {
+    "id": "php-d4-07",
+    "language": "php",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Complete the code so $result is the array [2, 4, 6].",
+    "code": "<?php\n$nums = [1, 2, 3];\n$result = ____($nums, fn($n) => $n * 2);\nprint_r($result);",
+    "options": ["array_map", "array_filter", "array_walk", "array_reduce"],
+    "answer": 0,
+    "explanation": "array_map applies the callback to each element and returns the transformed array. array_filter keeps elements, array_walk mutates in place returning bool, and array_reduce collapses to a single value."
+  },
+  {
+    "id": "php-d4-08",
+    "language": "php",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Fill the blank so the closure can read and modify the outer $count variable.",
+    "code": "<?php\n$count = 0;\n$inc = function() ____ ($count) { $count++; };\n$inc();\necho $count;",
+    "options": ["use (&$count)", "use $count", "global", "with &$count"],
+    "answer": 0,
+    "explanation": "Closures capture outer variables via `use`, and `use (&$count)` captures by reference so mutations propagate to the outer scope. Capturing by value would leave the outer $count at 0."
+  },
+  {
+    "id": "php-d4-09",
+    "language": "php",
+    "type": "fill-blank",
+    "difficulty": 4,
+    "prompt": "Complete the match so it echoes 'small' for 1 or 2 and 'big' otherwise.",
+    "code": "<?php\n$n = 2;\necho match(true) {\n    $n <= 2 => 'small',\n    ____ => 'big',\n};",
+    "options": ["default", "case", "else", "_"],
+    "answer": 0,
+    "explanation": "match uses `default` as its fallback arm. Unlike switch, match has no `case`/`else`; without a matching arm or default it throws an UnhandledMatchError."
+  },
+  {
+    "id": "php-d4-10",
+    "language": "php",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This function should return the array sorted ascending. What is the bug?",
+    "code": "<?php\nfunction sorted(array $a): array {\n    $r = sort($a);\n    return $r;\n}",
+    "options": ["sort() returns a bool, not the array; it sorts $a in place, so the code should return $a", "sort() sorts descending; rsort() is needed for ascending", "The array is passed by value so sort() has no effect at all", "sort() throws an exception on non-empty arrays"],
+    "answer": 0,
+    "explanation": "sort() sorts the array in place and returns true/false. Assigning its return to $r and returning that yields a bool. The fix is to call sort($a) then return $a."
+  },
+  {
+    "id": "php-d4-11",
+    "language": "php",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "The intent is to check whether the key 'x' exists in the array, even when its value is null. What is wrong?",
+    "code": "<?php\n$data = ['x' => null];\nif (isset($data['x'])) {\n    echo 'present';\n} else {\n    echo 'missing';\n}",
+    "options": ["isset() returns false for null values; array_key_exists() should be used to detect the key", "isset() throws a notice for null values", "The array literal syntax is invalid", "isset() always returns true for any declared array key"],
+    "answer": 0,
+    "explanation": "isset() returns false when the value is null, so it cannot distinguish a missing key from a null value. array_key_exists('x', $data) correctly returns true here."
+  },
+  {
+    "id": "php-d4-12",
+    "language": "php",
+    "type": "find-bug",
+    "difficulty": 4,
+    "prompt": "This code intends to print 5. Why does it fail or print the wrong value?",
+    "code": "<?php\n$arr = ['a' => 1, 'b' => 2];\n$sum = array_sum(array_map(function($k, $v) {\n    return $k . $v;\n}, $arr));\necho $sum;",
+    "options": ["array_map with one array passes only values, not keys; $k receives values and $v is null, so the result is wrong", "array_sum cannot accept the output of array_map", "The closure syntax is invalid in this context", "array_map reverses the array before mapping"],
+    "answer": 0,
+    "explanation": "When array_map is given a single array, the callback receives only values; the keys are never passed. To get both keys and values you must pass array_keys($arr) as a second array or use a different approach."
+  },
+  {
+    "id": "php-d4-13",
+    "language": "php",
+    "type": "true-false",
+    "difficulty": 4,
+    "prompt": "In PHP, a `finally` block executes even if the `try` or `catch` block contains a `return` statement, and a `return` inside `finally` overrides the earlier return value.",
+    "options": ["True", "False"],
+    "answer": 0,
+    "explanation": "The finally block always runs, including when try/catch returns. If finally itself returns a value, that value replaces the one from try/catch."
+  },
+  {
+    "id": "php-d4-14",
+    "language": "php",
+    "type": "true-false",
+    "difficulty": 4,
+    "prompt": "In PHP, objects are passed to functions by reference, meaning the function receives a copy of the object itself.",
+    "options": ["True", "False"],
+    "answer": 1,
+    "explanation": "PHP passes a copy of the object handle (identifier) by value, not the object itself. The function can mutate the same object's properties, but reassigning the parameter does not affect the caller, so it is not true pass-by-reference."
+  },
+  {
+    "id": "php-d4-15",
+    "language": "php",
+    "type": "multiple-choice",
+    "difficulty": 4,
+    "prompt": "What is the value and type of the expression `(int) \"12abc34\"` in PHP?",
+    "options": ["int(12)", "int(1234)", "int(0)", "A TypeError is thrown"],
+    "answer": 0,
+    "explanation": "Casting a string to int parses the leading numeric portion and stops at the first non-numeric character, yielding 12. No error is thrown for this leading-numeric string."
+  },
+  {
+    "id": "php-d4-16",
+    "language": "php",
+    "type": "code-output",
+    "difficulty": 4,
+    "prompt": "What does this print?",
+    "code": "<?php\n$str = 'PHP';\necho $str[0] . $str[-1] . PHP_EOL;\n$str[0] = 'X';\necho $str;",
+    "options": ["PP\\nXHP", "P3\\nXHP", "PP\\nPHP", "Pp\\nXHP"],
+    "answer": 0,
+    "explanation": "String offsets support negative indexing, so $str[0] is 'P' and $str[-1] is 'P' (the last char). Strings are mutable by offset, so $str[0]='X' changes the first character, giving 'XHP'."
+  }
+]
